@@ -83,6 +83,8 @@ def run_week(cfg: Config, week: Week, *, client: LlmClient, collect_fn: CollectF
     snapshots = {c.id: s for c in companies if (s := store.load_snapshot(c.id, data_dir))}
     progress(f"collecting {len(companies)} companies for {window} ...")
     collected = collect_fn(companies, window, snapshots)
+    firecrawl_credits = getattr(collect_fn, "firecrawl_credits", 0)
+    firecrawl_note = getattr(collect_fn, "firecrawl_note", "")
 
     # 2 dedupe --------------------------------------------------------------
     seen = store.load_seen(data_dir)
@@ -194,9 +196,12 @@ def run_week(cfg: Config, week: Week, *, client: LlmClient, collect_fn: CollectF
             totals.dropped[k] = totals.dropped.get(k, 0) + v
     if queued_companies:
         warnings.append(f"{len(result.queued)} item(s) queued for the next run: {result.queued[0].reason}")
+    if firecrawl_note and firecrawl_note != "no FIRECRAWL_API_KEY":  # key set but stopped mid-run
+        warnings.append(f"firecrawl: {firecrawl_note}")
     log = result.log
     log.companies = company_runs
     log.totals = totals
+    log.firecrawl_credits = firecrawl_credits
 
     # 6–7 metrics + report ----------------------------------------------------
     report_final = False
@@ -224,18 +229,33 @@ def run_week(cfg: Config, week: Week, *, client: LlmClient, collect_fn: CollectF
 # --------------------------------------------------------------------------- live / fixture wiring
 
 
-def live_collect_fn(cfg: Config) -> CollectFn:
-    from radar.collect import collect_all
-    from radar.collect.base import Http
+class LiveCollect:
+    """Live collection (network). Remembers the Firecrawl use of its last call for the run log."""
 
-    def _fn(companies, window, snapshots):
-        http = Http(timeout_s=cfg.settings.run.request_timeout_s)
+    def __init__(self, cfg: Config) -> None:
+        self.cfg = cfg
+        self.firecrawl_credits = 0
+        self.firecrawl_pages = 0
+        self.firecrawl_note = ""
+
+    def __call__(self, companies, window, snapshots):
+        from radar.collect import collect_all
+        from radar.collect.base import Http, firecrawl_key_from_env
+
+        run = self.cfg.settings.run
+        http = Http(timeout_s=run.request_timeout_s, firecrawl_key=firecrawl_key_from_env(),
+                    firecrawl_max_pages=run.max_firecrawl_pages_per_run)
         try:
-            return collect_all(companies, window, cfg.settings, http, snapshots)
+            return collect_all(companies, window, self.cfg.settings, http, snapshots)
         finally:
             http.close()
+            self.firecrawl_credits = http.firecrawl_credits
+            self.firecrawl_pages = http.firecrawl_pages
+            self.firecrawl_note = http.firecrawl_off_reason
 
-    return _fn
+
+def live_collect_fn(cfg: Config) -> LiveCollect:
+    return LiveCollect(cfg)
 
 
 def fixture_collect_fn(fixtures_dir: Path = FIXTURES_DIR) -> CollectFn:

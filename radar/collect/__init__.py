@@ -1,4 +1,4 @@
-"""Collectors: RSS, newsroom (Jina Reader / plain HTTP; Firecrawl from milestone 6) and
+"""Collectors: RSS, newsroom (Jina Reader / plain HTTP / Firecrawl) and
 App Store (TDD §7.3). ``collect_all`` runs every company (max 4 at once), each isolated so
 one failing source never stops the run.
 """

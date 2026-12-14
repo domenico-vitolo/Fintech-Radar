@@ -1,12 +1,19 @@
-"""Shared collector plumbing: date window, polite HTTP client, Jina Reader, date parsing.
+"""Shared collector plumbing: date window, polite HTTP client, Jina Reader, Firecrawl, date parsing.
 
 Politeness (TDD §7.3): identifiable User-Agent, robots.txt checked before direct page
 fetches, at most one request per second per host (Jina Reader: one per 3.5 s, its free
-keyless limit is 20 requests/minute), retries with backoff on network errors and 5xx.
+keyless limit is 20 requests/minute; Firecrawl: one per 6.5 s, its free plan allows 10
+scrapes/minute), retries with backoff on network errors and 5xx.
+
+Readers: Jina Reader is free and keyless, so it reads pages first. Firecrawl (free plan,
+1,000 credits/month) is the fallback when Jina fails, returns a bot-check page or no
+readable text (image-only PDFs: Firecrawl runs OCR), and the first reader for listings
+configured ``fetch: firecrawl``. Its pages per run are capped (``max_firecrawl_pages_per_run``).
 """
 
 from __future__ import annotations
 
+import os
 import re
 import threading
 import time
@@ -21,11 +28,31 @@ from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponen
 
 from radar.weeks import Week, to_vienna
 
-USER_AGENT = "FintechRadar/1.0 (+https://github.com/fintech-radar/fintech-radar)"
+REPO_URL = "https://github.com/domenico-vitolo/fintech-radar"  # = settings site.repo_url (test)
+USER_AGENT = f"FintechRadar/1.0 (+{REPO_URL})"
 JINA_BASE = "https://r.jina.ai/"
 JINA_HOST = "r.jina.ai"
+FIRECRAWL_URL = "https://api.firecrawl.dev/v2/scrape"
+FIRECRAWL_HOST = "api.firecrawl.dev"
 HOST_INTERVAL_S = 1.0
 JINA_INTERVAL_S = 3.5
+FIRECRAWL_INTERVAL_S = 6.5
+FIRECRAWL_TIMEOUT_MS = 60_000
+MIN_ARTICLE_CHARS = 40  # less than this = the page could not be read
+# bot-check / error pages returned instead of the article (Cloudflare, Akamai, ...)
+_BLOCKED = re.compile(r"just a moment|attention required|access denied|verify you are (a )?human|"
+                      r"enable javascript and cookies|checking your browser|cf-chl|captcha|"
+                      r"request (was )?blocked|403 forbidden", re.I)
+
+
+def looks_blocked(title: str, text: str) -> bool:
+    """A challenge or error page instead of an article (short page with a typical phrase)."""
+    return bool(_BLOCKED.search(title or "")) or (len(text) < 1500 and bool(_BLOCKED.search(text[:1500])))
+
+
+def unreadable(page: Page | None) -> bool:
+    """No usable text: empty/very short (image-only PDF) or a bot-check page."""
+    return page is None or len(page.text.strip()) < MIN_ARTICLE_CHARS or looks_blocked(page.title, page.text)
 
 
 class CollectError(Exception):
@@ -158,10 +185,14 @@ class Page:
 
 
 class Http:
-    """One polite HTTP client shared by all collectors of a run (thread-safe pacing)."""
+    """One polite HTTP client shared by all collectors of a run (thread-safe pacing).
+
+    ``firecrawl_key``: Firecrawl API key (``None`` = Firecrawl off, Jina/plain HTTP only);
+    ``firecrawl_max_pages``: pages per run, after which Firecrawl is off for the run."""
 
     def __init__(self, timeout_s: float = 30, transport: httpx.BaseTransport | None = None,
-                 check_robots: bool = True, pace: bool = True) -> None:
+                 check_robots: bool = True, pace: bool = True, firecrawl_key: str | None = None,
+                 firecrawl_max_pages: int = 200) -> None:
         self.client = httpx.Client(
             timeout=timeout_s, follow_redirects=True, transport=transport,
             headers={"User-Agent": USER_AGENT, "Accept-Language": "en;q=1.0, de;q=0.8"},
@@ -173,6 +204,11 @@ class Http:
         self._delay: dict[str, float] = {}  # robots.txt Crawl-delay per host
         self._lock = threading.Lock()
         self.requests = 0
+        self.firecrawl_key = (firecrawl_key or "").strip() or None
+        self.firecrawl_max_pages = firecrawl_max_pages
+        self.firecrawl_pages = 0  # scrapes that returned a page
+        self.firecrawl_credits = 0  # 1 per page + 1 per parsed PDF page (Firecrawl billing)
+        self.firecrawl_off_reason = "" if self.firecrawl_key else "no FIRECRAWL_API_KEY"
 
     def close(self) -> None:
         self.client.close()
@@ -182,7 +218,12 @@ class Http:
     def _wait_turn(self, host: str) -> None:
         if not self.pace:
             return
-        interval = JINA_INTERVAL_S if host == JINA_HOST else max(HOST_INTERVAL_S, self._delay.get(host, 0.0))
+        if host == JINA_HOST:
+            interval = JINA_INTERVAL_S
+        elif host == FIRECRAWL_HOST:
+            interval = FIRECRAWL_INTERVAL_S
+        else:
+            interval = max(HOST_INTERVAL_S, self._delay.get(host, 0.0))
         with self._lock:
             now = time.monotonic()
             ready = self._last.get(host, 0.0) + interval
@@ -243,6 +284,121 @@ class Http:
         r = self.get(JINA_BASE + url, headers={"Accept": "text/plain", "X-Return-Format": "markdown"},
                      robots=False)
         return parse_jina(url, r.text)
+
+    # -- Firecrawl
+
+    @property
+    def firecrawl_available(self) -> bool:
+        return self.firecrawl_key is not None and not self.firecrawl_off_reason
+
+    @retry(retry=retry_if_exception(_retryable), stop=stop_after_attempt(3),
+           wait=wait_exponential(multiplier=4, min=8, max=30), reraise=True)
+    def _post_firecrawl(self, body: dict) -> httpx.Response:
+        self._wait_turn(FIRECRAWL_HOST)
+        self.requests += 1
+        r = self.client.post(FIRECRAWL_URL, json=body, timeout=FIRECRAWL_TIMEOUT_MS / 1000 + 30,
+                             headers={"Authorization": f"Bearer {self.firecrawl_key}"})
+        if r.status_code >= 500 or r.status_code == 429:
+            r.raise_for_status()
+        return r
+
+    def firecrawl(self, url: str) -> Page:
+        """Read a page through Firecrawl ``/v2/scrape`` (renders JavaScript, gets past most bot
+        checks, OCRs image-only PDFs). Raises CollectError when off, capped or failing."""
+        with self._lock:
+            if self.firecrawl_available and self.firecrawl_pages >= self.firecrawl_max_pages:
+                self.firecrawl_off_reason = f"Firecrawl cap of {self.firecrawl_max_pages} pages reached"
+            if not self.firecrawl_available:
+                raise CollectError(f"Firecrawl off: {self.firecrawl_off_reason}")
+            self.firecrawl_pages += 1  # reserve the page before the (slow) call
+        body = {"url": url, "formats": ["markdown"], "onlyMainContent": True,
+                "timeout": FIRECRAWL_TIMEOUT_MS}
+        try:
+            r = self._post_firecrawl(body)
+        except httpx.HTTPError as exc:
+            self._unreserve()
+            # never put the exception text in logs as is: it could carry request details
+            code = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
+            what = f"HTTP {code}" if code else type(exc).__name__
+            raise CollectError(f"Firecrawl {what} for {url}") from exc
+        if r.status_code in (401, 402):  # bad key / free credits used up: off for the rest of the run
+            self._unreserve()
+            with self._lock:
+                self.firecrawl_off_reason = ("Firecrawl key rejected (HTTP 401)" if r.status_code == 401
+                                             else "Firecrawl credits used up (HTTP 402)")
+            raise CollectError(self.firecrawl_off_reason)
+        if r.status_code >= 400:
+            self._unreserve()
+            raise CollectError(f"Firecrawl HTTP {r.status_code} for {url}")
+        try:
+            data = r.json().get("data") or {}
+        except ValueError as exc:
+            raise CollectError(f"Firecrawl: invalid JSON for {url}") from exc
+        page, credits = parse_firecrawl(url, data)
+        with self._lock:
+            self.firecrawl_credits += credits
+        return page
+
+    def _unreserve(self) -> None:
+        with self._lock:
+            self.firecrawl_pages -= 1
+
+
+def read_page(url: str, http: Http) -> Page:
+    """Jina Reader first (free); Firecrawl when Jina fails or gives no readable text.
+    Raises CollectError only if every reader failed; may return an unreadable page."""
+    page: Page | None = None
+    error: CollectError | None = None
+    try:
+        page = http.jina(url)
+    except CollectError as exc:
+        error = exc
+    if unreadable(page) and http.firecrawl_available:
+        try:
+            fc = http.firecrawl(url)
+            if not unreadable(fc) or page is None:
+                if page is not None and fc.published is None:
+                    fc.published = page.published
+                page = fc
+        except CollectError as exc:
+            error = error or exc
+    if page is None:
+        raise error or CollectError(f"no reader could read {url}")
+    return page
+
+
+_FC_DATE_KEYS = ("publishedTime", "article:published_time", "og:published_time", "datePublished",
+                 "date", "dc.date", "pubdate")
+
+
+def parse_firecrawl(url: str, data: dict) -> tuple[Page, int]:
+    """Firecrawl's ``data`` object → Page, and the credits it cost (1 + parsed PDF pages)."""
+    meta = data.get("metadata") or {}
+    status = meta.get("statusCode")
+    if isinstance(status, int) and status >= 400:
+        raise CollectError(f"Firecrawl: HTTP {status} from {url}")
+
+    def _first(v):
+        return v[0] if isinstance(v, list) and v else v
+
+    title = _first(meta.get("title")) or _first(meta.get("og:title")) or ""
+    published = None
+    for key in _FC_DATE_KEYS:
+        if (v := _first(meta.get(key))) and isinstance(v, str) and (published := parse_datetime(v)):
+            break
+    credits = 1
+    if "pdf" in str(meta.get("contentType", "")).lower():
+        credits += int(meta.get("numPages") or 0)
+    return Page(url=url, text=(data.get("markdown") or "").strip(), title=str(title).strip(),
+                published=published), credits
+
+
+def firecrawl_key_from_env() -> str | None:
+    """FIRECRAWL_API_KEY from the environment or the local .env (never logged)."""
+    from radar.llm import load_dotenv
+
+    load_dotenv()
+    return os.environ.get("FIRECRAWL_API_KEY", "").strip() or None
 
 
 _JINA_HEADER = re.compile(r"^(Title|URL Source|Published Time|Markdown Content):\s?(.*)$")

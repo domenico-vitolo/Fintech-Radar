@@ -20,5 +20,5 @@ limits:                               # Gemini free plan (separate no-billing pr
 topics: [investing_wealth, ai_assistance, platform_everyday, financial_health,
          payments, young_customers, trust_security, market_moves]   # PRD §7.4 order
 site:                                 # public site (TDD §10.3)
-  repo_url: https://github.com/fintech-radar/fintech-radar   # placeholder: real repo URL in M6
-  base_url: null                      # published site URL (Open Graph); set in M6
+  repo_url: https://github.com/domenico-vitolo/fintech-radar
+  base_url: https://domenico-vitolo.github.io/fintech-radar/   # GitHub Pages (Open Graph links)

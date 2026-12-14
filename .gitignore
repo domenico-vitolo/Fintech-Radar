@@ -16,3 +16,7 @@ site/
 Thumbs.db
 .vscode/
 .idea/
+
+# saved copies of company websites (research, Dec 2026): never published
+bp.html
+tr.html

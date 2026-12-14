@@ -54,12 +54,12 @@ class Limits(_Strict):
 
 
 class SiteSettings(_Strict):
-    """Public site (TDD §10.3). repo_url: footer link and User-Agent; set the real one in M6."""
+    """Public site (TDD §10.3). repo_url: footer link and User-Agent (kept equal to base.REPO_URL)."""
 
     title: str = "Fintech Radar"
     description: str = ("An AI agent that checks 16 neobanks, neo-brokers and fintech platforms "
                         "every week and reports what changed.")
-    repo_url: HttpUrl = HttpUrl("https://github.com/fintech-radar/fintech-radar")
+    repo_url: HttpUrl = HttpUrl("https://github.com/domenico-vitolo/fintech-radar")
     # absolute URL of the published site (Open Graph); None until GitHub Pages is on (M6)
     base_url: HttpUrl | None = None
 

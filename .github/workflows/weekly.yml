@@ -1,0 +1,139 @@
+# Weekly run (TDD §11.1): collect → extract → report → commit data/ → build the site → GitHub Pages.
+# Secrets: GEMINI_API_KEY, FIRECRAWL_API_KEY (repo Settings → Secrets and variables → Actions).
+name: Weekly run
+
+on:
+  # The Monday schedule is switched on in milestone 8 (remove the "#" on the 3 lines below).
+  # GitHub cron is UTC: 05:00 UTC = 06:00 Vienna in winter, 07:00 in summer time.
+  # schedule:
+  #   - cron: "0 5 * * 1"    # main run, Mondays
+  #   - cron: "0 11 * * 1"   # catch-up: exits at once if last week's run is complete
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "weekly = last week · catchup = finish last week if incomplete · rerun = the week below · backfill = launch backfill"
+        type: choice
+        options: [weekly, catchup, rerun, backfill]
+        default: weekly
+      week:
+        description: "Week for rerun, e.g. 2026-W50"
+        type: string
+        required: false
+
+permissions:
+  contents: write   # commit data/
+  pages: write      # deploy GitHub Pages
+  id-token: write   # required by deploy-pages
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.mode == 'backfill' && 330 || 45 }}
+    env:
+      PYTHONUNBUFFERED: "1"
+      # schedule events have no inputs: the 11:00 cron is the catch-up run, the other one weekly
+      MODE: ${{ inputs.mode || (github.event.schedule == '0 11 * * 1' && 'catchup' || 'weekly') }}
+      WEEK_INPUT: ${{ inputs.week }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+
+      - name: Install Chromium for the PDFs
+        run: python -m playwright install --with-deps chromium
+
+      - name: Pick the week
+        id: week
+        run: |
+          if [ "$MODE" = "rerun" ]; then
+            [ -n "$WEEK_INPUT" ] || { echo "::error::rerun needs a week, e.g. 2026-W50"; exit 1; }
+            WEEK="$WEEK_INPUT"
+          else
+            WEEK=last
+          fi
+          # validated by the same code the pipeline uses; prints the ISO week id
+          WEEK_ID=$(python -c 'import sys; from radar.weeks import Week; print(Week.parse(sys.argv[1]).id)' "$WEEK")
+          echo "id=$WEEK_ID" >> "$GITHUB_OUTPUT"
+          echo "Mode $MODE, week $WEEK_ID"
+
+      - name: Run the pipeline
+        id: radar
+        continue-on-error: true   # data and the summary are still saved; the job fails at the end
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          WEEK_ID: ${{ steps.week.outputs.id }}
+        run: |
+          case "$MODE" in
+            weekly)   python -m radar run ;;
+            catchup)  python -m radar run --if-incomplete ;;
+            rerun)    python -m radar run --week "$WEEK_ID" ;;
+            backfill) python -m radar backfill ;;
+            *) echo "::error::unknown mode $MODE"; exit 1 ;;
+          esac
+
+      - name: Commit data/
+        if: ${{ !cancelled() }}
+        env:
+          WEEK_ID: ${{ steps.week.outputs.id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git commit -m "data: $WEEK_ID ($MODE run)"
+          git pull --rebase --autostash
+          git push
+
+      - name: Run summary
+        if: ${{ !cancelled() }}
+        env:
+          WEEK_ID: ${{ steps.week.outputs.id }}
+        run: python -m radar summary --week "$WEEK_ID" --append "$GITHUB_STEP_SUMMARY"
+
+      - name: Build the site
+        if: ${{ steps.radar.outcome == 'success' }}
+        run: python -m radar build-site
+
+      - name: Upload the site for GitHub Pages
+        if: ${{ steps.radar.outcome == 'success' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Fail if the pipeline failed (the previous site stays live)
+        if: ${{ steps.radar.outcome != 'success' }}
+        run: |
+          echo "::error::The pipeline produced nothing usable this run; see the log above."
+          exit 1
+
+  deploy:
+    needs: run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,15 +1,16 @@
 """Newsroom listing + article fetch (TDD §7.3).
 
 1. The listing page is read as markdown: through Jina Reader (``fetch: jina``, renders
-   JavaScript) or as plain HTML (``fetch: http``). ``fetch: firecrawl`` uses Jina until the
-   Firecrawl key exists (milestone 6). If the first reader fails or finds no article links,
-   the other free reader is tried.
+   JavaScript), as plain HTML (``fetch: http``) or through Firecrawl (``fetch: firecrawl``,
+   for pages the free readers can't read). If the first reader fails or finds no article
+   links, the others are tried (Firecrawl only with a key and credits left).
 2. Article links are the links matching the company's ``article_pattern``.
 3. Dates are parsed with code from the listing: inside the link text, or the nearest date
    before/after the link (``date_position``). If the listing has no dates at all, the
    newest links are opened and their publication date is read from the article page.
    (The Flash-Lite listing fallback of TDD §7.3 comes with the LLM in milestone 3.)
-4. Articles inside the window are read through Jina Reader (max ``max_articles`` per run).
+4. Articles inside the window are read through Jina Reader, with Firecrawl as fallback for
+   bot-check pages and image-only PDFs (max ``max_articles`` per run).
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from radar.collect.base import (
+    MIN_ARTICLE_CHARS,
     CollectError,
     DateMatch,
     Http,
@@ -28,6 +30,8 @@ from radar.collect.base import (
     find_dates,
     html_published_date,
     html_to_markdownish,
+    looks_blocked,
+    read_page,
 )
 from radar.models import HEADLINE_ONLY, Candidate, SourceType, content_hash
 from radar.weeks import now_vienna
@@ -36,17 +40,9 @@ _LINK_END = re.compile(r"\]\(\s*(https?://[^)\s]+|/[^)\s]*)(?:\s+\"[^\"]*\")?\s*
 _IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 _HEADING_SPLIT = re.compile(r"#{2,6}\s+")
 ARTICLE_TOP_CHARS = 1500
-MIN_ARTICLE_CHARS = 40  # less than this = the article could not be read
 MIN_HEADLINE_CHARS = 25  # a headline this long says enough to classify the item
-# bot-check / error pages returned instead of the article (Cloudflare, Akamai, ...)
-_BLOCKED = re.compile(r"just a moment|attention required|access denied|verify you are (a )?human|"
-                      r"enable javascript and cookies|checking your browser|cf-chl|captcha|"
-                      r"request (was )?blocked|403 forbidden", re.I)
-
-
-def looks_blocked(title: str, text: str) -> bool:
-    """A challenge or error page instead of an article (short page with a typical phrase)."""
-    return bool(_BLOCKED.search(title or "")) or (len(text) < 1500 and bool(_BLOCKED.search(text[:1500])))
+READERS = {"firecrawl": ("firecrawl", "jina", "http"), "jina": ("jina", "firecrawl", "http"),
+           "http": ("http", "jina", "firecrawl")}
 GENERIC_LINK_TEXT = {
     "", "featured", "more", "read more", "see more", "read article", "read release", "learn more",
     "mehr", "mehr erfahren", "weiterlesen", "zur mitteilung", "zum artikel",
@@ -196,12 +192,15 @@ def read_listing(url: str, mode: str, http: Http) -> tuple[str, str]:
     if mode == "http":
         r = http.get(url)
         return html_to_markdownish(r.text), "http"
-    return http.jina(url).text, "jina"  # "jina", and "firecrawl" until milestone 6
+    if mode == "firecrawl":
+        return http.firecrawl(url).text, "firecrawl"
+    return http.jina(url).text, "jina"
 
 
 def read_article(url: str, http: Http, today: date | None = None) -> Page:
-    """Article text via Jina Reader; the date from its header, else from the page metadata."""
-    page = http.jina(url)
+    """Article text via Jina Reader (Firecrawl if Jina can't read it); the date from the reader,
+    else from the page metadata."""
+    page = read_page(url, http)
     if page.published is None and not url.lower().endswith(".pdf"):
         try:
             page.published = html_published_date(http.get(url).text)
@@ -217,9 +216,12 @@ def collect_newsroom(company: str, listing_url: str, mode: str, article_pattern:
                      date_position: str, window: Window, http: Http, max_articles: int = 15,
                      read_articles: bool = True, today: date | None = None) -> NewsroomResult:
     res = NewsroomResult()
-    primary = "http" if mode == "http" else "jina"
     items: list[ListingItem] = []
-    for reader in (primary, "jina" if primary == "http" else "http"):
+    for reader in READERS.get(mode, READERS["jina"]):
+        if reader == "firecrawl" and not http.firecrawl_available:
+            if mode == "firecrawl":
+                res.errors.append(f"listing via firecrawl: {http.firecrawl_off_reason}")
+            continue
         try:
             md, res.reader = read_listing(listing_url, reader, http)
         except CollectError as exc:

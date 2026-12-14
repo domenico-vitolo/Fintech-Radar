@@ -60,6 +60,12 @@ def build_parser() -> argparse.ArgumentParser:
     bs.add_argument("--no-pdf", action="store_true", help="skip the report PDFs (no Chromium needed)")
     sub.add_parser("check", help="validate config files and print a summary")
 
+    sm = sub.add_parser("summary", help="run summary (markdown) from the stored run log, for the job page")
+    sm.add_argument("--week", type=_week, default="last", help="'last' (default) or YYYY-Www")
+    sm.add_argument("--data-dir", type=Path, default=None, help="data folder (default: data/)")
+    sm.add_argument("--append", type=Path, default=None,
+                    help="append to this file (e.g. $GITHUB_STEP_SUMMARY) instead of printing")
+
     col = sub.add_parser("collect", help="dry collection: list candidates per company (no LLM, no writes)")
     col.add_argument("--week", type=_week, default="last", help="'last' (default) or YYYY-Www")
     col.add_argument("--weeks", type=int, default=1, help="window of N weeks ending with --week")
@@ -85,7 +91,7 @@ def cmd_check() -> int:
 
 def cmd_collect(args: argparse.Namespace) -> int:
     from radar.collect import collect_all
-    from radar.collect.base import Http, Window
+    from radar.collect.base import Http, Window, firecrawl_key_from_env
     from radar.config import load_config
     from radar.models import AppStoreSnapshot
     from radar.store import appstore_snapshot_path, read_json
@@ -107,7 +113,8 @@ def cmd_collect(args: argparse.Namespace) -> int:
             snapshots[c.id] = AppStoreSnapshot.model_validate(raw)
 
     print(f"Collecting {len(companies)} companies for {window} (Europe/Vienna) ...", flush=True)
-    http = Http(timeout_s=cfg.settings.run.request_timeout_s)
+    http = Http(timeout_s=cfg.settings.run.request_timeout_s, firecrawl_key=firecrawl_key_from_env(),
+                firecrawl_max_pages=cfg.settings.run.max_firecrawl_pages_per_run)
     try:
         results = collect_all(companies, window, cfg.settings, http, snapshots,
                               read_articles=not args.no_articles)
@@ -141,7 +148,9 @@ def cmd_collect(args: argparse.Namespace) -> int:
     print("-" * 100)
     zero_names = ", ".join(names[z] for z in zero) or "none"
     print(f"{sum(len(r.candidates) for r in results)} candidates from {len(results)} companies; "
-          f"{len(zero)} with 0: {zero_names}. HTTP requests: {http.requests}.")
+          f"{len(zero)} with 0: {zero_names}. HTTP requests: {http.requests}. "
+          f"Firecrawl: {http.firecrawl_pages} page(s), ~{http.firecrawl_credits} credit(s)"
+          f"{' (' + http.firecrawl_off_reason + ')' if http.firecrawl_off_reason else ''}.")
     return 0
 
 
@@ -284,6 +293,23 @@ def cmd_build_site(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_summary(args: argparse.Namespace) -> int:
+    from radar import store
+    from radar.config import load_config
+    from radar.summary import run_summary_markdown
+
+    cfg = load_config()
+    base = cfg.settings.site.base_url
+    md = run_summary_markdown(cfg, args.week, args.data_dir or store.DATA_DIR,
+                              site_url=str(base) if base else None)
+    if args.append:
+        with args.append.open("a", encoding="utf-8") as f:
+            f.write(md + "\n")
+    else:
+        print(md)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):  # Windows consoles default to a legacy code page
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -298,6 +324,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_report(args)
     if args.command == "build-site":
         return cmd_build_site(args)
+    if args.command == "summary":
+        return cmd_summary(args)
     print(f"'{args.command}' is not implemented yet ({NOT_YET[args.command]}).", file=sys.stderr)
     return 2
 

@@ -1,7 +1,7 @@
 # Monitored companies (PRD §5, TDD §5.1). Adding a company = adding one entry.
 # Sources verified 14 Dec 2026 (milestone 2). App Store IDs are for the Austrian store (country=at).
 # category: neobank | broker | platform   availability: AT | EU | UK
-# newsroom.fetch: rss (the feed is the newsroom) | jina | http | firecrawl (Jina until milestone 6)
+# newsroom.fetch: rss (the feed is the newsroom) | jina | http | firecrawl (first reader; the others are fallbacks)
 # newsroom.article_pattern: regex an article link must match · date_position: inside | before | after
 
 - id: revolut

@@ -1,7 +1,7 @@
 """RSS/Atom collector (TDD §7.3).
 
 Entries whose publication date falls inside the window become candidates. When the feed
-only carries a teaser, the full article is read through Jina Reader.
+only carries a teaser, the full article is read through Jina Reader (Firecrawl as fallback).
 """
 
 from __future__ import annotations
@@ -11,7 +11,15 @@ from datetime import date
 
 import feedparser
 
-from radar.collect.base import CollectError, Http, Window, canonical_url, html_to_markdownish, parse_datetime
+from radar.collect.base import (
+    CollectError,
+    Http,
+    Window,
+    canonical_url,
+    html_to_markdownish,
+    parse_datetime,
+    read_page,
+)
 from radar.models import Candidate, SourceType, content_hash
 
 TEASER_CHARS = 600  # shorter feed bodies are treated as teasers
@@ -71,7 +79,7 @@ def collect_rss(company: str, feed_url: str, window: Window, http: Http,
         text = e.body
         if fetch_full and len(text) < TEASER_CHARS:
             try:
-                page = http.jina(e.url)
+                page = read_page(e.url, http)
                 if len(page.text) > len(text):
                     text = page.text
             except CollectError as exc:

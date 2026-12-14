@@ -1,5 +1,6 @@
 """Collector tests on saved (trimmed) sample pages; no network (TDD §14)."""
 
+import json
 from datetime import date
 from pathlib import Path
 
@@ -9,6 +10,9 @@ import pytest
 from radar.collect import collect_all, collect_company
 from radar.collect.appstore import collect_appstore
 from radar.collect.base import (
+    FIRECRAWL_URL,
+    REPO_URL,
+    USER_AGENT,
     CollectError,
     Http,
     Window,
@@ -17,7 +21,9 @@ from radar.collect.base import (
     html_published_date,
     html_to_markdownish,
     parse_datetime,
+    parse_firecrawl,
     parse_jina,
+    read_page,
 )
 from radar.collect.newsroom import collect_newsroom, markdown_links, parse_listing, pick_title
 from radar.collect.rss import collect_rss, parse_feed
@@ -41,15 +47,24 @@ class FakeWeb:
     """Routes requests to fixture files. ``r.jina.ai/<url>`` is served from ``jina`` routes."""
 
     def __init__(self, pages: dict[str, tuple[int, str]] | None = None,
-                 jina: dict[str, tuple[int, str]] | None = None, robots: str = "") -> None:
+                 jina: dict[str, tuple[int, str]] | None = None, robots: str = "",
+                 firecrawl: dict[str, tuple[int, dict]] | None = None) -> None:
         self.pages = pages or {}
         self.jina = jina or {}
+        self.firecrawl = firecrawl or {}  # target url -> (status, response JSON)
         self.robots = robots
         self.calls: list[str] = []
+        self.firecrawl_calls: list[tuple[str, dict]] = []  # (target url, headers)
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
         url = str(request.url)
         self.calls.append(url)
+        if url == FIRECRAWL_URL:
+            body = json.loads(request.content)
+            self.firecrawl_calls.append((body["url"], dict(request.headers)))
+            status, payload = self.firecrawl.get(body["url"], (200, {"success": True, "data": {
+                "markdown": "", "metadata": {"statusCode": 404}}}))
+            return httpx.Response(status, json=payload)
         if url.startswith("https://r.jina.ai/"):
             target = url.removeprefix("https://r.jina.ai/")
             status, body = self.jina.get(target, (404, "not found"))
@@ -61,8 +76,9 @@ class FakeWeb:
         return httpx.Response(status, text=body)
 
 
-def make_http(web: FakeWeb) -> Http:
-    return Http(transport=httpx.MockTransport(web), pace=False)
+def make_http(web: FakeWeb, firecrawl_key: str | None = None, max_pages: int = 200) -> Http:
+    return Http(transport=httpx.MockTransport(web), pace=False, firecrawl_key=firecrawl_key,
+                firecrawl_max_pages=max_pages)
 
 
 # --------------------------------------------------------------------------- base helpers
@@ -395,3 +411,100 @@ def test_bot_check_page_falls_back_to_listing_headline():
                            W50, make_http(web), today=TODAY)
     [c] = res.candidates
     assert c.text.startswith("[Headline only") and "first ATMs" in c.text and "Just a moment" not in c.title
+
+
+# --------------------------------------------------------------------------- Firecrawl (M6)
+
+BLOCKED_JINA = ("Title: Just a moment...\n\nMarkdown Content:\nVerify you are human by completing the "
+                "action below.")
+
+
+def fc_ok(markdown: str, **meta) -> tuple[int, dict]:
+    return 200, {"success": True, "data": {"markdown": markdown, "metadata": {"statusCode": 200, **meta}}}
+
+
+def test_parse_firecrawl_metadata_and_credits():
+    page, credits = parse_firecrawl("https://x.com/a", {"markdown": " Body ", "metadata": {
+        "title": ["Launch day", "other"], "publishedTime": "2026-12-09T23:30:00Z", "statusCode": 200}})
+    assert (page.title, page.text, page.published, credits) == ("Launch day", "Body", date(2026, 12, 10), 1)
+    _, credits = parse_firecrawl("https://x.com/a.pdf", {"markdown": "x", "metadata": {
+        "contentType": "application/pdf", "numPages": 3, "statusCode": 200}})
+    assert credits == 4  # 1 per scrape + 1 per parsed PDF page
+    with pytest.raises(CollectError, match="HTTP 404"):
+        parse_firecrawl("https://x.com/a", {"markdown": "", "metadata": {"statusCode": 404}})
+
+
+def test_user_agent_names_the_real_repo():
+    cfg = load_config()
+    assert str(cfg.settings.site.repo_url).rstrip("/") == REPO_URL and REPO_URL in USER_AGENT
+
+
+def test_bot_check_article_is_read_through_firecrawl():
+    art = "https://x.com/news/atms/"
+    listing = f"Markdown Content:\n[Revolut to launch first ATMs in the UK 10 December 2026]({art})\n"
+    web = FakeWeb(jina={"https://x.com/news": (200, listing), art: (200, BLOCKED_JINA)},
+                  firecrawl={art: fc_ok("Revolut will open its first ATMs in London. " * 3,
+                                        title="Revolut ATMs | Revolut")})
+    http = make_http(web, firecrawl_key="fc-test")
+    res = collect_newsroom("revolut", "https://x.com/news", "jina", r"x\.com/news/.+", "inside",
+                           W50, http, today=TODAY)
+    [c] = res.candidates
+    assert c.text.startswith("Revolut will open") and c.title == "Revolut ATMs"
+    assert (http.firecrawl_pages, http.firecrawl_credits) == (1, 1)
+    assert web.firecrawl_calls[0][1]["authorization"] == "Bearer fc-test"
+
+
+def test_image_pdf_is_read_through_firecrawl_ocr():
+    pdf = "https://x.com/press/a.pdf"
+    empty = "Title: a.pdf\n\nMarkdown Content:\n"
+    web = FakeWeb(jina={pdf: (200, empty)},
+                  firecrawl={pdf: fc_ok("Trade Republic launches in Croatia. " * 3,
+                                        contentType="application/pdf", numPages=2)})
+    http = make_http(web, firecrawl_key="fc-test")
+    page = read_page(pdf, http)
+    assert page.text.startswith("Trade Republic launches") and http.firecrawl_credits == 3
+
+
+def test_no_key_means_no_firecrawl_calls():
+    pdf = "https://x.com/press/a.pdf"
+    web = FakeWeb(jina={pdf: (200, "Markdown Content:\n")})
+    http = make_http(web)
+    assert not http.firecrawl_available and http.firecrawl_off_reason == "no FIRECRAWL_API_KEY"
+    assert read_page(pdf, http).text == "" and web.firecrawl_calls == []
+
+
+def test_firecrawl_listing_first_then_free_readers():
+    url = "https://de.scalable.capital/newsroom"
+    md = "[Scalable launches X 9 December 2026](https://de.scalable.capital/newsroom/x)"
+    web = FakeWeb(firecrawl={url: fc_ok(md)}, jina={url: (200, "Markdown Content:\nnothing")})
+    res = collect_newsroom("scalable", url, "firecrawl", r"/newsroom/.+", "inside", W50,
+                           make_http(web, firecrawl_key="k"), read_articles=False, today=TODAY)
+    assert res.reader == "firecrawl" and len(res.candidates) == 1
+    # without a key the free readers are tried and the reason is reported
+    web2 = FakeWeb(jina={url: (200, f"Markdown Content:\n{md}")})
+    res2 = collect_newsroom("scalable", url, "firecrawl", r"/newsroom/.+", "inside", W50, make_http(web2),
+                            read_articles=False, today=TODAY)
+    assert res2.reader == "jina" and "no FIRECRAWL_API_KEY" in res2.errors[0]
+
+
+def test_firecrawl_402_turns_it_off_for_the_run():
+    a, b = "https://x.com/a", "https://x.com/b"
+    web = FakeWeb(jina={a: (500, "down"), b: (500, "down")},
+                  firecrawl={a: (402, {"success": False, "error": "Insufficient credits"})})
+    http = make_http(web, firecrawl_key="k")
+    with pytest.raises(CollectError):
+        read_page(a, http)
+    assert "credits used up" in http.firecrawl_off_reason and http.firecrawl_pages == 0
+    with pytest.raises(CollectError):
+        read_page(b, http)
+    assert len(web.firecrawl_calls) == 1  # not called again
+
+
+def test_firecrawl_page_cap():
+    a, b = "https://x.com/a", "https://x.com/b"
+    web = FakeWeb(firecrawl={a: fc_ok("A " * 50), b: fc_ok("B " * 50)})
+    http = make_http(web, firecrawl_key="k", max_pages=1)
+    assert http.firecrawl(a).text.startswith("A")
+    with pytest.raises(CollectError, match="cap of 1"):
+        http.firecrawl(b)
+    assert len(web.firecrawl_calls) == 1
