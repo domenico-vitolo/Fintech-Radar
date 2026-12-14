@@ -188,17 +188,10 @@ def meta_json(cfg: Config, data: dict[str, Any], now: datetime) -> dict[str, Any
 
 
 def _copy_assets(out: Path) -> list[str]:
+    """Copy web/ to site/assets/; returns the vendored font files (web/fonts/*.woff2, OFL)."""
     assets = out / "assets"
     shutil.copytree(WEB_DIR, assets, ignore=shutil.ignore_patterns(".gitkeep"), dirs_exist_ok=True)
-    fonts = sorted((assets / "fonts").glob("*.woff2")) if (assets / "fonts").exists() else []
-    faces = []
-    for f in fonts:  # fonts are optional (vendored woff2); system fallbacks otherwise
-        family = "Source Serif 4" if "serif" in f.stem.lower() else "Inter"
-        style = "italic" if "italic" in f.stem.lower() else "normal"
-        faces.append(f"@font-face{{font-family:'{family}';font-style:{style};font-weight:200 900;"
-                     f"font-display:swap;src:url('fonts/{f.name}') format('woff2')}}")
-    (assets / "fonts.css").write_text("\n".join(faces) + "\n", encoding="utf-8")
-    return [f.name for f in fonts]
+    return sorted(f.name for f in (assets / "fonts").glob("*.woff2")) if (assets / "fonts").exists() else []
 
 
 def _write(out: Path, rel: str, text: str, result: SiteResult) -> None:

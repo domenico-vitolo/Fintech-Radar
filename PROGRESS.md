@@ -14,9 +14,9 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
   - Settings: new optional `site:` block (`repo_url` placeholder, `base_url: null`); both set in M6.
   - `.claude/launch.json`: new `site` preview (port 8766, serves `site/`).
 - **Tests:** 190 passing (new `tests/test_site.py`: files and data, every page has the disclaimer, one H1, no inline scripts/styles/handlers (CSP), every internal link resolves, external links open in a new tab with `noopener`, every executive-summary/trend claim links to its sources, quiet week, failed company, run status / next run, empty data, real PDF render (< 2 MB, clickable links; skipped if Chromium is missing), PDF failure hides the link). `ruff check .` clean.
-- **Check data:** the real W50 data from the M4 live run (copied to the session scratchpad; `data/` still empty, as agreed). Report #1 PDF: 4 pages (cover + 3), 121 KB, 21 clickable links. No browser console errors on any page; no horizontal scroll at 375 px.
+- **Check data:** the real W50 data from the M4 live run (copied to the session scratchpad; `data/` still empty, as agreed). Report #1 PDF: 4 pages (cover + 3), 121 KB, 21 clickable links. No browser console errors on any page; no horizontal scroll at 375 px. (PDF size before the fonts; 311 KB with them.)
 - **Deviations from the docs:**
-  - **Fonts not vendored yet:** Inter / Source Serif 4 woff2 files are not in the repo (downloading them needs the owner's OK). `site.py` writes `@font-face` rules only for files found in `web/fonts/`; until then pages and PDF use system fonts (Segoe UI / Georgia on Windows, DejaVu on the Linux runner). The build prints a warning.
+  - Fonts: vendored as planned (owner OK, 14 Dec 2026), see below. `web/fonts.css` is a fixed file (latin + latin-ext subsets with `unicode-range`), not generated.
   - Overview: "this week" = the newest week that was run or reported (not the calendar week). Charts show only tracked weeks (max 8), not 4 empty ones; with one week of data there is one bar. "Items checked" follows the company filters (category, market, company) but not type/topic (dropped items have no type).
   - "Market" filter = company availability (AT / EU / UK), as in the mockup. The PRD's "home country" filter is not offered (UI-UX §3.1 and the approved mockup don't have it).
   - Filters use `history.pushState` (UI-UX: back/forward restores filters) instead of `replaceState` (TDD §10.3). Period filter gained "All".
@@ -27,6 +27,7 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
   - Playwright 1.66 needs its own Chromium build: ran `python -m playwright install chromium` locally (the M6 workflow must do `playwright install --with-deps chromium`).
   - CSP `default-src 'self'` blocks inline `<script>`, `style="…"` attributes and `onclick` in markup; the templates and `app.js` avoid all three (a test enforces it).
   - The 🇦🇹 flag in the market badge shows as "AT" on Windows (no flag emoji there); always paired with "Austria".
+- **Fonts (owner OK, 14 Dec 2026):** Inter (400–600) and Source Serif 4 (400–600 + italic) downloaded from Google Fonts as variable woff2, `latin` and `latin-ext` subsets (6 files, 265 KB), into `web/fonts/` with their SIL OFL 1.1 licences (`OFL-Inter.txt`, `OFL-SourceSerif4.txt`). Served from the same origin (CSP `'self'`), Inter preloaded on every page and Source Serif 4 on report pages. The PDF embeds them (Chromium writes variable fonts as Type 3 glyphs with text mapping, so text stays selectable); Report #1 PDF is now 311 KB.
 - **Next:** owner check of the site (below), then Milestone 6 (automation and going online).
 
 ## Milestone 4: Weekly report (14 Dec 2026): done, owner approved

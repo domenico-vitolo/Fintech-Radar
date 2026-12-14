@@ -14,6 +14,9 @@
 {% if base_url %}<meta property="og:url" content="{{ base_url }}{{ path }}">
 {% endif %}
 <link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{ root }}assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+{% if page == "reports" and doc is defined %}<link rel="preload" href="{{ root }}assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+{% endif %}
 <link rel="stylesheet" href="{{ root }}assets/fonts.css">
 <link rel="stylesheet" href="{{ root }}assets/styles.css">
 </head>
