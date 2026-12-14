@@ -1,0 +1,237 @@
+{
+  "week": "2026-W50",
+  "mode": "weekly",
+  "started_at": "2026-12-14T22:19:56Z",
+  "finished_at": "2026-12-14T22:25:09Z",
+  "companies": {
+    "revolut": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 1,
+        "new": 1,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {
+          "bugfix": 1
+        }
+      }
+    },
+    "n26": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "bunq": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 2,
+        "new": 2,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {
+          "marketing": 2
+        }
+      }
+    },
+    "monzo": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 2,
+        "new": 2,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {
+          "not_customer_facing": 1,
+          "bugfix": 1
+        }
+      }
+    },
+    "starling": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 1,
+        "new": 1,
+        "kept": 1,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "vivid": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 1,
+        "new": 1,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {
+          "bugfix": 1
+        }
+      }
+    },
+    "traderepublic": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 3,
+        "new": 3,
+        "kept": 2,
+        "queued": 0,
+        "dropped": {
+          "bugfix": 1
+        }
+      }
+    },
+    "scalable": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "trading212": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 1,
+        "new": 1,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {
+          "bugfix": 1
+        }
+      }
+    },
+    "etoro": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 1,
+        "new": 1,
+        "kept": 1,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "bitpanda": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 1,
+        "new": 1,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {
+          "bugfix": 1
+        }
+      }
+    },
+    "flatex": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "wise": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "klarna": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 4,
+        "new": 3,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {
+          "partnership_no_customer_impact": 3
+        }
+      }
+    },
+    "paypal": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "raisin": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 1,
+        "new": 1,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {
+          "bugfix": 1
+        }
+      }
+    }
+  },
+  "totals": {
+    "candidates": 18,
+    "new": 17,
+    "kept": 4,
+    "queued": 0,
+    "dropped": {
+      "bugfix": 7,
+      "marketing": 2,
+      "not_customer_facing": 1,
+      "partnership_no_customer_impact": 3
+    }
+  },
+  "firecrawl_credits": 7,
+  "llm": {
+    "gemini-3.5-flash-lite": {
+      "calls": 20,
+      "input_tokens": 37522,
+      "output_tokens": 1845,
+      "fallback_uses": 0,
+      "overload_waits": 3
+    },
+    "gemini-3.7-flash": {
+      "calls": 3,
+      "input_tokens": 1252,
+      "output_tokens": 2736,
+      "fallback_uses": 0,
+      "overload_waits": 2
+    }
+  },
+  "report_generated": true,
+  "complete": true,
+  "warnings": [
+    "traderepublic: listing via jina: no article links found"
+  ]
+}

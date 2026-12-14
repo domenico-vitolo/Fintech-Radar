@@ -1,0 +1,177 @@
+{
+  "number": 1,
+  "week": "2026-W50",
+  "period": {
+    "from": "2026-12-07",
+    "to": "2026-12-13"
+  },
+  "published_at": "2026-12-14T22:23:32Z",
+  "metrics": {
+    "week": "2026-W50",
+    "updates_this_week": 4,
+    "updates_last_week": null,
+    "delta_vs_last_week": null,
+    "ai_features_this_week": 0,
+    "ai_features_tracked": 0,
+    "ai_features_tracked_since": "2026-W50",
+    "pricing_changes": 0,
+    "items_checked": 17,
+    "filtered_out": 13,
+    "filtered_by_reason": {
+      "bugfix": 7,
+      "partnership_no_customer_impact": 3,
+      "marketing": 2,
+      "not_customer_facing": 1
+    },
+    "queued": 0,
+    "companies_monitored": 16,
+    "companies_active": 3,
+    "companies_not_checked": [],
+    "companies_partial": [],
+    "by_company": {
+      "revolut": 0,
+      "n26": 0,
+      "bunq": 0,
+      "monzo": 0,
+      "starling": 1,
+      "vivid": 0,
+      "traderepublic": 2,
+      "scalable": 0,
+      "trading212": 0,
+      "etoro": 1,
+      "bitpanda": 0,
+      "flatex": 0,
+      "wise": 0,
+      "klarna": 0,
+      "paypal": 0,
+      "raisin": 0
+    },
+    "by_type": {
+      "product_launch": 3,
+      "ai_feature": 0,
+      "pricing_change": 0,
+      "ux_change": 1
+    },
+    "last_week_by_type": null,
+    "by_topic": {
+      "investing_wealth": 2,
+      "ai_assistance": 1,
+      "platform_everyday": 3,
+      "financial_health": 0,
+      "payments": 1,
+      "young_customers": 0,
+      "trust_security": 0,
+      "market_moves": 1
+    },
+    "most_active": [
+      {
+        "company": "traderepublic",
+        "count": 2
+      },
+      {
+        "company": "etoro",
+        "count": 1
+      },
+      {
+        "company": "starling",
+        "count": 1
+      }
+    ],
+    "ai_role_split": {
+      "replaces_human": 0,
+      "supports_human": 0,
+      "self_service": 0
+    },
+    "ai_features_by_company": {},
+    "deep_dive_topics": [
+      "investing_wealth",
+      "platform_everyday"
+    ],
+    "quiet_topics": [
+      "ai_assistance",
+      "financial_health",
+      "payments",
+      "young_customers",
+      "trust_security",
+      "market_moves"
+    ],
+    "update_ids_digest": "d4e25a0eac687a92"
+  },
+  "sections": {
+    "executive_summary": [
+      {
+        "text": "Trade Republic launched a free Joint Account that allows two holders to share a current account, receive individual cards, earn 2.5% interest on uninvested cash, and invest together in stocks, ETFs, and bonds.",
+        "update_ids": [
+          "traderepublic-2026-12-08-47ff7d"
+        ]
+      },
+      {
+        "text": "Trade Republic launched its platform in Croatia and Bulgaria, offering 4% interest on cash, trading from 1 euro, and 1% Saveback on card payments.",
+        "update_ids": [
+          "traderepublic-2026-12-10-5e6fce"
+        ]
+      },
+      {
+        "text": "eToro released a redesigned app with faster navigation, fewer taps required to trade, a clearer portfolio view, and proactive updates from the AI assistant Tori.",
+        "update_ids": [
+          "etoro-2026-12-09-a7ab37"
+        ]
+      },
+      {
+        "text": "Starling added payee photos and nicknames, enabling customers to attach profile pictures and custom names to entries in their payee list.",
+        "update_ids": [
+          "starling-2026-12-08-ef5a00"
+        ]
+      }
+    ],
+    "ai_tracker_analysis": [],
+    "deep_dives": [
+      {
+        "topic": "investing_wealth",
+        "paragraphs": [
+          {
+            "text": "Trade Republic expanded its investment offering by introducing a free Joint Account, allowing two users to jointly invest in stocks, ETFs, and bonds while receiving 2.5% interest on uninvested cash balances.",
+            "update_ids": [
+              "traderepublic-2026-12-08-47ff7d"
+            ]
+          },
+          {
+            "text": "Trade Republic also expanded geographically into Croatia and Bulgaria, bringing trading from 1 euro, 4% interest on cash, and 1% Saveback on card transactions to both markets.",
+            "update_ids": [
+              "traderepublic-2026-12-10-5e6fce"
+            ]
+          }
+        ]
+      },
+      {
+        "topic": "platform_everyday",
+        "paragraphs": [
+          {
+            "text": "Trade Republic introduced a free Joint Account that provides two holders with a shared current account, individual cards, and 2.5% interest on uninvested funds.",
+            "update_ids": [
+              "traderepublic-2026-12-08-47ff7d"
+            ]
+          },
+          {
+            "text": "eToro redesigned its mobile application for faster navigation, fewer taps to trade, and clearer portfolio monitoring alongside proactive updates from its AI assistant Tori. In everyday account management, Starling enabled users to add profile pictures and nicknames to payees directly from the payee list.",
+            "update_ids": [
+              "etoro-2026-12-09-a7ab37",
+              "starling-2026-12-08-ef5a00"
+            ]
+          }
+        ]
+      }
+    ],
+    "quiet_topics": [
+      "ai_assistance",
+      "financial_health",
+      "payments",
+      "young_customers",
+      "trust_security",
+      "market_moves"
+    ],
+    "trends": []
+  },
+  "model": "gemini-3.7-flash",
+  "analysis": "ok"
+}

@@ -1,0 +1,119 @@
+[
+  {
+    "company": "bitpanda",
+    "url": "https://apps.apple.com/at/app/bitpanda-krypto-aktien-etf/id1449018960",
+    "title": "Bitpanda: Krypto, Aktien & ETF 3.38.1 (App Store)",
+    "source_type": "app_store",
+    "published": "2026-12-10",
+    "reason": "bugfix",
+    "detail": null
+  },
+  {
+    "company": "bunq",
+    "url": "https://press.bunq.com/277346-cash-strapped-brits-going-dutch-at-christmas-as-shared-bills-hit-170-million",
+    "title": "Cash strapped Brits going Dutch at Christmas as shared bills hit £170 million",
+    "source_type": "rss",
+    "published": "2026-12-08",
+    "reason": "marketing",
+    "detail": null
+  },
+  {
+    "company": "bunq",
+    "url": "https://press.bunq.com/277872-nederlandse-spaarders-besteden-meer-aan-feestdagen-dan-andere-europeanen",
+    "title": "Nederlandse spaarders besteden meer aan feestdagen dan andere Europeanen",
+    "source_type": "rss",
+    "published": "2026-12-09",
+    "reason": "marketing",
+    "detail": null
+  },
+  {
+    "company": "klarna",
+    "url": "https://www.klarna.com/international/press/woo-names-klarna-a-preferred-partner-in-new-global-deal/",
+    "title": "Woo names Klarna a preferred partner in new global deal",
+    "source_type": "newsroom",
+    "published": "2026-12-08",
+    "reason": "partnership_no_customer_impact",
+    "detail": null
+  },
+  {
+    "company": "klarna",
+    "url": "https://www.klarna.com/international/press/klarna-partners-with-bestsecret-to-bring-flexible-payments-to-premium-fashion-shoppers-across-16-european-markets/",
+    "title": "Klarna partners with BESTSECRET to bring flexible payments to premium fashion shoppers across 16 European markets",
+    "source_type": "newsroom",
+    "published": "2026-12-09",
+    "reason": "partnership_no_customer_impact",
+    "detail": null
+  },
+  {
+    "company": "klarna",
+    "url": "https://www.klarna.com/international/press/sound-on-checkout-easy-klarna-now-live-at-teufel-across-19-european-markets/",
+    "title": "Sound on, checkout easy: Klarna now live at Teufel across 19 European markets",
+    "source_type": "newsroom",
+    "published": "2026-12-10",
+    "reason": "partnership_no_customer_impact",
+    "detail": null
+  },
+  {
+    "company": "monzo",
+    "url": "https://monzo.com/blog/using-ai-agents-to-test-our-banks-security",
+    "title": "Using AI agents to test our bank's security",
+    "source_type": "newsroom",
+    "published": "2026-12-07",
+    "reason": "not_customer_facing",
+    "detail": null
+  },
+  {
+    "company": "monzo",
+    "url": "https://apps.apple.com/at/app/monzo-bank-mobile-banking/id1052238659",
+    "title": "Monzo Bank - Mobile Banking 8.13.0 (App Store)",
+    "source_type": "app_store",
+    "published": "2026-12-10",
+    "reason": "bugfix",
+    "detail": null
+  },
+  {
+    "company": "raisin",
+    "url": "https://apps.apple.com/at/app/raisin-verm%C3%B6gen-aufbauen/id1515520813",
+    "title": "Raisin: Vermögen aufbauen 6.9.1 (App Store)",
+    "source_type": "app_store",
+    "published": "2026-12-11",
+    "reason": "bugfix",
+    "detail": null
+  },
+  {
+    "company": "revolut",
+    "url": "https://apps.apple.com/at/app/revolut-mehr-als-eine-bank/id932493382",
+    "title": "Revolut — Mehr als eine Bank 10.160 (App Store)",
+    "source_type": "app_store",
+    "published": "2026-12-10",
+    "reason": "bugfix",
+    "detail": null
+  },
+  {
+    "company": "traderepublic",
+    "url": "https://apps.apple.com/at/app/trade-republic-broker-bank/id1410703839",
+    "title": "Trade Republic: Broker & Bank 4.2651.0 (App Store)",
+    "source_type": "app_store",
+    "published": "2026-12-12",
+    "reason": "bugfix",
+    "detail": null
+  },
+  {
+    "company": "trading212",
+    "url": "https://apps.apple.com/at/app/trading-212-stocks-etfs/id566325832",
+    "title": "Trading 212 - Stocks & ETFs 8.60.0 (App Store)",
+    "source_type": "app_store",
+    "published": "2026-12-11",
+    "reason": "bugfix",
+    "detail": null
+  },
+  {
+    "company": "vivid",
+    "url": "https://apps.apple.com/at/app/vivid-business-und-personal/id1504417378",
+    "title": "Vivid Business und Personal 4.57.0 (App Store)",
+    "source_type": "app_store",
+    "published": "2026-12-09",
+    "reason": "bugfix",
+    "detail": null
+  }
+]

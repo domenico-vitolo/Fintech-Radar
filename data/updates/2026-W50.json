@@ -1,0 +1,93 @@
+[
+  {
+    "id": "starling-2026-12-08-ef5a00",
+    "company": "starling",
+    "date": "2026-12-08",
+    "week": "2026-W50",
+    "type": "product_launch",
+    "title": "Starling Adds Payee Photos and Nicknames",
+    "summary": "Customers can now add profile pictures and personal nicknames to payees in their payee list by selecting a payee, tapping 'Manage', and choosing 'Edit'.",
+    "topics": [
+      "platform_everyday",
+      "payments"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [],
+    "source_url": "https://apps.apple.com/at/app/starling-mobile-banking/id956806430",
+    "source_type": "app_store",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-14T22:22:03Z"
+  },
+  {
+    "id": "traderepublic-2026-12-08-47ff7d",
+    "company": "traderepublic",
+    "date": "2026-12-08",
+    "week": "2026-W50",
+    "type": "product_launch",
+    "title": "Trade Republic Launches Free Joint Account With 2.5% Interest",
+    "summary": "Trade Republic has launched a free Joint Account allowing two holders to share a current account, receive individual cards, earn 2.5% interest on uninvested cash, and invest together in stocks, ETFs, and bonds.",
+    "topics": [
+      "investing_wealth",
+      "platform_everyday"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [],
+    "source_url": "https://assets.traderepublic.com/assets/files/PR_JointAccount_DE_EN.pdf",
+    "source_type": "newsroom",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-14T22:22:19Z"
+  },
+  {
+    "id": "etoro-2026-12-09-a7ab37",
+    "company": "etoro",
+    "date": "2026-12-09",
+    "week": "2026-W50",
+    "type": "ux_change",
+    "title": "eToro App Redesign and Performance Upgrade",
+    "summary": "eToro has launched a redesigned app that is faster, requires fewer taps to trade, features a clearer portfolio view, and includes proactive updates from the AI assistant Tori.",
+    "topics": [
+      "platform_everyday",
+      "ai_assistance"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [],
+    "source_url": "https://apps.apple.com/at/app/etoro-handeln-investieren/id674984916",
+    "source_type": "app_store",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-14T22:22:32Z"
+  },
+  {
+    "id": "traderepublic-2026-12-10-5e6fce",
+    "company": "traderepublic",
+    "date": "2026-12-10",
+    "week": "2026-W50",
+    "type": "product_launch",
+    "title": "Trade Republic launches in Croatia and Bulgaria",
+    "summary": "Trade Republic has launched its platform in Croatia and Bulgaria, offering 4% interest on cash, trading from 1 euro, and 1% Saveback on card payments.",
+    "topics": [
+      "market_moves",
+      "investing_wealth"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [
+      "BG",
+      "HR"
+    ],
+    "source_url": "https://assets.traderepublic.com/assets/files/PR_CroatiaBulgaria_INT_en.pdf",
+    "source_type": "newsroom",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-14T22:22:13Z"
+  }
+]
