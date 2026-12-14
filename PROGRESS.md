@@ -4,7 +4,7 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
 
 ---
 
-## Milestone 6: Automation and going online (14 Dec 2026): done, waiting for owner check
+## Milestone 6: Automation and going online (14 Dec 2026): done, owner approved
 - **Built:**
   - **Firecrawl client** (`radar/collect/base.py`): `/v2/scrape` (markdown, `onlyMainContent`, 60 s timeout, default PDF parser = text then OCR), paced 1 per 6.5 s (free plan: 10 scrapes/min), retries on 429/5xx, page cap per run (`max_firecrawl_pages_per_run`), credits counted (1 + parsed PDF pages) into `RunLog.firecrawl_credits`. HTTP 401/402 (bad key / credits used up) turns Firecrawl off for the rest of the run; the run carries on with the free readers. Key from `FIRECRAWL_API_KEY` (env or local `.env`), never logged.
   - `read_page`: Jina first, Firecrawl when Jina fails, returns a bot-check page or no readable text (image-only PDFs). Used for articles and RSS teasers. Listings try readers in order: `firecrawl` → jina → http; `jina` → firecrawl → http; `http` → jina → firecrawl.
@@ -26,7 +26,8 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
   - The site says "next run Mon 21 Dec" although the schedule is off until M8; it will be true once the crons are switched on.
   - `gh` is logged in on this PC as `domenico-vitolo` (repo scope); used for repo creation, Pages and starting runs (`gh workflow run weekly.yml -f mode=weekly`).
   - W50 now keeps 4 updates (M4's scratch run kept 5): same sources, model judgement varies a little between runs.
-- **Next:** owner opens the public link and checks it; then Milestone 7 (4-week backfill: implement `python -m radar backfill`, run it via the workflow's `backfill` mode).
+- **Owner check (14 Dec 2026):** approved (public site on laptop and phone).
+- **Next:** Milestone 7 (4-week backfill: implement `python -m radar backfill`, run it via the workflow's `backfill` mode).
 
 ## Milestone 5: Report web page, PDF and website (14 Dec 2026): done, owner approved
 - **Built:**
