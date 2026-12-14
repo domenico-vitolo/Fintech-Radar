@@ -1,8 +1,8 @@
 {
   "week": "2026-W47",
-  "mode": "backfill",
-  "started_at": "2026-12-14T22:58:03Z",
-  "finished_at": "2026-12-14T23:03:53Z",
+  "mode": "rerun",
+  "started_at": "2026-12-14T23:15:44Z",
+  "finished_at": "2026-12-14T23:18:44Z",
   "companies": {
     "revolut": {
       "status": "ok",
@@ -31,12 +31,10 @@
       "error": null,
       "counts": {
         "candidates": 12,
-        "new": 6,
-        "kept": 2,
+        "new": 0,
+        "kept": 0,
         "queued": 0,
-        "dropped": {
-          "marketing": 2
-        }
+        "dropped": {}
       }
     },
     "monzo": {
@@ -122,13 +120,11 @@
       "status": "ok",
       "error": null,
       "counts": {
-        "candidates": 2,
-        "new": 1,
+        "candidates": 0,
+        "new": 0,
         "kept": 0,
         "queued": 0,
-        "dropped": {
-          "marketing": 1
-        }
+        "dropped": {}
       }
     },
     "flatex": {
@@ -137,10 +133,11 @@
       "counts": {
         "candidates": 2,
         "new": 2,
-        "kept": 1,
+        "kept": 0,
         "queued": 0,
         "dropped": {
-          "hiring": 1
+          "hiring": 1,
+          "unverifiable": 1
         }
       }
     },
@@ -160,11 +157,10 @@
       "error": null,
       "counts": {
         "candidates": 4,
-        "new": 4,
+        "new": 3,
         "kept": 2,
         "queued": 0,
         "dropped": {
-          "funding": 1,
           "hiring": 1
         }
       }
@@ -195,43 +191,33 @@
     }
   },
   "totals": {
-    "candidates": 24,
-    "new": 17,
-    "kept": 6,
+    "candidates": 22,
+    "new": 9,
+    "kept": 3,
     "queued": 0,
     "dropped": {
-      "marketing": 3,
       "hiring": 5,
-      "funding": 1
+      "unverifiable": 1
     }
   },
-  "firecrawl_credits": 32,
+  "firecrawl_credits": 0,
   "llm": {
     "gemini-3.5-flash-lite": {
-      "calls": 24,
-      "input_tokens": 55836,
-      "output_tokens": 3140,
+      "calls": 10,
+      "input_tokens": 46049,
+      "output_tokens": 1324,
       "fallback_uses": 0,
-      "overload_waits": 2
+      "overload_waits": 0
     },
     "gemini-3.7-flash": {
       "calls": 1,
-      "input_tokens": 1535,
-      "output_tokens": 3796,
+      "input_tokens": 1411,
+      "output_tokens": 3377,
       "fallback_uses": 0,
       "overload_waits": 0
     }
   },
   "report_generated": true,
   "complete": true,
-  "warnings": [
-    "revolut: listing via jina: HTTP 401 for https://r.jina.ai/https://www.revolut.com/news/",
-    "monzo: listing via jina: HTTP 401 for https://r.jina.ai/https://monzo.com/blog",
-    "vivid: listing via jina: HTTP 401 for https://r.jina.ai/https://vivid.money/en-eu/blog/",
-    "traderepublic: listing via jina: HTTP 401 for https://r.jina.ai/https://traderepublic.com/en-de/about",
-    "bitpanda: listing via jina: HTTP 401 for https://r.jina.ai/https://group.bitpanda.com/news-and-media",
-    "flatex: listing via jina: HTTP 401 for https://r.jina.ai/https://flatexdegiro.com/English/newsroom/news/default.aspx",
-    "klarna: listing via jina: HTTP 401 for https://r.jina.ai/https://www.klarna.com/international/press/",
-    "merged 2 duplicate update(s) after extraction"
-  ]
+  "warnings": []
 }

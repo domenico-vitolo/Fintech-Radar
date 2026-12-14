@@ -12,7 +12,7 @@
     "updates_last_week": 4,
     "delta_vs_last_week": -2,
     "ai_features_this_week": 0,
-    "ai_features_tracked": 1,
+    "ai_features_tracked": 2,
     "ai_features_tracked_since": "2026-W47",
     "pricing_changes": 0,
     "items_checked": 12,
@@ -83,7 +83,7 @@
       "self_service": 0
     },
     "ai_features_by_company": {
-      "klarna": 1
+      "klarna": 2
     },
     "deep_dive_topics": [
       "platform_everyday",

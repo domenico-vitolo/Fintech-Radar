@@ -5,22 +5,23 @@
     "from": "2026-11-16",
     "to": "2026-11-22"
   },
-  "published_at": "2026-12-14T23:02:56Z",
+  "published_at": "2026-12-14T23:17:56Z",
   "metrics": {
     "week": "2026-W47",
-    "updates_this_week": 6,
+    "updates_this_week": 5,
     "updates_last_week": null,
     "delta_vs_last_week": null,
-    "ai_features_this_week": 1,
-    "ai_features_tracked": 1,
+    "ai_features_this_week": 2,
+    "ai_features_tracked": 2,
     "ai_features_tracked_since": "2026-W47",
     "pricing_changes": 0,
     "items_checked": 15,
-    "filtered_out": 9,
+    "filtered_out": 10,
     "filtered_by_reason": {
       "hiring": 5,
       "marketing": 3,
-      "funding": 1
+      "funding": 1,
+      "unverifiable": 1
     },
     "queued": 0,
     "companies_monitored": 16,
@@ -30,7 +31,7 @@
     "by_company": {
       "revolut": 0,
       "n26": 1,
-      "bunq": 2,
+      "bunq": 1,
       "monzo": 0,
       "starling": 0,
       "vivid": 0,
@@ -46,8 +47,8 @@
       "raisin": 0
     },
     "by_type": {
-      "product_launch": 5,
-      "ai_feature": 1,
+      "product_launch": 3,
+      "ai_feature": 2,
       "pricing_change": 0,
       "ux_change": 0
     },
@@ -57,19 +58,19 @@
       "ai_assistance": 2,
       "platform_everyday": 2,
       "financial_health": 0,
-      "payments": 3,
+      "payments": 2,
       "young_customers": 0,
       "trust_security": 0,
-      "market_moves": 2
+      "market_moves": 1
     },
     "most_active": [
       {
-        "company": "bunq",
+        "company": "klarna",
         "count": 2
       },
       {
-        "company": "klarna",
-        "count": 2
+        "company": "bunq",
+        "count": 1
       },
       {
         "company": "flatex",
@@ -83,64 +84,64 @@
     "ai_role_split": {
       "replaces_human": 0,
       "supports_human": 0,
-      "self_service": 1
+      "self_service": 2
     },
     "ai_features_by_company": {
-      "klarna": 1
+      "klarna": 2
     },
     "deep_dive_topics": [
       "investing_wealth",
       "ai_assistance",
       "platform_everyday",
-      "payments",
-      "market_moves"
+      "payments"
     ],
     "quiet_topics": [
       "financial_health",
       "young_customers",
-      "trust_security"
+      "trust_security",
+      "market_moves"
     ],
-    "update_ids_digest": "36a811a50e3b29ed"
+    "update_ids_digest": "6f2a2566dee86fb7"
   },
   "sections": {
     "executive_summary": [
       {
-        "text": "N26 launched N26 Aura, a premium personal and business bank account in Germany priced at €55 per month with trading, cashback, savings interest, and insurance perks.",
+        "text": "N26 launched N26 Aura, a premium personal and business account in Germany that integrates banking, investments, travel perks, partner subscriptions, and a ceramic mirror-finish card for €55 per month.",
         "update_ids": [
           "n26-2026-11-19-f8b946"
         ]
       },
       {
-        "text": "bunq introduced Wero peer-to-peer and online checkout payments across all 27 EU markets where it operates.",
+        "text": "bunq launched Wero payments and money transfers directly in its app across all 27 EU countries where it operates.",
         "update_ids": [
-          "bunq-2026-11-20-075748",
-          "bunq-2026-11-20-b20e2e"
+          "bunq-2026-11-20-075748"
         ]
       },
       {
-        "text": "flatexDEGIRO rolled out a securities lending program in Germany, allowing retail clients to earn additional lending fees.",
-        "update_ids": [
-          "flatex-2026-11-17-2ead6b"
-        ]
-      },
-      {
-        "text": "Klarna introduced an AI assistant for shopping, bookings, and administrative tasks, opening an early access waitlist.",
+        "text": "Klarna introduced an AI assistant to handle shopping, returns, bookings, and everyday tasks, opening a waitlist for early users.",
         "update_ids": [
           "klarna-2026-11-17-f2812a"
         ]
       },
       {
-        "text": "Klarna enabled its payment and financing methods within Adyen's AI agent checkout.",
+        "text": "Klarna enabled payment options for purchases executed by AI shopping agents via an integration with Adyen Agentic checkout.",
         "update_ids": [
           "klarna-2026-11-20-ae032f"
+        ]
+      },
+      {
+        "text": "flatexDEGIRO introduced a securities lending program for retail investors in Germany to earn additional fees alongside dividends and share price appreciation.",
+        "update_ids": [
+          "flatex-2026-11-17-2ead6b"
         ]
       }
     ],
     "ai_tracker_analysis": [
       {
-        "text": "Klarna announced a new customer self-service AI assistant designed to handle shopping, bookings, and everyday administrative tasks. The assistant is currently accessible via a waitlist for early access.",
+        "text": "Klarna introduced two AI features operating in customer self-service roles. The company opened a waitlist for an assistant handling bookings, returns, and daily shopping tasks, and enabled AI shopping agents to complete checkout transactions via Adyen Agentic using Klarna flexible payments.",
         "update_ids": [
-          "klarna-2026-11-17-f2812a"
+          "klarna-2026-11-17-f2812a",
+          "klarna-2026-11-20-ae032f"
         ]
       }
     ],
@@ -149,7 +150,7 @@
         "topic": "investing_wealth",
         "paragraphs": [
           {
-            "text": "flatexDEGIRO launched securities lending for retail investors in Germany, enabling customers to earn fees on top of share price gains and dividends. N26 added stock and crypto trading as part of its newly launched N26 Aura account in Germany, which is priced at €55 per month and also includes interest on savings.",
+            "text": "flatexDEGIRO launched a securities lending program in Germany, allowing retail clients to generate extra revenue from lending fees on top of share performance and dividends. In the same market, N26 bundled investment access into its new N26 Aura account alongside banking and travel benefits for €55 per month.",
             "update_ids": [
               "flatex-2026-11-17-2ead6b",
               "n26-2026-11-19-f8b946"
@@ -161,7 +162,7 @@
         "topic": "ai_assistance",
         "paragraphs": [
           {
-            "text": "Klarna introduced an AI assistant to automate shopping, bookings, and everyday admin tasks for consumers, with access initially granted via a waitlist. In parallel, Klarna expanded its AI-related commerce integration by making its financing and payment options available to shoppers inside Adyen's AI agent checkout.",
+            "text": "Klarna expanded its AI offerings with an assistant for everyday tasks, shopping, bookings, and returns, accessible via an early-access waitlist. In addition, the provider integrated with Adyen Agentic, permitting AI shopping agents to execute purchases using Klarna checkout methods.",
             "update_ids": [
               "klarna-2026-11-17-f2812a",
               "klarna-2026-11-20-ae032f"
@@ -173,7 +174,7 @@
         "topic": "platform_everyday",
         "paragraphs": [
           {
-            "text": "N26 broadened its everyday banking offering in Germany with the N26 Aura tier, bundling account management with partner subscriptions, travel perks, insurance, and cashback for €55 per month. Klarna moved into daily organizational management by launching an AI assistant to handle everyday admin tasks and bookings alongside shopping.",
+            "text": "N26 introduced N26 Aura in Germany, a high-tier personal and business plan priced at €55 per month covering daily banking, partner subscriptions, and a ceramic card. Klarna also addressed daily routines by launching an AI assistant designed to manage everyday tasks, bookings, and returns.",
             "update_ids": [
               "n26-2026-11-19-f8b946",
               "klarna-2026-11-17-f2812a"
@@ -185,23 +186,10 @@
         "topic": "payments",
         "paragraphs": [
           {
-            "text": "bunq integrated Wero payments across all 27 EU markets where it operates, allowing direct money transfers, peer-to-peer payments, and online checkout in the app. Meanwhile, Klarna made its pay in full, installments, and financing methods available to merchants through Adyen's AI agent checkout.",
+            "text": "bunq expanded cross-border payment options by rolling out in-app Wero payments and transfers across all 27 EU markets where it is active. Meanwhile, Klarna made its flexible payment options available for automated agentic purchases through Adyen Agentic checkout.",
             "update_ids": [
               "bunq-2026-11-20-075748",
-              "bunq-2026-11-20-b20e2e",
               "klarna-2026-11-20-ae032f"
-            ]
-          }
-        ]
-      },
-      {
-        "topic": "market_moves",
-        "paragraphs": [
-          {
-            "text": "bunq expanded its payment functionality across Europe by rolling out Wero payments and transfers across all 27 EU member states in which it operates.",
-            "update_ids": [
-              "bunq-2026-11-20-075748",
-              "bunq-2026-11-20-b20e2e"
             ]
           }
         ]
@@ -210,11 +198,12 @@
     "quiet_topics": [
       "financial_health",
       "young_customers",
-      "trust_security"
+      "trust_security",
+      "market_moves"
     ],
     "trends": [
       {
-        "text": "flatexDEGIRO and N26 both expanded their retail product offerings in Germany, with flatexDEGIRO launching securities lending and N26 rolling out the N26 Aura premium account.",
+        "text": "flatexDEGIRO and N26 both introduced new retail products in the German market, with flatexDEGIRO launching securities lending and N26 introducing its N26 Aura account.",
         "update_ids": [
           "flatex-2026-11-17-2ead6b",
           "n26-2026-11-19-f8b946"
@@ -222,7 +211,7 @@
         "company_count": 2
       },
       {
-        "text": "bunq and Klarna both expanded their payment acceptance footprints, with bunq introducing Wero across the EU and Klarna integrating into Adyen's AI agent checkout.",
+        "text": "bunq and Klarna both expanded digital payment reach, with bunq deploying Wero transfers across 27 EU countries and Klarna integrating into Adyen checkout agents.",
         "update_ids": [
           "bunq-2026-11-20-075748",
           "klarna-2026-11-20-ae032f"

@@ -28,8 +28,8 @@
     "date": "2026-11-17",
     "week": "2026-W47",
     "type": "ai_feature",
-    "title": "Klarna introduces AI assistant for shopping and everyday tasks",
-    "summary": "Klarna announced a new AI assistant that handles shopping, bookings, and everyday admin tasks for customers. A waitlist is currently open for early access.",
+    "title": "Klarna launches AI assistant for shopping and everyday tasks",
+    "summary": "Klarna announced a new AI assistant that handles shopping, returns, bookings, and everyday tasks for customers. A waitlist is now open for early users.",
     "topics": [
       "ai_assistance",
       "platform_everyday"
@@ -42,7 +42,7 @@
     "also_seen_in": [],
     "confidence": "high",
     "model": "gemini-3.5-flash-lite",
-    "extracted_at": "2026-12-14T23:02:17Z"
+    "extracted_at": "2026-12-14T23:17:44Z"
   },
   {
     "id": "n26-2026-11-19-f8b946",
@@ -50,11 +50,11 @@
     "date": "2026-11-19",
     "week": "2026-W47",
     "type": "product_launch",
-    "title": "N26 unveils N26 Aura premium account in Germany",
-    "summary": "N26 has launched N26 Aura, a new premium personal and business bank account in Germany priced at €55 per month, offering cashback, savings interest, stock and crypto trading, partner subscriptions, travel perks, and insurance.",
+    "title": "N26 launches new signature account N26 Aura in Germany",
+    "summary": "N26 introduced N26 Aura, a new premium personal and business bank account in Germany combining daily banking, investments, travel perks, partner subscriptions, and a ceramic mirror-finish card for €55 per month.",
     "topics": [
-      "investing_wealth",
-      "platform_everyday"
+      "platform_everyday",
+      "investing_wealth"
     ],
     "pricing_direction": null,
     "ai_role": null,
@@ -66,7 +66,7 @@
     "also_seen_in": [],
     "confidence": "high",
     "model": "gemini-3.5-flash-lite",
-    "extracted_at": "2026-12-14T23:01:04Z"
+    "extracted_at": "2026-12-14T23:17:21Z"
   },
   {
     "id": "bunq-2026-11-20-075748",
@@ -89,60 +89,36 @@
     "source_type": "rss",
     "also_seen_in": [
       "https://press.bunq.com/274841-bunq-e-la-prima-banca-a-offrire-wero-ai-propri-utenti-in-tutta-l-unione-europea",
-      "https://press.bunq.com/274842-bunq-devient-la-premiere-banque-a-proposer-wero-a-ses-utilisateurs-dans-toute-l-ue"
-    ],
-    "confidence": "low",
-    "model": "gemini-3.5-flash-lite",
-    "extracted_at": "2026-12-14T23:01:21Z"
-  },
-  {
-    "id": "bunq-2026-11-20-b20e2e",
-    "company": "bunq",
-    "date": "2026-11-20",
-    "week": "2026-W47",
-    "type": "product_launch",
-    "title": "bunq adds Wero payments across the EU",
-    "summary": "bunq launched Wero peer-to-peer and online checkout payments for its users across all 27 EU markets where it operates.",
-    "topics": [
-      "payments",
-      "market_moves"
-    ],
-    "pricing_direction": null,
-    "ai_role": null,
-    "markets": [
-      "EU"
-    ],
-    "source_url": "https://press.bunq.com/274840-bunq-becomes-first-bank-to-offer-wero-to-its-users-across-the-eu",
-    "source_type": "rss",
-    "also_seen_in": [
+      "https://press.bunq.com/274842-bunq-devient-la-premiere-banque-a-proposer-wero-a-ses-utilisateurs-dans-toute-l-ue",
+      "https://press.bunq.com/274840-bunq-becomes-first-bank-to-offer-wero-to-its-users-across-the-eu",
       "https://press.bunq.com/274866-bunq-breidt-wero-aanbod-uit-naar-alle-eu-landen",
       "https://press.bunq.com/274865-bunq-breidt-wero-aanbod-uit-naar-alle-eu-landen",
       "https://press.bunq.com/274839-bunq-se-convierte-en-el-primer-banco-en-ofrecer-wero-en-toda-la-ue-para-sus-usuarios"
     ],
     "confidence": "low",
     "model": "gemini-3.5-flash-lite",
-    "extracted_at": "2026-12-14T23:01:16Z"
+    "extracted_at": "2026-12-14T23:01:21Z"
   },
   {
     "id": "klarna-2026-11-20-ae032f",
     "company": "klarna",
     "date": "2026-11-20",
     "week": "2026-W47",
-    "type": "product_launch",
-    "title": "Klarna: Adyen merchants can now offer Klarna in AI agent checkout",
-    "summary": "Shoppers using Adyen's AI agent checkout can now pay with Klarna options such as paying in full, in installments, or via financing.",
+    "type": "ai_feature",
+    "title": "Klarna available in Adyen AI agent checkout",
+    "summary": "Shoppers can now pay with Klarna when an AI shopping agent checks out for them through Adyen Agentic, enabling flexible payment options for AI-driven purchases.",
     "topics": [
-      "payments",
-      "ai_assistance"
+      "ai_assistance",
+      "payments"
     ],
     "pricing_direction": null,
-    "ai_role": null,
+    "ai_role": "self_service",
     "markets": [],
     "source_url": "https://www.klarna.com/international/press/adyen-merchants-can-now-offer-klarna-in-ai-agent-checkout/",
     "source_type": "newsroom",
     "also_seen_in": [],
     "confidence": "high",
     "model": "gemini-3.5-flash-lite",
-    "extracted_at": "2026-12-14T23:02:12Z"
+    "extracted_at": "2026-12-14T23:17:42Z"
   }
 ]
