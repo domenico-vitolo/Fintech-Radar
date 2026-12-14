@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fintech Radar (mockup)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF9;--surface:#FFFFFF;--surface-muted:#F4F4F5;--text:#111827;--text-secondary:#4B5563;--text-muted:#6B7280;
+  --border:#E5E7EB;--accent:#0F766E;--accent-hover:#115E59;--accent-tint:#F0FDFA;--warning:#B45309;--danger:#B91C1C;
+  --t-launch:#1D4ED8;--t-launch-bg:#EFF6FF;--t-ai:#6D28D9;--t-ai-bg:#F5F3FF;--t-price:#B45309;--t-price-bg:#FFFBEB;--t-ux:#15803D;--t-ux-bg:#F0FDF4;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Source Serif 4',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--sans)}
+a{color:var(--accent);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-weight:600;margin:0}
+h1{font-size:30px;line-height:1.2}h2{font-size:24px;line-height:1.25}h3{font-size:20px;line-height:1.3}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.sample{background:#FEF3C7;color:#78350F;font-size:13px;text-align:center;padding:6px 16px}
+header.top{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.topin{display:flex;align-items:center;gap:28px;height:60px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--text);font-size:17px}
+.brand svg{color:var(--accent)}
+nav.tabs{display:flex;gap:24px;height:100%}
+nav.tabs a{display:flex;align-items:center;color:var(--text-secondary);font-size:15px;font-weight:500;border-bottom:2px solid transparent;height:100%;text-decoration:none}
+nav.tabs a[aria-current=page]{color:var(--accent);border-bottom-color:var(--accent)}
+.toplink{margin-left:auto;color:var(--text-secondary);font-size:15px;font-weight:500}
+.toplink[aria-current=page]{color:var(--accent)}
+.btn.menubtn{display:none;margin-left:auto}
+main{padding:32px 0 64px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:6px;font:500 15px var(--sans);cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none}
+.btn:hover{text-decoration:none;border-color:#D1D5DB}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn svg{width:18px;height:18px}
+.meta{color:var(--text-muted);font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.meta svg{width:16px;height:16px}
+.intro p{font-size:20px;line-height:1.4;max-width:760px;margin:0 0 16px}
+.introrow{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.tile{background:var(--surface-muted);border-radius:8px;padding:16px}
+.tile .l{font-size:13px;color:var(--text-secondary)}
+.tile .n{font-size:32px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.tile .c{font-size:12px;color:var(--text-muted)}
+.tile .c.up{color:var(--t-ux)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:24px}
+.filters .lbl{display:inline-flex;align-items:center;gap:6px;color:var(--text-secondary);font-size:14px;margin-right:4px}
+details.dd{position:relative}
+details.dd>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-size:14px;color:var(--text-secondary);cursor:pointer;user-select:none}
+details.dd>summary::-webkit-details-marker{display:none}
+details.dd.active>summary{background:var(--accent-tint);border-color:var(--accent);color:var(--accent)}
+details.dd>summary svg{width:16px;height:16px}
+.ddpanel{position:absolute;top:calc(100% + 6px);left:0;z-index:30;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:8px;min-width:220px;max-height:320px;overflow:auto}
+.ddpanel label{display:flex;align-items:center;gap:10px;padding:8px;border-radius:6px;font-size:14px;cursor:pointer;min-height:40px}
+.ddpanel label:hover{background:var(--surface-muted)}
+.ddpanel input{accent-color:var(--accent);width:16px;height:16px}
+.clearlink{font-size:14px;background:none;border:none;color:var(--accent);cursor:pointer;font-family:var(--sans);padding:8px}
+.filtbtn{display:none}
+.sheethead,.sheetfoot{display:none}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 18px}
+.card h3{font-size:16px;margin-bottom:12px}
+.chartbox{position:relative;height:240px}
+.cardfoot{margin-top:10px;font-size:13px}
+.cardfoot button{background:none;border:none;color:var(--accent);cursor:pointer;font:500 13px var(--sans);padding:6px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-muted);font-weight:500;color:var(--text-secondary);font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+.feedhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.feedhead h2{font-size:20px}
+.feedhead .res{font-size:14px;color:var(--text-secondary)}
+.upd{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:10px;transition:box-shadow .15s ease-out}
+.upd:hover{box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.updtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.updtop .co{font-weight:600;font-size:14px}
+.updtop .dt{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.upd .hl{font-weight:500;font-size:16px;margin:2px 0}
+.upd .sm{font-size:14px;color:var(--text-secondary);margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.updbot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.updbot .src{margin-left:auto;font-size:14px;font-weight:500}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:3px 8px;border-radius:6px;line-height:1.3;white-space:nowrap}
+.badge svg{width:14px;height:14px}
+.b-launch{background:var(--t-launch-bg);color:var(--t-launch)}.b-ai{background:var(--t-ai-bg);color:var(--t-ai)}
+.b-price{background:var(--t-price-bg);color:var(--t-price)}.b-ux{background:var(--t-ux-bg);color:var(--t-ux)}
+.chip{display:inline-flex;align-items:center;font-size:12px;font-weight:500;padding:3px 8px;border-radius:6px;background:var(--surface-muted);color:var(--text-secondary)}
+.outline{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;border:1px solid var(--border);color:var(--text-secondary);white-space:nowrap}
+.outline svg{width:14px;height:14px}
+.latest{background:var(--accent-tint);color:var(--accent)}
+.more{display:flex;justify-content:center;margin-top:16px}
+.empty{text-align:center;padding:40px 16px;color:var(--text-secondary)}
+.pagehead{margin-bottom:24px}
+.pagehead p{color:var(--text-secondary);margin:6px 0 0}
+.replist .row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin-bottom:10px}
+.replist .row h3{font-size:17px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.replist .row p{margin:4px 0 0;color:var(--text-secondary);font-size:14px}
+.replist .acts{display:flex;gap:8px}
+.cogroup{margin-bottom:32px}
+.cogroup h2{font-size:18px;margin-bottom:12px;color:var(--text-secondary)}
+.cogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.coc{display:block;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;color:var(--text);text-decoration:none;transition:border-color .15s ease-out}
+.coc:hover{border-color:var(--accent);text-decoration:none}
+.coc .nm{font-weight:600;font-size:17px;margin-bottom:6px}
+.coc.simple{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
+.coc.simple .nm{margin:0}
+.coc.simple .cnt{font-size:14px;color:var(--text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.coc .why{font-size:14px;color:var(--text-secondary);margin:8px 0}
+.coc .row2{display:flex;gap:6px;flex-wrap:wrap}
+.coc .foot{display:flex;justify-content:space-between;font-size:13px;color:var(--text-muted);margin-top:10px;border-top:1px solid var(--border);padding-top:10px}
+.coc .warn{color:var(--warning);display:inline-flex;align-items:center;gap:4px}
+.coc .warn svg{width:14px;height:14px}
+/* report */
+.rep{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+.toc{position:sticky;top:84px;align-self:start;font-size:14px}
+.toc .tt{font-weight:600;font-size:13px;color:var(--text-muted);margin-bottom:8px}
+.toc a{display:block;padding:6px 10px;border-left:2px solid var(--border);color:var(--text-secondary);text-decoration:none}
+.toc a.on{border-left-color:var(--accent);color:var(--accent);font-weight:500}
+.tocm{display:none}
+.rephead{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:28px}
+.rephead .kick{font-size:14px;color:var(--text-muted);margin-bottom:6px}
+.rephead .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.prose{max-width:68ch}
+.prose section{margin-bottom:40px;scroll-margin-top:84px}
+.prose h2{margin-bottom:14px}
+.prose h3{font-size:18px;margin:22px 0 8px}
+.prose p,.prose li{font:400 18px/1.65 var(--serif)}
+.prose ol,.prose ul{padding-left:22px}
+.prose li{margin-bottom:8px}
+.prose .src{font-family:var(--sans);font-size:14px;white-space:nowrap}
+.prose .quiet{font-family:var(--sans);font-size:14px;color:var(--text-muted)}
+.prose table{margin:12px 0}
+.repnav{display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:20px;margin-top:20px;font-size:15px}
+.disc{font-size:13px;color:var(--text-muted);font-family:var(--sans)}
+.about{max-width:760px}
+.about section{margin-bottom:32px}
+.about h2{font-size:20px;margin-bottom:10px}
+.about p,.about li{color:var(--text-secondary)}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.flow .st{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:14px;font-weight:500}
+.flow .st small{display:block;font-weight:400;color:var(--text-muted);font-size:12px}
+.flow svg{color:var(--text-muted);width:18px;height:18px}
+footer{border-top:1px solid var(--border);padding:24px 0 40px;font-size:13px;color:var(--text-muted)}
+footer .wrap{display:flex;flex-direction:column;gap:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.backdrop{display:none}
+@media (max-width:1023px){
+  .charts{grid-template-columns:1fr}
+  .rep{grid-template-columns:1fr;gap:0}
+  .toc{display:none}
+  .tocm{display:block;margin-bottom:24px}
+  .tocm summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:6px;padding:0 14px;background:var(--surface)}
+  .tocm a{display:block;padding:10px 14px}
+}
+@media (max-width:767px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:639px){
+  .wrap{padding:0 16px}
+  main{padding-top:20px}
+  h1{font-size:26px}
+  nav.tabs,.toplink{display:none}
+  nav.tabs.open{display:flex;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--border);gap:0;height:auto;padding:8px 16px}
+  nav.tabs.open a{height:48px;border-bottom:none}
+  .btn.menubtn{display:inline-flex}
+  .intro p{font-size:18px}
+  .chartbox{height:220px}
+  .filtbtn{display:inline-flex}
+  .filters{display:none}
+  .filters.open{display:flex;flex-direction:column;align-items:stretch;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-radius:16px 16px 0 0;padding:16px;max-height:80vh;overflow:auto;box-shadow:0 -8px 24px rgba(0,0,0,.12);margin:0}
+  .filters.open .lbl{display:none}
+  .filters.open .sheethead{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:18px;margin-bottom:4px}
+  .filters.open .sheetfoot{display:flex;gap:8px;margin-top:8px;position:sticky;bottom:0;background:var(--surface);padding-top:8px}
+  .filters.open .sheetfoot .btn{flex:1;justify-content:center;min-height:44px}
+  .filters.open details.dd>summary{width:100%;min-height:44px;justify-content:space-between}
+  .filters.open .ddpanel{position:static;box-shadow:none;border:none;padding:0 0 0 4px;max-height:none}
+  .filters.open .clearlink{display:none}
+  .backdrop.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40}
+  .replist .row{grid-template-columns:1fr}
+  .btn{min-height:44px}
+  .prose p,.prose li{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  .sample,header.top,footer,.toc,.tocm,.rephead .acts,.repnav{display:none!important}
+  body{background:#fff}
+  .rep{display:block}
+  .prose{max-width:none}
+  .prose p,.prose li{font-size:11pt}
+  table,tr{page-break-inside:avoid}
+  h2,h3{page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="sample" role="note">Mockup with sample data for layout review only. None of the updates shown are real.</div>
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#/overview" aria-label="Fintech Radar home"><i data-lucide="radar"></i>Fintech Radar</a>
+    <nav class="tabs" id="tabs" aria-label="Main">
+      <a href="#/overview" data-tab="overview">Overview</a>
+      <a href="#/reports" data-tab="reports">Reports</a>
+      <a href="#/companies" data-tab="companies">Companies</a>
+    </nav>
+    <a class="toplink" href="#/about" data-tab="about">About</a>
+    <button class="btn menubtn" id="menubtn" aria-expanded="false" aria-controls="tabs" aria-label="Open menu"><i data-lucide="menu"></i></button>
+  </div>
+</header>
+<main id="main"><div class="wrap" id="view"></div></main>
+<div class="backdrop" id="backdrop"></div>
+<footer>
+  <div class="wrap">
+    <span>Fintech Radar is an independent personal project. It isn't affiliated with or endorsed by any company it monitors. All information comes from public sources; summaries are AI-generated and may contain errors. Always check the linked source.</span>
+    <span><a href="#/about">How it works</a> · <a href="#" onclick="return false">Source code on GitHub ↗</a> · Data from public sources, updated weekly</span>
+  </div>
+</footer>
+<div class="sr" aria-live="polite" id="live"></div>
+
+<script src="vendor/chart.umd.min.js"></script>
+<script src="vendor/lucide.min.js"></script>
+<script>
+const TYPES={launch:{label:'Product launch',icon:'rocket',cls:'b-launch',color:'#1D4ED8'},ai:{label:'AI feature',icon:'sparkles',cls:'b-ai',color:'#6D28D9'},price:{label:'Pricing change',icon:'receipt-euro',cls:'b-price',color:'#B45309'},ux:{label:'UX change',icon:'layout-dashboard',cls:'b-ux',color:'#15803D'}};
+const TOPICS={investing_wealth:'Investing and wealth',ai_assistance:'AI and smart assistance',platform_everyday:'Platform and everyday banking',financial_health:'Financial health',payments:'Payments',young_customers:'Young customers',trust_security:'Trust and security',market_moves:'Market moves'};
+const MARKETS={AT:'🇦🇹 Austria',EU:'EU',UK:'UK-only'};
+const CATS={neobank:'Neobanks',broker:'Neo-brokers',platform:'Digital platforms'};
+const CO=[
+ ['revolut','Revolut','neobank','AT','UK / LT','Biggest Austrian growth',['Newsroom','App Store']],
+ ['n26','N26','neobank','AT','DE','German-language neobank',['Newsroom','App Store']],
+ ['bunq','bunq','neobank','AT','NL','AI benchmark',['RSS','App Store']],
+ ['monzo','Monzo','neobank','UK','UK','UK innovation reference',['Newsroom','App Store']],
+ ['starling','Starling','neobank','UK','UK','UK innovation reference',['Newsroom','App Store']],
+ ['vivid','Vivid','neobank','AT','DE','DACH neobank',['Newsroom','App Store']],
+ ['traderepublic','Trade Republic','broker','AT','DE','Fastest Austrian growth',['Newsroom','App Store']],
+ ['scalable','Scalable Capital','broker','AT','DE','Broker turned full bank',['Newsroom','App Store']],
+ ['trading212','Trading 212','broker','AT','UK / BG','Fastest European broker',['Newsroom','App Store']],
+ ['etoro','eToro','broker','AT','IL / CY','Social investing',['Newsroom','App Store']],
+ ['bitpanda','Bitpanda','broker','AT','AT','Austrian-born platform',['Newsroom','App Store']],
+ ['flatex','flatexDEGIRO','broker','AT','DE','Low-cost broker',['Newsroom','App Store']],
+ ['wise','Wise','platform','AT','UK','FX and cross-border benchmark',['RSS','App Store']],
+ ['klarna','Klarna','platform','AT','SE','BNPL moving into banking',['RSS','App Store']],
+ ['paypal','PayPal','platform','AT','US','Payments incumbent',['Newsroom','App Store']],
+ ['curve','Curve','platform','AT','UK','Card aggregation',['Newsroom','App Store']]
+].map(([id,name,cat,market,home,why,src])=>({id,name,cat,market,home,why,src}));
+const coById=Object.fromEntries(CO.map(c=>[c.id,c]));
+const WEEKS=[{w:'W47',r:'16–22 Nov'},{w:'W48',r:'23–29 Nov'},{w:'W49',r:'30 Nov–6 Dec'},{w:'W50',r:'7–13 Dec'}];
+const U=[
+ ['revolut','2026-12-10','ai','Sample: AI assistant expands to more EU markets','Placeholder summary describing an in-app assistant that answers spending questions and helps with card controls.',['ai_assistance','financial_health'],'self'],
+ ['traderepublic','2026-12-09','price','Sample: interest rate on cash adjusted','Placeholder summary describing a change to the interest paid on uninvested cash.',['investing_wealth'],null],
+ ['n26','2026-12-08','launch','Sample: shared savings spaces for couples','Placeholder summary describing joint sub-accounts with individual saving rules.',['financial_health','platform_everyday'],null],
+ ['bunq','2026-12-11','ai','Sample: AI support agent handles card disputes','Placeholder summary describing an AI agent that resolves disputes end to end without a human.',['ai_assistance','trust_security'],'replaces'],
+ ['scalable','2026-12-12','launch','Sample: children\'s investment account','Placeholder summary describing a custodial investment account for minors with savings plans.',['young_customers','investing_wealth'],null],
+ ['wise','2026-12-07','price','Sample: lower fees on a major currency route','Placeholder summary describing reduced conversion fees for one currency pair.',['payments'],null],
+ ['klarna','2026-12-09','ux','Sample: redesigned home screen','Placeholder summary describing a new home screen with balances and upcoming payments.',['platform_everyday'],null],
+ ['bitpanda','2026-12-10','launch','Sample: new ETF savings plans','Placeholder summary describing additional ETF savings plans starting at a low minimum.',['investing_wealth'],null],
+ ['revolut','2026-12-03','launch','Sample: local IBAN announced for a new market','Placeholder summary describing local account details for customers in one country.',['market_moves'],null],
+ ['monzo','2026-12-02','ai','Sample: AI spending insights in the app','Placeholder summary describing automatic monthly insights generated by AI.',['ai_assistance','financial_health'],'self'],
+ ['etoro','2026-12-04','ux','Sample: simplified onboarding flow','Placeholder summary describing a shorter sign-up with fewer steps.',['platform_everyday'],null],
+ ['trading212','2026-12-05','price','Sample: FX fee change on foreign stocks','Placeholder summary describing a change to currency conversion fees on trades.',['investing_wealth','payments'],null],
+ ['starling','2026-12-01','ai','Sample: AI assistant for staff in support chats','Placeholder summary describing an assistant that drafts answers for human support agents.',['ai_assistance'],'supports'],
+ ['curve','2026-11-27','launch','Sample: new rewards programme','Placeholder summary describing cashback on selected card spend.',['payments'],null],
+ ['vivid','2026-11-26','ux','Sample: new budgeting view','Placeholder summary describing categories and monthly limits.',['financial_health'],null],
+ ['flatex','2026-11-25','price','Sample: order fee adjustment','Placeholder summary describing a change to per-order fees.',['investing_wealth'],null],
+ ['paypal','2026-11-24','launch','Sample: peer-to-peer payments update','Placeholder summary describing faster transfers between friends.',['payments'],null],
+ ['n26','2026-11-28','ai','Sample: AI-powered fraud alerts','Placeholder summary describing alerts for unusual transactions.',['ai_assistance','trust_security'],'self'],
+ ['bunq','2026-11-19','launch','Sample: new travel features','Placeholder summary describing travel-related account features.',['payments'],null],
+ ['revolut','2026-11-20','ai','Sample: AI investment explanations','Placeholder summary describing plain-language explanations of portfolio moves.',['ai_assistance','investing_wealth'],'self'],
+ ['traderepublic','2026-11-18','launch','Sample: phone support line introduced','Placeholder summary describing human phone support for customers.',['trust_security'],null],
+ ['klarna','2026-11-21','price','Sample: change to late-payment fees','Placeholder summary describing a fee change for late instalments.',['payments'],null],
+ ['monzo','2026-11-17','ux','Sample: teen account redesign','Placeholder summary describing an updated app for teen customers.',['young_customers','platform_everyday'],null],
+ ['scalable','2026-11-22','launch','Sample: interest on cash for new customers','Placeholder summary describing a rate offer on cash balances.',['investing_wealth'],null]
+].map(([co,date,type,title,summary,topics,ai],i)=>({id:i,co,date,type,title,summary,topics,ai,market:coById[co].market,cat:coById[co].cat}));
+function weekOf(d){const x=new Date(d);if(x>=new Date('2026-12-07'))return 'W50';if(x>=new Date('2026-11-30'))return 'W49';if(x>=new Date('2026-11-23'))return 'W48';return 'W47'}
+U.forEach(u=>u.week=weekOf(u.date));
+const fmt=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AIROLE={replaces:['Replaces human','user-x'],supports:['Supports human','users'],self:['Self-service','user']};
+const FILTERS=[
+ ['cat','Category',Object.entries(CATS).map(([k,v])=>[k,v.replace(/s$/,'')])],
+ ['market','Market',Object.entries(MARKETS)],
+ ['type','Type',Object.entries(TYPES).map(([k,v])=>[k,v.label])],
+ ['topic','Topic',Object.entries(TOPICS)],
+ ['company','Company',CO.map(c=>[c.id,c.name])],
+ ['period','Period',[['week','This week'],['4w','Last 4 weeks']]]
+];
+let charts=[],shown=20;
+
+function parse(){const h=location.hash||'#/overview';const [path,q]=h.slice(1).split('?');const p=new URLSearchParams(q||'');const f={};for(const [k] of FILTERS){const v=p.get(k);f[k]=v?v.split(','):[]}return {parts:path.split('/').filter(Boolean),f}}
+function setFilters(f){const p=new URLSearchParams();for(const k in f)if(f[k].length)p.set(k,f[k].join(','));const s=p.toString();history.replaceState(null,'','#/overview'+(s?'?'+s:''));renderOverview(f,true)}
+function apply(f,ignorePeriod){return U.filter(u=>(!f.cat.length||f.cat.includes(u.cat))&&(!f.market.length||f.market.includes(u.market))&&(!f.type.length||f.type.includes(u.type))&&(!f.topic.length||u.topics.some(t=>f.topic.includes(t)))&&(!f.company.length||f.company.includes(u.co))&&(ignorePeriod||!f.period.includes('week')||u.week==='W50')).sort((a,b)=>b.date.localeCompare(a.date))}
+function badge(t){const x=TYPES[t];return `<span class="badge ${x.cls}"><i data-lucide="${x.icon}" aria-hidden="true"></i>${x.label}</span>`}
+function aiBadge(r){if(!r)return '';const [l,i]=AIROLE[r];return `<span class="outline"><i data-lucide="${i}" aria-hidden="true"></i>${l}</span>`}
+
+function updCard(u){const c=coById[u.co];return `<article class="upd">
+ <div class="updtop"><span class="co">${esc(c.name)}</span>${badge(u.type)}${aiBadge(u.ai)}<span class="dt">${fmt(u.date)}</span></div>
+ <div class="hl">${esc(u.title)}</div><p class="sm">${esc(u.summary)}</p>
+ <div class="updbot">${u.topics.map(t=>`<span class="chip">${TOPICS[t]}</span>`).join('')}<span class="outline">${MARKETS[u.market]}</span><a class="src" href="#" onclick="return false">Source ↗</a></div></article>`}
+
+function renderOverview(f,keepScroll){
+ const all=apply(f,true),list=apply(f),wk=all.filter(u=>u.week==='W50'),prev=all.filter(u=>u.week==='W49');
+ const active=Object.values(f).reduce((a,v)=>a+(v.length?1:0),0);
+ const diff=wk.length-prev.length;
+ const view=document.getElementById('view');
+ view.innerHTML=`
+ <section class="intro" aria-labelledby="h1">
+  <h1 id="h1" class="sr">Overview</h1>
+  <p>An AI agent that checks 16 neobanks, neo-brokers and fintech platforms every week and reports what changed.</p>
+  <div class="introrow"><a class="btn primary" href="#/report/4">Read the latest report <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+  <span class="meta"><i data-lucide="clock" aria-hidden="true"></i>Last run Mon 14 Dec, 06:02 · next run Mon 21 Dec</span></div>
+ </section>
+ <div class="tiles">
+  <div class="tile"><div class="l">Updates this week</div><div class="n">${wk.length}</div><div class="c ${diff>0?'up':''}">${diff>=0?'+':''}${diff} vs last week</div></div>
+  <div class="tile"><div class="l">AI features tracked</div><div class="n">${all.filter(u=>u.type==='ai').length}</div><div class="c">since 16 Nov</div></div>
+  <div class="tile"><div class="l">Pricing changes</div><div class="n">${wk.filter(u=>u.type==='price').length}</div><div class="c">this week</div></div>
+  <div class="tile"><div class="l">Items checked</div><div class="n">187</div><div class="c">${187-wk.length} filtered out</div></div>
+ </div>
+ <button class="btn filtbtn" id="filtbtn" aria-expanded="false" aria-controls="filters" style="margin-bottom:20px"><i data-lucide="sliders-horizontal" aria-hidden="true"></i>Filters${active?` (${active})`:''}</button>
+ <div class="filters" id="filters" role="group" aria-label="Filters">
+  <div class="sheethead"><span>Filters</span><button class="btn" id="sheetx" aria-label="Close filters"><i data-lucide="x"></i></button></div>
+  <span class="lbl"><i data-lucide="filter" aria-hidden="true" style="width:16px;height:16px"></i>Filter</span>
+  ${FILTERS.map(([k,l,opts])=>{const sel=f[k];const sum=sel.length?(sel.length===1?`${l}: ${opts.find(o=>o[0]===sel[0])[1]}`:`${l}: ${sel.length}`):l;
+   return `<details class="dd ${sel.length?'active':''}" data-k="${k}"><summary>${esc(sum)} <i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="ddpanel">${opts.map(([v,t])=>`<label><input type="checkbox" value="${v}" ${sel.includes(v)?'checked':''}> ${esc(t)}</label>`).join('')}</div></details>`}).join('')}
+  ${active?'<button class="clearlink" data-clear>Clear filters</button>':''}
+  <div class="sheetfoot"><button class="btn" data-clear>Clear all</button><button class="btn primary" id="sheetok">Show ${list.length} updates</button></div>
+ </div>
+ <div class="charts">
+  <div class="card"><h3>Updates per week by type</h3><div class="chartbox" id="cb1"><canvas id="c1" role="img" aria-label="Stacked bar chart of updates per week by type"></canvas></div><div class="cardfoot"><button data-tbl="1">View as table</button></div></div>
+  <div class="card"><h3>AI features by company</h3><div class="chartbox" id="cb2"><canvas id="c2" role="img" aria-label="Bar chart of AI features by company"></canvas></div><div class="cardfoot"><button data-tbl="2">View as table</button></div></div>
+ </div>
+ <div class="feedhead"><h2>Update feed</h2><span class="res">${list.length} updates${active?` · ${active} filter${active>1?'s':''} active · <button class="clearlink" data-clear style="padding:0">Clear filters</button>`:''}</span></div>
+ <div id="feed">${list.length?list.slice(0,shown).map(updCard).join(''):`<div class="empty card"><p>No updates match these filters.</p><button class="btn" data-clear>Clear filters</button></div>`}</div>
+ ${list.length>shown?'<div class="more"><button class="btn" id="morebtn">Show more</button></div>':''}`;
+ document.getElementById('live').textContent=list.length+' updates';
+ drawCharts(all);
+ wireOverview(f);
+ icons();
+}
+function drawCharts(all){
+ charts.forEach(c=>c.destroy());charts=[];
+ if(!window.Chart)return;
+ Chart.defaults.font.family="'Inter',system-ui,sans-serif";Chart.defaults.color='#4B5563';
+ const ds=Object.entries(TYPES).map(([k,t])=>({label:t.label,data:WEEKS.map(w=>all.filter(u=>u.week===w.w&&u.type===k).length),backgroundColor:t.color,borderRadius:2,maxBarThickness:48}));
+ charts.push(new Chart(document.getElementById('c1'),{type:'bar',data:{labels:WEEKS.map(w=>[w.w,w.r]),datasets:ds},options:{maintainAspectRatio:false,animation:matchMedia('(prefers-reduced-motion: reduce)').matches?false:{duration:250},plugins:{legend:{position:'top',align:'start',labels:{boxWidth:10,boxHeight:10,font:{size:12}}},tooltip:{mode:'index'}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{precision:0},grid:{color:'#F3F4F6'}}}}}));
+ const ai={};all.filter(u=>u.type==='ai').forEach(u=>ai[u.co]=(ai[u.co]||0)+1);
+ const rows=Object.entries(ai).sort((a,b)=>b[1]-a[1]);
+ charts.push(new Chart(document.getElementById('c2'),{type:'bar',data:{labels:rows.map(r=>coById[r[0]].name),datasets:[{label:'AI features',data:rows.map(r=>r[1]),backgroundColor:'#6D28D9',borderRadius:2,maxBarThickness:22}]},options:{indexAxis:'y',maintainAspectRatio:false,animation:matchMedia('(prefers-reduced-motion: reduce)').matches?false:{duration:250},plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0},grid:{color:'#F3F4F6'}},y:{grid:{display:false}}}}}));
+ window._tbl={1:`<table><thead><tr><th>Week</th>${Object.values(TYPES).map(t=>`<th class="num">${t.label}</th>`).join('')}</tr></thead><tbody>${WEEKS.map((w,i)=>`<tr><td>${w.w} · ${w.r}</td>${ds.map(d=>`<td class="num">${d.data[i]}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
+ 2:`<table><thead><tr><th>Company</th><th class="num">AI features</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${coById[r[0]].name}</td><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table>`};
+}
+function wireOverview(f){
+ document.querySelectorAll('details.dd').forEach(d=>{
+  d.addEventListener('toggle',()=>{if(d.open&&innerWidth>=640)document.querySelectorAll('details.dd').forEach(o=>{if(o!==d)o.open=false})});
+  d.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{const k=d.dataset.k;const v=[...d.querySelectorAll('input:checked')].map(x=>x.value);const nf={...f,[k]:v};const sheetOpen=document.getElementById('filters').classList.contains('open');const openK=k;shown=20;setFilters(nf);if(sheetOpen){openSheet();}const nd=document.querySelector(`details.dd[data-k="${openK}"]`);if(nd)nd.open=true}));
+ });
+ document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',()=>{shown=20;closeSheet();setFilters(Object.fromEntries(FILTERS.map(([k])=>[k,[]])))}));
+ const mb=document.getElementById('morebtn');if(mb)mb.addEventListener('click',()=>{shown+=20;renderOverview(f)});
+ document.getElementById('filtbtn').addEventListener('click',openSheet);
+ document.getElementById('sheetx').addEventListener('click',closeSheet);
+ document.getElementById('sheetok').addEventListener('click',closeSheet);
+ document.querySelectorAll('[data-tbl]').forEach(b=>b.addEventListener('click',()=>{const box=document.getElementById('cb'+b.dataset.tbl);const isT=box.dataset.t==='1';if(isT){renderOverview(f);return}box.dataset.t='1';box.style.height='auto';box.innerHTML=`<div class="tablewrap">${window._tbl[b.dataset.tbl]}</div>`;b.textContent='View as chart'}));
+}
+function openSheet(){document.getElementById('filters').classList.add('open');document.getElementById('backdrop').classList.add('open');const b=document.getElementById('filtbtn');if(b)b.setAttribute('aria-expanded','true')}
+function closeSheet(){const f=document.getElementById('filters');if(!f||!f.classList.contains('open'))return;f.classList.remove('open');document.getElementById('backdrop').classList.remove('open');const b=document.getElementById('filtbtn');if(b){b.setAttribute('aria-expanded','false');b.focus()}}
+document.getElementById('backdrop').addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();document.querySelectorAll('details.dd[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})}});
+document.addEventListener('click',e=>{if(innerWidth>=640&&!e.target.closest('details.dd'))document.querySelectorAll('details.dd[open]').forEach(d=>d.open=false)});
+
+function renderReports(){
+ const heads=['Sample: AI assistants move from chat to action across three neobanks','Sample: brokers compete on interest on cash','Sample: payments players cut FX fees','Sample: onboarding gets shorter across neo-brokers'];
+ document.getElementById('view').innerHTML=`<div class="pagehead"><h1>Reports</h1><p>A detailed report every Monday covering the previous week.</p></div>
+ <div class="replist">${[4,3,2,1].map(n=>{const w=WEEKS[n-1];const c=U.filter(u=>u.week===w.w).length;return `<div class="row"><div><h3>Weekly Report #${n} ${n===4?'<span class="badge latest">Latest</span>':''}</h3><p>${w.w} · ${w.r} 2026 · ${c} updates</p><p>${heads[4-n]}</p></div><div class="acts"><a class="btn primary" href="#/report/${n}">Read</a><a class="btn" href="#/report/${n}" onclick="setTimeout(()=>print(),400)"><i data-lucide="download" aria-hidden="true"></i>PDF</a></div></div>`}).join('')}</div>`;
+ icons();
+}
+
+function renderReport(n){
+ n=Math.min(4,Math.max(1,+n||4));const w=WEEKS[n-1];const wk=U.filter(u=>u.week===w.w).sort((a,b)=>b.date.localeCompare(a.date));
+ const secs=[['summary','Executive summary'],['metrics','Metrics overview'],['ai','AI tracker'],['pricing','Pricing and fee changes'],['topics','Topic deep dives'],['trends','Trends'],['incumbents','What this means for incumbent banks'],['appendix','Appendix: all updates']];
+ const src='<a class="src" href="#" onclick="return false">↗</a>';
+ const byTopic={};wk.forEach(u=>u.topics.forEach(t=>(byTopic[t]=byTopic[t]||[]).push(u)));
+ const deep=Object.keys(TOPICS).filter(t=>(byTopic[t]||[]).length>=2),quiet=Object.keys(TOPICS).filter(t=>!deep.includes(t));
+ const cnt={};wk.forEach(u=>cnt[u.co]=(cnt[u.co]||0)+1);const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const prevN=U.filter(u=>u.week===(WEEKS[n-2]||{}).w).length;
+ const toc=secs.map(([id,t])=>`<a href="#/report/${n}" data-sec="${id}">${t}</a>`).join('');
+ document.getElementById('view').innerHTML=`<div class="rep">
+ <nav class="toc" aria-label="Report contents"><div class="tt">Contents</div>${toc}</nav>
+ <article>
+  <div class="rephead"><div class="kick">${w.w} · ${w.r} 2026 · published Mon, 06:02</div><h1>Fintech Radar – Weekly Report #${n}</h1>
+   <div class="acts"><button class="btn primary" onclick="print()"><i data-lucide="download" aria-hidden="true"></i>Download PDF</button><a class="btn" href="#/reports">All reports</a></div></div>
+  <details class="tocm"><summary><i data-lucide="list" aria-hidden="true" style="width:18px;height:18px"></i>Contents</summary>${toc}</details>
+  <div class="prose">
+   <section id="summary"><h2>Executive summary</h2><ol>${wk.slice(0,5).map(u=>`<li><strong>${esc(coById[u.co].name)}</strong>: ${esc(u.title.replace('Sample: ',''))}. ${src}</li>`).join('')}</ol></section>
+   <section id="metrics"><h2>Metrics overview</h2>
+    <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+     <div class="tile"><div class="l">Updates kept</div><div class="n">${wk.length}</div><div class="c">${prevN?((wk.length-prevN>=0?'+':'')+(wk.length-prevN)+' vs previous week'):'first report'}</div></div>
+     <div class="tile"><div class="l">Items checked</div><div class="n">187</div><div class="c">${187-wk.length} filtered out</div></div>
+     <div class="tile"><div class="l">Companies active</div><div class="n">${Object.keys(cnt).length}</div><div class="c">of 16</div></div>
+     <div class="tile"><div class="l">AI features</div><div class="n">${wk.filter(u=>u.type==='ai').length}</div><div class="c">this week</div></div>
+    </div>
+    <h3>Updates by type</h3><div class="tablewrap"><table><thead><tr><th>Type</th><th class="num">Updates</th></tr></thead><tbody>${Object.entries(TYPES).map(([k,t])=>`<tr><td>${badge(k)}</td><td class="num">${wk.filter(u=>u.type===k).length}</td></tr>`).join('')}</tbody></table></div>
+    <h3>Most active companies</h3><div class="tablewrap"><table><thead><tr><th>Company</th><th class="num">Updates</th></tr></thead><tbody>${top.map(([c,v])=>`<tr><td>${coById[c].name}</td><td class="num">${v}</td></tr>`).join('')}</tbody></table></div>
+   </section>
+   <section id="ai"><h2>AI tracker</h2>${wk.some(u=>u.type==='ai')?`<div class="tablewrap"><table><thead><tr><th>Company</th><th>Feature</th><th>AI role</th><th>Date</th><th></th></tr></thead><tbody>${wk.filter(u=>u.type==='ai').map(u=>`<tr><td>${coById[u.co].name}</td><td>${esc(u.title.replace('Sample: ',''))}</td><td>${aiBadge(u.ai)}</td><td>${fmt(u.date)}</td><td>${src}</td></tr>`).join('')}</tbody></table></div><p>Placeholder analysis: this paragraph would compare how the AI features shipped this week split between replacing human service, supporting staff and customer self-service.</p>`:'<p class="quiet">No AI features shipped this week.</p>'}</section>
+   <section id="pricing"><h2>Pricing and fee changes</h2>${wk.some(u=>u.type==='price')?`<div class="tablewrap"><table><thead><tr><th>Company</th><th>What changed</th><th>Direction</th><th></th></tr></thead><tbody>${wk.filter(u=>u.type==='price').map((u,i)=>`<tr><td>${coById[u.co].name}</td><td>${esc(u.title.replace('Sample: ',''))}</td><td>${i%2?'↑ Increase':'↓ Decrease'}</td><td>${src}</td></tr>`).join('')}</tbody></table></div>`:'<p class="quiet">No pricing changes this week.</p>'}</section>
+   <section id="topics"><h2>Topic deep dives</h2>${deep.map(t=>`<h3>${TOPICS[t]}</h3><p>Placeholder analysis of ${byTopic[t].length} updates in this topic, connecting ${byTopic[t].map(u=>coById[u.co].name).join(', ')} and explaining what the moves have in common. ${src}</p>`).join('')}<p class="quiet">Quiet this week: ${quiet.map(t=>TOPICS[t]).join(', ')}.</p></section>
+   <section id="trends"><h2>Trends</h2><ul><li>Placeholder trend seen at 3 companies, with a one-sentence explanation of the pattern. ${src}</li><li>Placeholder trend seen at 2 companies. ${src}</li></ul></section>
+   <section id="incumbents"><h2>What this means for incumbent banks</h2><p>Placeholder analysis: two or three paragraphs on what this week's moves imply for the digital platforms of traditional retail banks, and which responses would be worth considering. Every point links back to the updates it is based on.</p></section>
+   <section id="appendix"><h2>Appendix: all updates</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Company</th><th>Type</th><th>Update</th><th></th></tr></thead><tbody>${wk.map(u=>`<tr><td>${fmt(u.date)}</td><td>${coById[u.co].name}</td><td>${badge(u.type)}</td><td>${esc(u.title)}</td><td>${src}</td></tr>`).join('')}</tbody></table></div></section>
+   <p class="disc">Generated automatically by Fintech Radar. Fintech Radar is an independent personal project. It isn't affiliated with or endorsed by any company it monitors. All information comes from public sources; summaries are AI-generated and may contain errors. Always check the linked source.</p>
+   <div class="repnav">${n>1?`<a href="#/report/${n-1}">‹ Weekly Report #${n-1}</a>`:'<span></span>'}${n<4?`<a href="#/report/${n+1}">Weekly Report #${n+1} ›</a>`:'<span></span>'}</div>
+  </div>
+ </article></div>`;
+ document.querySelectorAll('[data-sec]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.sec).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const m=document.querySelector('.tocm');if(m)m.open=false}));
+ const links=[...document.querySelectorAll('.toc a')];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.dataset.sec===e.target.id))}}),{rootMargin:'-90px 0px -70% 0px'});
+ secs.forEach(([id])=>io.observe(document.getElementById(id)));
+ icons();
+}
+
+function renderCompanies(){
+ document.getElementById('view').innerHTML=`<div class="pagehead"><h1>Companies</h1><p>16 companies monitored every week. Select one to see its updates.</p></div>
+ ${Object.entries(CATS).map(([k,l])=>`<section class="cogroup"><h2>${l}</h2><div class="cogrid">${CO.filter(c=>c.cat===k).map(c=>{const n=U.filter(u=>u.co===c.id).length;return `<a class="coc simple" href="#/overview?company=${c.id}"><span class="nm">${c.name}</span><span class="cnt">${n} update${n===1?'':'s'}</span></a>`}).join('')}</div></section>`).join('')}`;
+ icons();
+}
+
+function renderAbout(){
+ document.getElementById('view').innerHTML=`<div class="about"><div class="pagehead"><h1>About Fintech Radar</h1></div>
+ <section><h2>The problem</h2><p>Keeping up with neobanks, neo-brokers and fintech platforms means visiting each company's newsroom and app store page every week, reading everything, and writing summaries by hand. It's slow, and things get missed.</p></section>
+ <section><h2>How it works</h2><div class="flow">
+  <div class="st">Sources<small>Newsrooms, RSS, App Store</small></div><i data-lucide="arrow-right" aria-hidden="true"></i>
+  <div class="st">Collect<small>Every Monday 06:00</small></div><i data-lucide="arrow-right" aria-hidden="true"></i>
+  <div class="st">Filter<small>Customer-facing only</small></div><i data-lucide="arrow-right" aria-hidden="true"></i>
+  <div class="st">Analyse<small>Type, topic, AI role</small></div><i data-lucide="arrow-right" aria-hidden="true"></i>
+  <div class="st">Report<small>Web and PDF</small></div></div></section>
+ <section><h2>What counts as an update</h2><p>Kept: new features, new products, pricing and fee changes, AI capabilities, and UX changes. Dropped: marketing campaigns, hiring news, funding rounds without a product change, and "bug fixes and improvements".</p></section>
+ <section><h2>Topics</h2><ul>${Object.values(TOPICS).map(t=>`<li>${t}</li>`).join('')}</ul></section>
+ <section><h2>Sources and limits</h2><p>Official newsrooms and blogs, RSS feeds where available, and Apple App Store release notes. Help centers and Google Play aren't covered, and data updates weekly. AI can make mistakes, so every item links to its source.</p></section>
+ <section><h2>Cost and tech</h2><p>GitHub Actions runs the agent, Gemini reads and writes, Firecrawl fetches pages, and GitHub Pages hosts this site. Total running cost is about €3–6 over two months.</p></section>
+ </div>`;
+ icons();
+}
+
+function icons(){if(window.lucide)lucide.createIcons({attrs:{'stroke-width':1.75}})}
+function route(){
+ const {parts,f}=parse();const page=parts[0]||'overview';
+ document.querySelectorAll('[data-tab]').forEach(a=>{const on=a.dataset.tab===page||(page==='report'&&a.dataset.tab==='reports');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.getElementById('tabs').classList.remove('open');document.getElementById('menubtn').setAttribute('aria-expanded','false');
+ closeSheet();
+ if(page==='reports')renderReports();else if(page==='report')renderReport(parts[1]);else if(page==='companies')renderCompanies();else if(page==='about')renderAbout();else{shown=20;renderOverview(f)}
+ window.scrollTo(0,0);
+}
+document.getElementById('menubtn').addEventListener('click',e=>{const t=document.getElementById('tabs');const o=t.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
+addEventListener('hashchange',route);
+addEventListener('load',()=>{if(window.Chart){const {f,parts}=parse();if((parts[0]||'overview')==='overview')drawCharts(apply(f,true))}icons()});
+route();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Fintech Radar settings (TDD §5.2). Model IDs and limits live only here.
+models:
+  extract: gemini-3.5-flash-lite      # confirmed live (Mimmo, Dec 2026)
+  extract_fallback: gemini-3.1-flash-lite
+  report: gemini-flash-latest         # placeholder: set to the stable Flash ID from the live model list at milestone 3
+  report_fallback: gemini-3.5-flash-lite
+  thinking_level_extract: minimal
+run:
+  timezone: Europe/Vienna
+  backfill_weeks: 4
+  max_articles_per_company: 15        # per run
+  max_firecrawl_pages_per_run: 200
+  request_timeout_s: 30
+limits:                               # Gemini free plan (separate no-billing project)
+  max_extract_calls_per_run: 300      # well below the ~500/day Flash-Lite limit
+  max_report_calls_per_day: 10        # well below the ~20/day Flash limit
+  retries_on_overload: 2              # 503 "high demand": short waits, then fallback model
+  overload_wait_s: [10, 30]
+topics: [investing_wealth, ai_assistance, platform_everyday, financial_health,
+         payments, young_customers, trust_security, market_moves]   # PRD §7.4 order

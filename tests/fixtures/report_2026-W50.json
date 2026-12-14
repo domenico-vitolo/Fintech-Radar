@@ -1,0 +1,54 @@
+{
+  "number": 1,
+  "week": "2026-W50",
+  "period": {
+    "from": "2026-12-07",
+    "to": "2026-12-13"
+  },
+  "published_at": "2026-12-14T05:09:40Z",
+  "metrics": {
+    "updates_this_week": 3
+  },
+  "sections": {
+    "executive_summary": [
+      {
+        "text": "Sample fixture summary.",
+        "update_ids": [
+          "revolut-2026-12-08-8fce29"
+        ]
+      }
+    ],
+    "ai_tracker_analysis": [
+      {
+        "text": "Sample AI note.",
+        "update_ids": [
+          "revolut-2026-12-08-8fce29"
+        ]
+      }
+    ],
+    "deep_dives": [],
+    "quiet_topics": [
+      "young_customers",
+      "market_moves"
+    ],
+    "trends": [
+      {
+        "text": "Sample trend across two companies.",
+        "update_ids": [
+          "traderepublic-2026-12-10-54db12",
+          "wise-2026-12-13-c2c71f"
+        ],
+        "company_count": 2
+      }
+    ],
+    "incumbent_implications": [
+      {
+        "text": "Sample implication.",
+        "update_ids": [
+          "traderepublic-2026-12-10-54db12"
+        ]
+      }
+    ]
+  },
+  "model": "gemini-flash-latest"
+}

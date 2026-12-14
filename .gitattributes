@@ -1,0 +1,5 @@
+# Keep LF line endings in the repo (CI and the weekly run use Linux)
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.woff2 binary

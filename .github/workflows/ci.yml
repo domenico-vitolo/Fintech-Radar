@@ -1,0 +1,28 @@
+# Tests on every push and pull request (TDD §11.2). Offline: no secrets, no network calls.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Lint
+        run: ruff check .
+      - name: Config check
+        run: python -m radar check
+      - name: Tests
+        run: pytest
+      # From milestone 5: python -m radar build-site on fixture data.

@@ -1,0 +1,73 @@
+[
+  {
+    "id": "revolut-2026-12-08-8fce29",
+    "company": "revolut",
+    "date": "2026-12-08",
+    "week": "2026-W50",
+    "type": "ai_feature",
+    "title": "Revolut adds AI spending assistant in app",
+    "summary": "Sample fixture: an in-app AI assistant answers questions about spending.",
+    "topics": [
+      "ai_assistance",
+      "financial_health"
+    ],
+    "pricing_direction": null,
+    "ai_role": "self_service",
+    "markets": [
+      "AT",
+      "EU"
+    ],
+    "source_url": "https://www.revolut.com/news/example-ai-assistant/",
+    "source_type": "newsroom",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-14T05:03:11Z"
+  },
+  {
+    "id": "traderepublic-2026-12-10-54db12",
+    "company": "traderepublic",
+    "date": "2026-12-10",
+    "week": "2026-W50",
+    "type": "pricing_change",
+    "title": "Trade Republic cuts savings-plan fee",
+    "summary": "Sample fixture: savings-plan executions become free.",
+    "topics": [
+      "investing_wealth"
+    ],
+    "pricing_direction": "down",
+    "ai_role": null,
+    "markets": [
+      "AT"
+    ],
+    "source_url": "https://traderepublic.com/en-at/press/example-savings-plan",
+    "source_type": "newsroom",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-14T05:03:11Z"
+  },
+  {
+    "id": "wise-2026-12-13-c2c71f",
+    "company": "wise",
+    "date": "2026-12-13",
+    "week": "2026-W50",
+    "type": "product_launch",
+    "title": "Wise launches instant euro transfers",
+    "summary": "Sample fixture: instant SEPA transfers for euro accounts.",
+    "topics": [
+      "payments"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [
+      "EU"
+    ],
+    "source_url": "https://wise.com/gb/blog/example-instant-transfers",
+    "source_type": "rss",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-14T05:03:11Z"
+  }
+]

@@ -1,0 +1,19 @@
+[project]
+name = "fintech-radar"
+version = "0.1.0"
+description = "Weekly AI-assisted monitor of product updates at European neobanks, neo-brokers and digital platforms."
+requires-python = ">=3.12"
+license = "MIT"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["mockup", "web/vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

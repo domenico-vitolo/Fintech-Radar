@@ -1,0 +1,211 @@
+# Monitored companies (PRD §5, TDD §5.1). Adding a company = adding one entry.
+# Sources (listing_url, rss_url, app_store_id) are null until verified in milestone 2.
+# category: neobank | broker | platform   availability: AT | EU | UK   fetch: rss | firecrawl | jina
+
+- id: revolut
+  name: Revolut
+  category: neobank
+  home_country: "UK / LT"
+  availability: AT
+  why_monitored: "Biggest Austrian growth"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: firecrawl
+    rss_url: null
+    app_store_id: null
+
+- id: n26
+  name: N26
+  category: neobank
+  home_country: "DE"
+  availability: AT
+  why_monitored: "German-language neobank"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: firecrawl
+    rss_url: null
+    app_store_id: null
+
+- id: bunq
+  name: bunq
+  category: neobank
+  home_country: "NL"
+  availability: AT
+  why_monitored: "AI benchmark"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: rss
+    rss_url: null
+    app_store_id: null
+
+- id: monzo
+  name: Monzo
+  category: neobank
+  home_country: "UK"
+  availability: UK
+  why_monitored: "UK innovation reference"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: firecrawl
+    rss_url: null
+    app_store_id: null
+
+- id: starling
+  name: Starling
+  category: neobank
+  home_country: "UK"
+  availability: UK
+  why_monitored: "UK innovation reference"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: firecrawl
+    rss_url: null
+    app_store_id: null
+
+- id: vivid
+  name: Vivid
+  category: neobank
+  home_country: "DE"
+  availability: AT
+  why_monitored: "DACH neobank"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: firecrawl
+    rss_url: null
+    app_store_id: null
+
+- id: traderepublic
+  name: Trade Republic
+  category: broker
+  home_country: "DE"
+  availability: AT
+  why_monitored: "Fastest Austrian growth"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: firecrawl
+    rss_url: null
+    app_store_id: null
+
+- id: scalable
+  name: Scalable Capital
+  category: broker
+  home_country: "DE"
+  availability: AT
+  why_monitored: "Broker turned full bank"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: firecrawl
+    rss_url: null
+    app_store_id: null
+
+- id: trading212
+  name: Trading 212
+  category: broker
+  home_country: "UK / BG"
+  availability: AT
+  why_monitored: "Fastest European broker"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: firecrawl
+    rss_url: null
+    app_store_id: null
+
+- id: etoro
+  name: eToro
+  category: broker
+  home_country: "IL / CY"
+  availability: AT
+  why_monitored: "Social investing"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: firecrawl
+    rss_url: null
+    app_store_id: null
+
+- id: bitpanda
+  name: Bitpanda
+  category: broker
+  home_country: "AT"
+  availability: AT
+  why_monitored: "Austrian-born platform"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: firecrawl
+    rss_url: null
+    app_store_id: null
+
+- id: flatex
+  name: flatexDEGIRO
+  category: broker
+  home_country: "DE"
+  availability: AT
+  why_monitored: "Low-cost broker"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: firecrawl
+    rss_url: null
+    app_store_id: null
+
+- id: wise
+  name: Wise
+  category: platform
+  home_country: "UK"
+  availability: AT
+  why_monitored: "FX and cross-border benchmark"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: rss
+    rss_url: null
+    app_store_id: null
+
+- id: klarna
+  name: Klarna
+  category: platform
+  home_country: "SE"
+  availability: AT
+  why_monitored: "BNPL moving into banking"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: rss
+    rss_url: null
+    app_store_id: null
+
+- id: paypal
+  name: PayPal
+  category: platform
+  home_country: "US"
+  availability: AT
+  why_monitored: "Payments incumbent"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: firecrawl
+    rss_url: null
+    app_store_id: null
+
+- id: curve
+  name: Curve
+  category: platform
+  home_country: "UK"
+  availability: AT
+  why_monitored: "Card aggregation"
+  sources:
+    newsroom:
+      listing_url: null
+      fetch: firecrawl
+    rss_url: null
+    app_store_id: null

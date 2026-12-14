@@ -1,0 +1,48 @@
+{
+  "week": "2026-W50",
+  "mode": "weekly",
+  "started_at": "2026-12-14T05:00:00Z",
+  "finished_at": "2026-12-14T05:09:45Z",
+  "companies": {
+    "revolut": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 5,
+        "new": 4,
+        "kept": 1,
+        "queued": 0,
+        "dropped": {
+          "marketing": 3
+        }
+      }
+    },
+    "n26": {
+      "status": "failed",
+      "error": "no_articles_found",
+      "counts": {}
+    }
+  },
+  "totals": {
+    "candidates": 5,
+    "new": 4,
+    "kept": 1,
+    "queued": 0,
+    "dropped": {
+      "marketing": 3
+    }
+  },
+  "firecrawl_credits": 6,
+  "llm": {
+    "gemini-3.5-flash-lite": {
+      "calls": 4,
+      "input_tokens": 12000,
+      "output_tokens": 800,
+      "fallback_uses": 0,
+      "overload_waits": 1
+    }
+  },
+  "report_generated": true,
+  "complete": true,
+  "warnings": []
+}
