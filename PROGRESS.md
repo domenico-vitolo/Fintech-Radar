@@ -4,7 +4,7 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
 
 ---
 
-## Milestone 7: 4-week backfill (14–15 Dec 2026): built and run, waiting for the owner's review
+## Milestone 7: 4-week backfill (14–15 Dec 2026): done, owner approved
 - **Built:**
   - `python -m radar backfill [--weeks N] [--company id] [--data-dir] [--fixtures] [-q]` (`pipeline.run_backfill`): the last N complete weeks (default `run.backfill_weeks` = 4) run **oldest first, one week window each**, so each week gets its own run log (`mode: backfill`), dropped list and report (#1 = oldest). One Gemini client for all weeks, so the call caps count across the whole backfill. Weeks already complete are skipped (W50 from M6). If a week stays incomplete (daily limit, cap, overload), the backfill **stops at that week** and the next run resumes it. At the end every stored report is renumbered and its metrics recomputed (`report.refresh_report`: prose kept, no call). Prints a week table and the Gemini calls.
   - `run_week`: run logs hold **that week's** Gemini usage (a client can serve several weeks). After writing a week's report, **later reports are refreshed** (number, "Δ vs last week", "AI features tracked"), so re-running an older week keeps them right.
@@ -26,8 +26,8 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
   - Pages often change a little between reads (dynamic content, Jina vs Firecrawl), so their content hash changes and a re-run sends them to Gemini again (W47 re-run: 9 of 22 re-checked). The model's verdicts can differ between runs: the Klarna × Adyen item was `product_launch`, after the re-run `ai_feature`; titles were reworded. Stored update IDs come from the URL, so nothing is duplicated.
   - bunq's merged Wero update links to the German release (both twins had the same rank and date); the English one is under "also seen in".
   - W48 is Klarna-only (1 of 16 companies active) and W49 has 2 updates: real quiet weeks, the newsrooms were read.
-- **Owner review (pending):** checklist from IMPLEMENTATION-PLAN M7.
-- **Next:** owner reviews Reports #1–#4; fixes and re-runs of any flagged week; then Milestone 8.
+- **Owner review (15 Dec 2026):** Reports #1–#4 approved with the M7 checklist (claims vs sources, trends ≥ 2 companies, nothing invented, PDFs).
+- **Next:** Milestone 8 (README, Monday schedule on, launch).
 
 ## Milestone 6: Automation and going online (14 Dec 2026): done, owner approved
 - **Built:**
