@@ -4,7 +4,7 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
 
 ---
 
-## Milestone 5: Report web page, PDF and website (14 Dec 2026): built, awaiting owner check
+## Milestone 5: Report web page, PDF and website (14 Dec 2026): done, owner approved
 - **Built:**
   - `web/`: production front end from the approved mockup. `styles.css` (mockup CSS + print/PDF rules, skeletons, notices), `app.js` (Overview: tiles, filter chips / phone bottom sheet, Chart.js charts with "View as table", feed with "Show more" and "More" on clamped summaries), `site.js` (icons, phone menu, run-status details, report contents highlight), `favicon.svg`, `vendor/` (Chart.js, Lucide, copied from the mockup).
   - `templates/`: `base.html.j2` (top bar, footer with disclaimer and repo link, CSP `default-src 'self'`, Open Graph), `index`, `reports` (archive), `report` (7 sections, "↗" link after every claim, tables from data, print-only cover), `companies`, `about`, `macros`.
@@ -28,7 +28,9 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
   - CSP `default-src 'self'` blocks inline `<script>`, `style="…"` attributes and `onclick` in markup; the templates and `app.js` avoid all three (a test enforces it).
   - The 🇦🇹 flag in the market badge shows as "AT" on Windows (no flag emoji there); always paired with "Austria".
 - **Fonts (owner OK, 14 Dec 2026):** Inter (400–600) and Source Serif 4 (400–600 + italic) downloaded from Google Fonts as variable woff2, `latin` and `latin-ext` subsets (6 files, 265 KB), into `web/fonts/` with their SIL OFL 1.1 licences (`OFL-Inter.txt`, `OFL-SourceSerif4.txt`). Served from the same origin (CSP `'self'`), Inter preloaded on every page and Source Serif 4 on report pages. The PDF embeds them (Chromium writes variable fonts as Type 3 glyphs with text mapping, so text stays selectable); Report #1 PDF is now 311 KB.
-- **Next:** owner check of the site (below), then Milestone 6 (automation and going online).
+- **Phone check:** `site-lan` preview (port 8767, bound to 0.0.0.0) so the owner could open the site from a phone on the home Wi-Fi (`http://<PC Wi-Fi IP>:8767`). Needed the owner to set the home Wi-Fi to the Private profile and allow Python in Windows Firewall (Windows blocks incoming connections on Public networks).
+- **Owner check (14 Dec 2026):** approved on laptop (browser pane) and phone: Overview, filters and `?market=AT`, Reports, Report #1 and its PDF, Companies, About.
+- **Next:** Milestone 6 (automation and going online).
 
 ## Milestone 4: Weekly report (14 Dec 2026): done, owner approved
 - **Built:**
