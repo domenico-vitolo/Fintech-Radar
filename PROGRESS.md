@@ -4,7 +4,7 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
 
 ---
 
-## Milestone 3: AI extraction on 3 companies (14 Dec 2026): built, awaiting owner's summary check (go/no-go)
+## Milestone 3: AI extraction on 3 companies (14 Dec 2026): done, owner approved (go)
 - **Built:**
   - `radar/llm.py`: Gemini client (`google-genai`, temperature 0, JSON schema output, `thinking_level: minimal` for extraction). Overload (503/5xx/timeouts) → waits 10 s, 30 s → same request on the fallback model; per-minute 429 → waits the delay Google asks for; daily-limit 429 → `QuotaExhausted` (run stops extracting, rest queued); call cap per run; invalid JSON / schema → one retry with the error fed back; usage (calls, tokens, fallback uses, overload waits) per model. Key only from `GEMINI_API_KEY` (env or local `.env`, read by a tiny built-in loader). `FakeBackend` for tests.
   - `prompts/extract.md` + `radar/extract.py`: extraction prompt (keep/drop rules from PRD §7.2, topic definitions from PRD §7.4, English output, quote copied verbatim); hard rules before any call (outside window, App Store "bug fixes and improvements" only in EN/DE, no text); small output repairs before validation (trim title/summary, dedupe topics, clear pricing/AI fields that don't apply); quote check (normalized match, `...` allowed): first miss → one retry → kept with `confidence=low`, second miss → `unverifiable`.
@@ -31,7 +31,8 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
   - Free-plan answers can take 30–60 s each; a 3-company week takes a few minutes.
   - `pypdf` was installed in the local `.venv` while testing PDFs; it can't read these PDFs and is **not** a dependency (not in requirements.txt).
   - Local `.env` created from `.env.example` (git-ignored); the owner pasted the Gemini key there.
-- **Next:** owner checks 3–4 summaries against their sources (go/no-go). Then Milestone 4 (weekly report).
+- **Go/no-go (14 Dec 2026):** go. The owner checked the 3 kept summaries (2 Trade Republic PDFs, Revolut UK ATMs) against their sources: correct. No prompt changes needed.
+- **Next:** Milestone 4 (weekly report).
 
 ## Milestone 2: Sources for all 16 companies (14 Dec 2026) ✅
 - **Built:**
