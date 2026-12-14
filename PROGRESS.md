@@ -4,6 +4,31 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
 
 ---
 
+## Milestone 7: 4-week backfill (14–15 Dec 2026): built and run, waiting for the owner's review
+- **Built:**
+  - `python -m radar backfill [--weeks N] [--company id] [--data-dir] [--fixtures] [-q]` (`pipeline.run_backfill`): the last N complete weeks (default `run.backfill_weeks` = 4) run **oldest first, one week window each**, so each week gets its own run log (`mode: backfill`), dropped list and report (#1 = oldest). One Gemini client for all weeks, so the call caps count across the whole backfill. Weeks already complete are skipped (W50 from M6). If a week stays incomplete (daily limit, cap, overload), the backfill **stops at that week** and the next run resumes it. At the end every stored report is renumbered and its metrics recomputed (`report.refresh_report`: prose kept, no call). Prints a week table and the Gemini calls.
+  - `run_week`: run logs hold **that week's** Gemini usage (a client can serve several weeks). After writing a week's report, **later reports are refreshed** (number, "Δ vs last week", "AI features tracked"), so re-running an older week keeps them right.
+  - `summary --weeks N`; the workflow's `backfill` mode writes all 4 weeks to the job page.
+  - `tests/conftest.py`: every test runs with blank `GEMINI_API_KEY` / `FIRECRAWL_API_KEY` and live collection raises (see gotchas).
+- **Fixes found by the run:**
+  - `out_of_window` drops are **no longer marked seen**: an item outside the week being run belongs to another week and must be processed when that week runs (otherwise the backfill's older weeks would hide the newer weeks' items).
+  - An App Store version released **after** the window isn't saved as the snapshot, or the later week's run would never see it. This also fixes a weekly-mode gap: a version released on a Monday before the 06:00 run was saved and then skipped the next week.
+  - **Translation twins after extraction:** same company + same date + title score ≥ 75 now merges too (`SAME_DAY_TITLE_MATCH`). In W47, bunq's German and English Wero releases were kept as 2 updates ("launches" / "adds", score 82). The closest distinct same-day pair (Klarna) scores 61. W47 re-run via the workflow (`rerun`, run 49417357446): merged, 6 other-language URLs in "also seen in".
+- **Tests:** 211 passing (new `tests/test_backfill.py`: oldest-first weeks with their own logs/reports, out-of-window not seen, stop on daily limit + resume, renumbering an existing report without calls, App Store snapshot after the window, CLI `--fixtures`, re-run refreshes later reports, tests can't reach Gemini; same-day twin merge in `test_dedupe_store_pipeline.py`). `ruff check .` clean.
+- **Live backfill** (workflow `backfill`, run 49414133030, 16 min, green, deployed): W47 6 kept / 9 dropped, W48 4 / 4, W49 2 / 10, W50 skipped (complete). All 16 companies `ok` every week, 0 queued, validator found nothing to fix (no report warnings). Gemini **48 Flash-Lite + 3 Flash** (one report call per week), €0. Firecrawl ~85 credits (32 + 27 + 26). W47 re-run: 10 Flash-Lite + 1 Flash, 0 Firecrawl.
+- **Result:** Weekly Reports **#1 (W47, 5 updates), #2 (W48, 4), #3 (W49, 2), #4 (W50, 4)**, web + PDF, live on https://domenico-vitolo.github.io/fintech-radar/reports/ (all pages and PDFs 200). Trends: 2 in #1 (2 companies each), none in #2–#4 ("no theme at two or more companies").
+- **Deviations from the docs:**
+  - Weeks run one by one (TDD §7.2 says "a 4-week window"): own run log and dropped list per week, simple resume. Listings are read once per week (4×); Firecrawl cost is still well inside the free plan.
+  - Volume far below the TDD's ≈ 400 Flash-Lite calls: the sources publish ~10–20 items a week, and App Store history can't be backfilled (TDD §7.3).
+  - No listing pagination was added: every listing reached back to W47 (N26 showed its 3 newest releases, enough for these weeks).
+- **Gotchas:**
+  - ⚠️ **Accident during the build:** the M1 placeholder test `main(["backfill"]) == 2` ran the real backfill once the command existed. With the key in the local `.env` it ran twice (one run with half-finished code) and wrote W47–W49 into the local `data/` (≈ 64 Gemini calls, a few Firecrawl credits, nothing pushed). `data/` was restored to the committed state (a copy is in the session scratchpad); the test was replaced, and `tests/conftest.py` now blanks the keys and blocks live collection for every test.
+  - Pages often change a little between reads (dynamic content, Jina vs Firecrawl), so their content hash changes and a re-run sends them to Gemini again (W47 re-run: 9 of 22 re-checked). The model's verdicts can differ between runs: the Klarna × Adyen item was `product_launch`, after the re-run `ai_feature`; titles were reworded. Stored update IDs come from the URL, so nothing is duplicated.
+  - bunq's merged Wero update links to the German release (both twins had the same rank and date); the English one is under "also seen in".
+  - W48 is Klarna-only (1 of 16 companies active) and W49 has 2 updates: real quiet weeks, the newsrooms were read.
+- **Owner review (pending):** checklist from IMPLEMENTATION-PLAN M7.
+- **Next:** owner reviews Reports #1–#4; fixes and re-runs of any flagged week; then Milestone 8.
+
 ## Milestone 6: Automation and going online (14 Dec 2026): done, owner approved
 - **Built:**
   - **Firecrawl client** (`radar/collect/base.py`): `/v2/scrape` (markdown, `onlyMainContent`, 60 s timeout, default PDF parser = text then OCR), paced 1 per 6.5 s (free plan: 10 scrapes/min), retries on 429/5xx, page cap per run (`max_firecrawl_pages_per_run`), credits counted (1 + parsed PDF pages) into `RunLog.firecrawl_credits`. HTTP 401/402 (bad key / credits used up) turns Firecrawl off for the rest of the run; the run carries on with the free readers. Key from `FIRECRAWL_API_KEY` (env or local `.env`), never logged.
