@@ -31,7 +31,8 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
   - App Store: on the first run (no snapshot) every app released in the window is a candidate; snapshots are saved by the store step (M3).
   - Jina Reader without a key allows ~20 requests/minute; a full 16-company week took ~70 requests and ~4 minutes.
 - **Owner setup:** Firecrawl account created (free plan, 14 Dec 2026); the key is kept by the owner and goes into the GitHub secret `FIRECRAWL_API_KEY` (and the local `.env`) in M6.
-- **Next:** Milestone 3 (AI extraction on 3 companies). 🧑 Owner: before M3 create the AI Studio project "Fintech Radar" (no billing) and its key.
+- **Owner setup:** AI Studio project "Fintech Radar" and its API key created (14 Dec 2026); key kept by the owner, goes into `.env` at the start of M3.
+- **Next:** Milestone 3 (AI extraction on 3 companies). All owner setup before M3 is done.
 
 ## Milestone 1: Project skeleton (14 Dec 2026) ✅
 - **Built:**
@@ -65,5 +66,5 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
   - **Gemini on the free plan** in a new AI Studio project "Fintech Radar" **without billing** → running cost €0; no web search (not on the free plan); retries + fallback model as in Mimmo (14 Dec, after reviewing the Mimmo docs).
   - Build method: one fresh session per milestone, executor + advisor, PROGRESS.md log (as in Mimmo).
 - **Known facts carried over from Mimmo (Dec 2026):** `gemini-3.5-flash-lite` and fallback `gemini-3.1-flash-lite` confirmed on the live model list; free plan often answers 503 "high demand"; free-plan limits aren't published (reported: Flash-Lite ~500/day, Flash ~20/day; check AI Studio → Rate limit).
-- **Owner setup status:** GitHub ✅ · Google AI Studio ✅ (account exists; new project + key still to create before M3) · Firecrawl ✅ (created 14 Dec 2026, during M2).
+- **Owner setup status:** GitHub ✅ · Google AI Studio ✅ (project "Fintech Radar" + API key created 14 Dec 2026) · Firecrawl ✅ (created 14 Dec 2026, during M2).
 - **Next:** Milestone 1 (project skeleton). Not started: owner asked to wait.
