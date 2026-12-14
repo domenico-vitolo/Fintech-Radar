@@ -224,6 +224,10 @@ def run_week(cfg: Config, week: Week, *, client: LlmClient, collect_fn: CollectF
             warnings.append("report: analysis pending (Gemini unavailable); the catch-up run retries")
         elif rep.doc.analysis.value == "unavailable":
             warnings.append("report: analysis unavailable (answer unusable twice); code-only report")
+        # a re-run of an older week changes later reports' "Δ vs last week" / "AI features tracked"
+        for w in store.report_weeks(data_dir):
+            if w > week.id:
+                refresh_report(cfg, Week.parse(w), data_dir)
 
     log.llm = _usage_since(client, usage_before)
     log.warnings = warnings

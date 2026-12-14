@@ -130,3 +130,18 @@ def test_cli_backfill_fixtures(tmp_path, capsys):
 def test_tests_cannot_reach_gemini(capsys):
     assert main(["backfill"]) == 2  # conftest blanks the keys: a live backfill stops at once
     assert "GEMINI_API_KEY is not set" in capsys.readouterr().err
+
+
+def test_rerun_of_an_older_week_refreshes_later_reports(tmp_path):
+    _backfill(tmp_path)
+    assert store.load_report("2026-W50", tmp_path).metrics["updates_last_week"] == 0
+    # pretend W49 now has an update (e.g. a fix found it), then re-run W49
+    u = store.load_updates("2026-W50", tmp_path)[0]
+    from radar.models import make_update_id
+    day = date(2026, 12, 1)
+    moved = u.model_copy(update={"week": "2026-W49", "date": day, "source_url": "https://x/moved",
+                                 "id": make_update_id(u.company, day, "https://x/moved")})
+    store.merge_updates_into_week("2026-W49", [moved], tmp_path)
+    run_week(CFG, W49, client=_client(), collect_fn=fixture_collect_fn(), data_dir=tmp_path,
+             companies=THREE, mode=RunMode.rerun)
+    assert store.load_report("2026-W50", tmp_path).metrics["updates_last_week"] == 1

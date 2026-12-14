@@ -224,3 +224,18 @@ def test_fixture_files_are_valid():
             continue
         for c in rec["candidates"]:
             Candidate.model_validate(c)
+
+
+def test_merge_updates_same_day_translation_twins():
+    en = upd("https://press.bunq.com/1-en", "bunq adds Wero payments across the EU", company="bunq")
+    de = upd("https://press.bunq.com/1-de", "bunq launches Wero payments across the EU", company="bunq")
+    later = upd("https://press.bunq.com/2", "bunq launches Wero payments in Spain", company="bunq",
+                day=date(2026, 12, 10))
+    k1 = upd("https://k/1", "Klarna launches flexible virtual card in Canada", company="klarna")
+    k2 = upd("https://k/2", "Klarna launches flexible payment options at Lakeland in the UK",
+             company="klarna")
+    kept, gone = merge_updates([en, de, later, k1, k2])
+    assert len(gone) == 1 and gone[0].id in (en.id, de.id)  # same day: merged
+    assert {later.id, k1.id, k2.id} <= {u.id for u in kept} and len(kept) == 4  # others stay apart
+    twin = next(u for u in kept if u.id in (en.id, de.id))
+    assert twin.also_seen_in == [gone[0].source_url]

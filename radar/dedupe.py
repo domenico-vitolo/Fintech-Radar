@@ -9,7 +9,9 @@
    (newsroom > rss > app_store); the others go to ``also_seen_in``. App Store items are
    never merged by title (their titles are just "App 1.2.3").
 3. ``merge_updates``: after extraction the English titles are compared once more, which
-   catches translations the pre-LLM step missed.
+   catches translations the pre-LLM step missed. Same company and same day: ≥ 75 is enough
+   (bunq's German and English Wero releases became "bunq launches/adds Wero payments across
+   the EU", 82; Klarna's different same-day releases score ≤ 61).
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ from radar.extract import Item
 from radar.models import Candidate, SeenIndex, SourceType, Update
 
 TITLE_MATCH = 85
+SAME_DAY_TITLE_MATCH = 75  # after extraction, same company and same publication date
 SOURCE_RANK = {SourceType.newsroom: 0, SourceType.rss: 1, SourceType.app_store: 2}
 
 _EN_WORDS = {"the", "and", "to", "of", "for", "with", "is", "are", "our", "you", "your", "this", "that",
@@ -111,7 +114,9 @@ def merge_updates(updates: list[Update]) -> tuple[list[Update], list[Update]]:
     for u in sorted(updates, key=lambda u: (SOURCE_RANK[u.source_type], u.date, u.id)):
         twin = next((k for k in kept if k.company == u.company and k.source_type != SourceType.app_store
                      and u.source_type != SourceType.app_store
-                     and titles_match(k.title, u.title)), None)
+                     and (titles_match(k.title, u.title)
+                          or (k.date == u.date and fuzz.token_sort_ratio(k.title.lower(), u.title.lower())
+                              >= SAME_DAY_TITLE_MATCH))), None)
         if twin is None:
             kept.append(u)
             continue
