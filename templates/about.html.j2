@@ -1,0 +1,39 @@
+{#- About (UI-UX §3.5). -#}
+{% extends "base.html.j2" %}
+{% set description = "How Fintech Radar works: sources, filtering rules, topics, limits and cost." %}
+{% block main %}
+<div class="about">
+<div class="pagehead"><h1>About Fintech Radar</h1></div>
+<section><h2>The problem</h2><p>Keeping up with neobanks, neo-brokers and fintech platforms means visiting each company's newsroom and app store page every week, reading everything, and writing summaries by hand. It's slow, and things get missed.</p><p>Fintech Radar does this automatically for {{ monitored }} companies and publishes a sourced weekly report.</p></section>
+<section><h2>How it works</h2>
+<div class="flow" role="list">
+  <div class="st" role="listitem">Sources<small>Newsrooms, RSS, App Store</small></div><i data-lucide="arrow-right" aria-hidden="true"></i>
+  <div class="st" role="listitem">Collect<small>Every Monday morning</small></div><i data-lucide="arrow-right" aria-hidden="true"></i>
+  <div class="st" role="listitem">Filter<small>Customer-facing only</small></div><i data-lucide="arrow-right" aria-hidden="true"></i>
+  <div class="st" role="listitem">Analyse<small>Type, topic, AI role</small></div><i data-lucide="arrow-right" aria-hidden="true"></i>
+  <div class="st" role="listitem">Report<small>Web and PDF</small></div>
+</div>
+<ul>
+  <li><strong>Collect:</strong> new posts from each company's newsroom or RSS feed, and new app versions with their release notes from the Apple App Store (Austria).</li>
+  <li><strong>Filter:</strong> duplicates are merged, then an AI model reads each item and keeps only customer-facing changes. A short quote from the source is checked against the page.</li>
+  <li><strong>Analyse:</strong> each kept update gets a type, one or two topics and, for AI features, the role the AI plays.</li>
+  <li><strong>Report:</strong> all numbers are computed in code; a second model writes the analysis and may only cite stored updates, each linked to its source.</li>
+</ul></section>
+<section><h2>What counts as an update</h2>
+<p><strong>Kept:</strong> new features, new products, pricing and fee changes, AI capabilities, and UX or customer-journey changes.</p>
+<p><strong>Dropped:</strong> marketing campaigns, hiring news, funding rounds without a product change, partnerships with no customer impact, and "bug fixes and improvements". Dropped items are still counted, so you can see how many items were checked against how many were kept.</p></section>
+<section><h2>Topics</h2><ul>
+  <li><strong>Investing and wealth:</strong> savings plans, ETFs and stocks, order and custody fees, interest on cash, managed portfolios, crypto products.</li>
+  <li><strong>AI and smart assistance:</strong> AI assistants, AI spending insights, AI investment help, agentic features.</li>
+  <li><strong>Platform and everyday banking:</strong> app redesigns, onboarding, new product lines in the app, user milestones.</li>
+  <li><strong>Financial health:</strong> budgeting tools, savings goals, round-ups, education, safeguards against over-trading.</li>
+  <li><strong>Payments:</strong> instant and peer-to-peer payments, wallets, card alternatives, FX and cross-border fees, buy now pay later.</li>
+  <li><strong>Young customers:</strong> teen and kids' accounts, student offers, social features.</li>
+  <li><strong>Trust and security:</strong> fraud protection, outages, regulator actions, deposit protection.</li>
+  <li><strong>Market moves:</strong> new licences, local IBANs, entry into Austria and CEE, new entities.</li>
+</ul></section>
+<section><h2>Sources and limits</h2><p>Official newsrooms and blogs, RSS feeds where available, and Apple App Store release notes. Help centers and Google Play aren't covered, and data updates weekly. A source that can't be read in a given week is shown as "not checked". AI can make mistakes, so every item links to its source.</p></section>
+<section><h2>Cost and tech</h2><p>GitHub Actions runs the agent every Monday, Google Gemini ({{ settings.models.extract }} for reading, {{ settings.models.report }} for the report) reads and writes, Firecrawl and Jina Reader fetch pages, and GitHub Pages hosts this site. Everything runs on free plans: the running cost is €0.</p></section>
+<section><h2>Disclaimer</h2><p>{{ DISCLAIMER }}</p><p><a href="{{ repo_url }}" target="_blank" rel="noopener noreferrer">Source code on GitHub ↗</a></p></section>
+</div>
+{% endblock %}

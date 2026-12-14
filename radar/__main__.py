@@ -12,7 +12,6 @@ from radar.weeks import Week
 
 NOT_YET = {
     "backfill": "milestone 7",
-    "build-site": "milestone 5",
 }
 
 
@@ -33,7 +32,8 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--dry-run", action="store_true",
                      help="work on a temporary copy of data/ (data/ is not changed)")
     run.add_argument("--fixtures", action="store_true",
-                     help="offline: recorded candidates and a fake LLM (no network, no key)")
+                     help="offline: recorded candidates and a fake LLM (no network, no key); "
+                          "writes to a temporary folder unless --data-dir is given")
     run.add_argument("--if-incomplete", action="store_true", help="exit if the week is complete")
     run.add_argument("--company", action="append", help="only this company id (repeatable)")
     run.add_argument("--data-dir", type=Path, default=None, help="data folder (default: data/)")
@@ -54,7 +54,10 @@ def build_parser() -> argparse.ArgumentParser:
     bf = sub.add_parser("backfill", help="one-time launch backfill")
     bf.add_argument("--weeks", type=int, default=None, help="default: run.backfill_weeks")
 
-    sub.add_parser("build-site", help="rebuild site/ from data/ (no network)")
+    bs = sub.add_parser("build-site", help="rebuild site/ from data/ (no network)")
+    bs.add_argument("--data-dir", type=Path, default=None, help="data folder (default: data/)")
+    bs.add_argument("--out", type=Path, default=None, help="output folder (default: site/)")
+    bs.add_argument("--no-pdf", action="store_true", help="skip the report PDFs (no Chromium needed)")
     sub.add_parser("check", help="validate config files and print a summary")
 
     col = sub.add_parser("collect", help="dry collection: list candidates per company (no LLM, no writes)")
@@ -162,7 +165,9 @@ def cmd_run(args: argparse.Namespace) -> int:
     companies = _pick_companies(cfg, args.company)
     data_dir = args.data_dir or store.DATA_DIR
     tmp = None
-    if args.dry_run or args.fixtures:
+    # --fixtures --data-dir X writes the offline run into X (CI builds the site from it)
+    fixtures_into_dir = args.fixtures and args.data_dir is not None and not args.dry_run
+    if (args.dry_run or args.fixtures) and not fixtures_into_dir:
         tmp = Path(tempfile.mkdtemp(prefix="radar-dry-"))
         if not args.fixtures and data_dir.exists():
             shutil.copytree(data_dir, tmp, dirs_exist_ok=True)
@@ -264,6 +269,21 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0 if out.final else 1
 
 
+def cmd_build_site(args: argparse.Namespace) -> int:
+    from radar import store
+    from radar.config import load_config
+    from radar.site import SITE_DIR, build_site
+
+    cfg = load_config()
+    data_dir = args.data_dir or store.DATA_DIR
+    out = args.out or SITE_DIR
+    res = build_site(cfg, data_dir, out, pdf=not args.no_pdf)
+    print(f"site built in {out}: {len(res.pages)} pages, {len(res.pdfs)} PDF(s) (data: {data_dir})")
+    for w in res.warnings:
+        print(f"  warning: {w}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):  # Windows consoles default to a legacy code page
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -276,6 +296,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_run(args)
     if args.command == "report":
         return cmd_report(args)
+    if args.command == "build-site":
+        return cmd_build_site(args)
     print(f"'{args.command}' is not implemented yet ({NOT_YET[args.command]}).", file=sys.stderr)
     return 2
 

@@ -1,0 +1,12 @@
+{#- Company directory (UI-UX §3.4): name + updates in the last 4 weeks; click → filtered Overview. -#}
+{% extends "base.html.j2" %}
+{% set description = "The " ~ monitored ~ " neobanks, neo-brokers and digital platforms Fintech Radar monitors every week." %}
+{% block main %}
+<div class="pagehead"><h1>Companies</h1><p>{{ monitored }} companies monitored every week. Select one to see its updates. Counts cover the last 4 weeks.</p></div>
+{% for cat, cos in groups %}
+<section class="cogroup" aria-labelledby="g-{{ cat }}"><h2 id="g-{{ cat }}">{{ CATEGORY_LABELS[cat] }}</h2><div class="cogrid">
+{% for c in cos %}<a class="coc simple" href="index.html?company={{ c.id }}" aria-label="{{ c.name }}: {{ counts[c.id] }} update{{ 's' if counts[c.id] != 1 }}, show on Overview"><span class="nm">{{ c.name }}</span><span class="cnt">{{ counts[c.id] }} update{{ "s" if counts[c.id] != 1 }}</span></a>
+{% endfor %}
+</div></section>
+{% endfor %}
+{% endblock %}

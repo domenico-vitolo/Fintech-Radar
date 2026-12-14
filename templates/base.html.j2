@@ -1,0 +1,49 @@
+{#- Page shell (UI-UX §2): top bar, main, footer with disclaimer. All links are relative (root = "" or "../"). -#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>{% if title != site.title %}{{ title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ description | default(site.description) }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{% if title != site.title %}{{ title }} · {% endif %}{{ site.title }}">
+<meta property="og:description" content="{{ description | default(site.description) }}">
+{% if base_url %}<meta property="og:url" content="{{ base_url }}{{ path }}">
+{% endif %}
+<link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}assets/fonts.css">
+<link rel="stylesheet" href="{{ root }}assets/styles.css">
+</head>
+<body data-page="{{ page }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="{{ root }}index.html" aria-label="Fintech Radar home"><i data-lucide="radar" aria-hidden="true"></i>Fintech Radar</a>
+    <nav class="tabs" id="tabs" aria-label="Main">
+      <a href="{{ root }}index.html"{% if page == 'overview' %} aria-current="page"{% endif %}>Overview</a>
+      <a href="{{ root }}reports/index.html"{% if page == 'reports' %} aria-current="page"{% endif %}>Reports</a>
+      <a href="{{ root }}companies.html"{% if page == 'companies' %} aria-current="page"{% endif %}>Companies</a>
+      <a class="menuonly" href="{{ root }}about.html"{% if page == 'about' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+    <a class="toplink" href="{{ root }}about.html"{% if page == 'about' %} aria-current="page"{% endif %}>About</a>
+    <button class="btn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Open menu"><i data-lucide="menu" aria-hidden="true"></i></button>
+  </div>
+</header>
+<main id="main" tabindex="-1"><div class="wrap">
+{% block main %}{% endblock %}
+</div></main>
+<footer>
+  <div class="wrap">
+    <span>{{ DISCLAIMER }}</span>
+    <span><a href="{{ root }}about.html">How it works</a> · <a href="{{ repo_url }}" target="_blank" rel="noopener noreferrer">Source code on GitHub ↗</a> · Data from public sources, updated weekly</span>
+  </div>
+</footer>
+<div class="sr" aria-live="polite" id="live"></div>
+<script src="{{ root }}assets/vendor/lucide.min.js" defer></script>
+{% block scripts %}{% endblock %}
+<script src="{{ root }}assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% macro type_badge(t) -%}
+<span class="badge {{ TYPE_STYLE[t][0] }}"><i data-lucide="{{ TYPE_STYLE[t][1] }}" aria-hidden="true"></i>{{ TYPE_LABELS[t] }}</span>
+{%- endmacro %}
+{% macro ai_badge(role) -%}
+{% if role %}<span class="outline"><i data-lucide="{{ AI_ROLE_ICONS[role] }}" aria-hidden="true"></i>{{ AI_ROLE_LABELS[role] }}</span>{% else %}–{% endif %}
+{%- endmacro %}
+{% macro src(u, names) -%}
+<a class="src" href="{{ u.source_url }}" target="_blank" rel="noopener noreferrer" title="{{ names.get(u.company, u.company) }}: {{ u.title }}" aria-label="Source: {{ names.get(u.company, u.company) }}, {{ u.title }} (opens in a new tab)">↗</a>
+{%- endmacro %}
+{% macro srcs(updates, names) -%}
+{% for u in updates %} {{ src(u, names) }}{% endfor %}
+{%- endmacro %}

@@ -1,0 +1,22 @@
+{#- Report archive (UI-UX §3.2). -#}
+{% extends "base.html.j2" %}
+{% set description = "All Fintech Radar weekly reports: read on the web or download as PDF." %}
+{% block main %}
+<div class="pagehead"><h1>Reports</h1><p>A detailed report every Monday covering the previous week.</p></div>
+{% if reports %}
+<div class="replist">
+{% for r in reports %}
+  <div class="row"><div>
+    <h3>Weekly Report #{{ r.doc.number }}{% if loop.first %} <span class="badge latest">Latest</span>{% endif %}</h3>
+    <p>{{ r.doc.week | week_long }} · {{ r.doc.metrics.updates_this_week }} update{{ "s" if r.doc.metrics.updates_this_week != 1 }}</p>
+    <p>{{ r.headline }}</p>
+  </div><div class="acts">
+    <a class="btn primary" href="{{ r.doc.week }}.html" aria-label="Read Weekly Report #{{ r.doc.number }}">Read</a>
+    {% if r.pdf %}<a class="btn" href="{{ r.doc.week }}.pdf" download="fintech-radar-report-{{ r.doc.number }}-{{ r.doc.week }}.pdf" aria-label="Download Weekly Report #{{ r.doc.number }} as PDF"><i data-lucide="download" aria-hidden="true"></i>PDF</a>{% endif %}
+  </div></div>
+{% endfor %}
+</div>
+{% else %}
+<div class="empty card"><p>No reports yet. The first one is published after the first Monday run.</p></div>
+{% endif %}
+{% endblock %}

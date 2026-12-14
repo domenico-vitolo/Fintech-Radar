@@ -1,0 +1,139 @@
+{#- Report reading view (UI-UX §3.3) and the source of the PDF (§10). Tables come from data;
+    prose blocks come from the validated ReportDoc and end with their "↗" source links. -#}
+{% extends "base.html.j2" %}
+{% from "macros.html.j2" import type_badge, ai_badge, src, srcs %}
+{% set description = "Fintech Radar – Weekly Report #" ~ doc.number ~ ", " ~ period ~ ": what changed at 16 neobanks, neo-brokers and fintech platforms." %}
+{% block main %}
+<div class="cover print-only">
+  <div class="brand">Fintech Radar</div>
+  <p class="covertitle">Weekly Report #{{ doc.number }}</p>
+  <p>{{ period }}</p>
+  <p>Published {{ doc.published_at | fmt_date }}</p>
+  <p class="disc">{{ DISCLAIMER }}</p>
+</div>
+<div class="rep">
+<nav class="toc" aria-label="Report contents"><div class="tt">Contents</div>
+{% for id, label in REPORT_SECTIONS %}<a href="#{{ id }}" data-sec="{{ id }}">{{ label }}</a>{% endfor %}
+</nav>
+<article>
+  <div class="rephead">
+    <div class="kick">{{ period }} · published {{ doc.published_at | fmt_date }}</div>
+    <h1>Fintech Radar – Weekly Report #{{ doc.number }}</h1>
+    <div class="acts">
+      {% if has_pdf %}<a class="btn primary" href="{{ doc.week }}.pdf" download="fintech-radar-report-{{ doc.number }}-{{ doc.week }}.pdf"><i data-lucide="download" aria-hidden="true"></i>Download PDF</a>{% endif %}
+      <a class="btn" href="index.html">All reports</a>
+    </div>
+    <div class="repmeta">
+      {% if prev %}<a href="{{ prev.week }}.html">‹ Weekly Report #{{ prev.number }}</a>{% endif %}
+      {% if prev and next %} · {% endif %}
+      {% if next %}<a href="{{ next.week }}.html">Weekly Report #{{ next.number }} ›</a>{% endif %}
+    </div>
+  </div>
+  <details class="tocm"><summary><i data-lucide="list" aria-hidden="true"></i>Contents</summary>
+  {% for id, label in REPORT_SECTIONS %}<a href="#{{ id }}">{{ label }}</a>{% endfor %}
+  </details>
+  {% if no_prose %}
+  <div class="notice" role="note"><i data-lucide="info" aria-hidden="true"></i><span><strong>{{ UNAVAILABLE_NOTE }}</strong> The numbers, tables and appendix below are complete.</span></div>
+  {% endif %}
+  <div class="prose">
+
+  <section id="summary" aria-labelledby="h-summary"><h2 id="h-summary">Executive summary</h2>
+  {% if sections.executive_summary %}
+    <ol>{% for b in sections.executive_summary %}<li>{{ b.text }}{{ srcs(sources(b.update_ids), names) }}</li>{% endfor %}</ol>
+  {% elif quiet_week %}
+    <p class="lead">No customer-facing updates this week. {{ m.items_checked }} items checked, all filtered out.</p>
+  {% else %}
+    <p class="quiet">{{ UNAVAILABLE_NOTE }}</p>
+  {% endif %}
+  </section>
+
+  <section id="metrics" aria-labelledby="h-metrics"><h2 id="h-metrics">Metrics overview</h2>
+    <div class="tiles reptiles">
+      <div class="tile"><div class="l">Updates kept</div><div class="n">{{ m.updates_this_week }}</div>
+        <div class="c{% if m.delta_vs_last_week is not none and m.delta_vs_last_week > 0 %} up{% endif %}">{% if m.delta_vs_last_week is none %}first week tracked{% else %}{{ '%+d' % m.delta_vs_last_week }} vs previous week{% endif %}</div></div>
+      <div class="tile"><div class="l">Items checked</div><div class="n">{{ m.items_checked }}</div><div class="c">{{ m.filtered_out }} filtered out</div></div>
+      <div class="tile"><div class="l">Companies active</div><div class="n">{{ m.companies_active }}</div><div class="c">of {{ m.companies_monitored }}</div></div>
+      <div class="tile"><div class="l">AI features</div><div class="n">{{ m.ai_features_this_week }}</div><div class="c">{{ m.ai_features_tracked }} tracked in total</div></div>
+    </div>
+    {% if m.filtered_by_reason %}
+    <p class="tally">Filtered out: {% for r, n in m.filtered_by_reason.items() %}{{ REASON_LABELS.get(r, r) }} {{ n }}{{ ", " if not loop.last else "." }}{% endfor %}</p>
+    {% endif %}
+    {% if m.queued %}<p class="tally">{{ m.queued }} item{{ "s" if m.queued != 1 }} still waiting to be checked (Gemini daily limit); added on the next run.</p>{% endif %}
+    {% if m.companies_not_checked %}<p class="tally">Not checked this week (source failed): {% for c in m.companies_not_checked %}{{ names.get(c, c) }}{{ ", " if not loop.last else "." }}{% endfor %}</p>{% endif %}
+    <h3>Updates by type</h3>
+    <div class="tablewrap"><table><thead><tr><th scope="col">Type</th><th scope="col" class="num">This week</th><th scope="col" class="num">Previous week</th></tr></thead><tbody>
+    {% for t, n, last in type_rows %}<tr><td>{{ type_badge(t) }}</td><td class="num">{{ n }}</td><td class="num">{{ "–" if last is none else last }}</td></tr>{% endfor %}
+    </tbody></table></div>
+    <h3>Most active companies</h3>
+    {% if m.most_active %}
+    <div class="tablewrap"><table><thead><tr><th scope="col">Company</th><th scope="col" class="num">Updates</th></tr></thead><tbody>
+    {% for row in m.most_active %}<tr><td>{{ names.get(row.company, row.company) }}</td><td class="num">{{ row.count }}</td></tr>{% endfor %}
+    </tbody></table></div>
+    {% else %}<p class="quiet">No company had an update this week.</p>{% endif %}
+    {% if no_update_companies %}<p class="tablenote">No updates this week: {{ no_update_companies | join(", ") }}.</p>{% endif %}
+  </section>
+
+  <section id="ai" aria-labelledby="h-ai"><h2 id="h-ai">AI tracker</h2>
+  {% if ai_updates %}
+    {% for b in sections.ai_tracker_analysis %}<p>{{ b.text }}{{ srcs(sources(b.update_ids), names) }}</p>{% endfor %}
+    <div class="tablewrap"><table><thead><tr><th scope="col">Company</th><th scope="col">Feature</th><th scope="col">AI role</th><th scope="col">Date</th><th scope="col"><span class="sr">Source</span></th></tr></thead><tbody>
+    {% for u in ai_updates %}<tr><td>{{ names.get(u.company, u.company) }}</td><td>{{ u.title }}</td><td>{{ ai_badge(u.ai_role.value if u.ai_role else none) }}</td><td>{{ u.date | fmt_date }}</td><td>{{ src(u, names) }}</td></tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}
+    <p class="quiet">No AI features shipped this week.</p>
+  {% endif %}
+  {% if m.ai_features_by_company %}
+    <p class="tally">Running tally since {{ m.ai_features_tracked_since | week_long }}: {% for c, n in m.ai_features_by_company.items() %}{{ names.get(c, c) }} {{ n }}{{ ", " if not loop.last else "." }}{% endfor %}</p>
+  {% endif %}
+  </section>
+
+  <section id="pricing" aria-labelledby="h-pricing"><h2 id="h-pricing">Pricing and fee changes</h2>
+  {% if pricing_updates %}
+    <div class="tablewrap"><table><thead><tr><th scope="col">Company</th><th scope="col">What changed</th><th scope="col">Direction (cost to customer)</th><th scope="col"><span class="sr">Source</span></th></tr></thead><tbody>
+    {% for u in pricing_updates %}<tr><td>{{ names.get(u.company, u.company) }}</td><td>{{ u.summary }}</td><td>{{ PRICING_LABELS.get(u.pricing_direction.value, "–") if u.pricing_direction else "–" }}</td><td>{{ src(u, names) }}</td></tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}
+    <p class="quiet">No pricing or fee changes this week.</p>
+  {% endif %}
+  </section>
+
+  <section id="topics" aria-labelledby="h-topics"><h2 id="h-topics">Topic deep dives</h2>
+  {% for dd in sections.deep_dives %}
+    <h3>{{ TOPIC_LABELS[dd.topic.value] }}</h3>
+    {% for b in dd.paragraphs %}<p>{{ b.text }}{{ srcs(sources(b.update_ids), names) }}</p>{% endfor %}
+  {% else %}
+    <p class="quiet">{% if no_prose %}{{ UNAVAILABLE_NOTE }}{% else %}No topic had two or more updates this week.{% endif %}</p>
+  {% endfor %}
+  {% if sections.quiet_topics %}
+    <p class="quiet">Quiet this week: {% for t in sections.quiet_topics %}{{ TOPIC_LABELS[t.value] }}{{ ", " if not loop.last else "." }}{% endfor %}</p>
+  {% endif %}
+  </section>
+
+  <section id="trends" aria-labelledby="h-trends"><h2 id="h-trends">Trends</h2>
+  {% if sections.trends %}
+    <ul>{% for t in sections.trends %}<li>{{ t.text }} <span class="trendn">({{ t.company_count }} companies)</span>{{ srcs(sources(t.update_ids), names) }}</li>{% endfor %}</ul>
+  {% else %}
+    <p class="quiet">{% if no_prose %}{{ UNAVAILABLE_NOTE }}{% else %}No theme appeared at two or more companies this week.{% endif %}</p>
+  {% endif %}
+  </section>
+
+  <section id="appendix" aria-labelledby="h-appendix"><h2 id="h-appendix">Appendix: all updates</h2>
+  {% if appendix %}
+    <div class="tablewrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Company</th><th scope="col">Type</th><th scope="col">Summary</th><th scope="col"><span class="sr">Source</span></th></tr></thead><tbody>
+    {% for u in appendix %}<tr><td>{{ u.date | fmt_date }}</td><td>{{ names.get(u.company, u.company) }}</td><td>{{ type_badge(u.type.value) }}</td><td>{{ u.summary }}<span class="print-only url">{{ u.source_url }}</span></td><td>{{ src(u, names) }}</td></tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}
+    <p class="quiet">No updates this week.</p>
+  {% endif %}
+  </section>
+
+  <p class="disc">{{ DISCLAIMER }}</p>
+  <p class="disc">Generated automatically on {{ doc.published_at | fmt_date }} by Fintech Radar{% if doc.model %} (prose: {{ doc.model }}){% endif %}.</p>
+  <div class="repnav">
+    {% if prev %}<a href="{{ prev.week }}.html">‹ Weekly Report #{{ prev.number }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a href="{{ next.week }}.html">Weekly Report #{{ next.number }} ›</a>{% else %}<span></span>{% endif %}
+  </div>
+  </div>
+</article>
+</div>
+{% endblock %}

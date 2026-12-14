@@ -19,3 +19,6 @@ limits:                               # Gemini free plan (separate no-billing pr
   min_seconds_between_calls: 4        # pacing: <= 15 requests/minute (free-plan per-minute limit)
 topics: [investing_wealth, ai_assistance, platform_everyday, financial_health,
          payments, young_customers, trust_security, market_moves]   # PRD §7.4 order
+site:                                 # public site (TDD §10.3)
+  repo_url: https://github.com/fintech-radar/fintech-radar   # placeholder: real repo URL in M6
+  base_url: null                      # published site URL (Open Graph); set in M6

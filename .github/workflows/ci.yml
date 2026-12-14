@@ -26,5 +26,6 @@ jobs:
       - name: Tests
         run: pytest
       - name: Offline pipeline run (recorded candidates + fake LLM)
-        run: python -m radar run --fixtures -q
-      # From milestone 5: python -m radar build-site on fixture data.
+        run: python -m radar run --fixtures -q --data-dir "$RUNNER_TEMP/fixture-data"
+      - name: Build the site on fixture data (catches template errors; PDFs need Chromium, built weekly)
+        run: python -m radar build-site --data-dir "$RUNNER_TEMP/fixture-data" --out "$RUNNER_TEMP/site" --no-pdf

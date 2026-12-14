@@ -4,6 +4,31 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
 
 ---
 
+## Milestone 5: Report web page, PDF and website (14 Dec 2026): built, awaiting owner check
+- **Built:**
+  - `web/`: production front end from the approved mockup. `styles.css` (mockup CSS + print/PDF rules, skeletons, notices), `app.js` (Overview: tiles, filter chips / phone bottom sheet, Chart.js charts with "View as table", feed with "Show more" and "More" on clamped summaries), `site.js` (icons, phone menu, run-status details, report contents highlight), `favicon.svg`, `vendor/` (Chart.js, Lucide, copied from the mockup).
+  - `templates/`: `base.html.j2` (top bar, footer with disclaimer and repo link, CSP `default-src 'self'`, Open Graph), `index`, `reports` (archive), `report` (7 sections, "↗" link after every claim, tables from data, print-only cover), `companies`, `about`, `macros`.
+  - `radar/render.py`: Jinja environment and report context; `render_pdfs` prints each report page with Playwright Chromium (A4, print CSS, header = report title + period, footer = disclaimer + "page / total") from a throw-away local HTTP server, so the page's CSP works as on the real site. A failed PDF never stops the build: its download links are hidden (TDD §12).
+  - `radar/site.py`: `build_site` → `site/` as in TDD §10.3 (`index.html`, `companies.html`, `about.html`, `reports/index.html`, `reports/<week>.html` + `.pdf`, `data/updates.json`, `data/meta.json`, `assets/`, `.nojekyll`). All links are relative, so the site works under GitHub Pages' `/<repo>/` prefix.
+  - CLI: `python -m radar build-site [--data-dir] [--out] [--no-pdf]`; `run --fixtures --data-dir X` now writes the offline run into X. CI builds the site on fixture data (`--no-pdf`).
+  - Settings: new optional `site:` block (`repo_url` placeholder, `base_url: null`); both set in M6.
+  - `.claude/launch.json`: new `site` preview (port 8766, serves `site/`).
+- **Tests:** 190 passing (new `tests/test_site.py`: files and data, every page has the disclaimer, one H1, no inline scripts/styles/handlers (CSP), every internal link resolves, external links open in a new tab with `noopener`, every executive-summary/trend claim links to its sources, quiet week, failed company, run status / next run, empty data, real PDF render (< 2 MB, clickable links; skipped if Chromium is missing), PDF failure hides the link). `ruff check .` clean.
+- **Check data:** the real W50 data from the M4 live run (copied to the session scratchpad; `data/` still empty, as agreed). Report #1 PDF: 4 pages (cover + 3), 121 KB, 21 clickable links. No browser console errors on any page; no horizontal scroll at 375 px.
+- **Deviations from the docs:**
+  - **Fonts not vendored yet:** Inter / Source Serif 4 woff2 files are not in the repo (downloading them needs the owner's OK). `site.py` writes `@font-face` rules only for files found in `web/fonts/`; until then pages and PDF use system fonts (Segoe UI / Georgia on Windows, DejaVu on the Linux runner). The build prints a warning.
+  - Overview: "this week" = the newest week that was run or reported (not the calendar week). Charts show only tracked weeks (max 8), not 4 empty ones; with one week of data there is one bar. "Items checked" follows the company filters (category, market, company) but not type/topic (dropped items have no type).
+  - "Market" filter = company availability (AT / EU / UK), as in the mockup. The PRD's "home country" filter is not offered (UI-UX §3.1 and the approved mockup don't have it).
+  - Filters use `history.pushState` (UI-UX: back/forward restores filters) instead of `replaceState` (TDD §10.3). Period filter gained "All".
+  - About → "Cost and tech" says €0 (free plan, owner decision 14 Dec) instead of the mockup's €3–6.
+  - About added to the phone menu (the mockup hid it on phones). Report pages have no charts (as in the mockup), so the PDF has none.
+  - Tracked weeks start at the first run/report week: an out-of-window item stored under an earlier week doesn't make that week "tracked".
+- **Gotchas:**
+  - Playwright 1.66 needs its own Chromium build: ran `python -m playwright install chromium` locally (the M6 workflow must do `playwright install --with-deps chromium`).
+  - CSP `default-src 'self'` blocks inline `<script>`, `style="…"` attributes and `onclick` in markup; the templates and `app.js` avoid all three (a test enforces it).
+  - The 🇦🇹 flag in the market badge shows as "AT" on Windows (no flag emoji there); always paired with "Austria".
+- **Next:** owner check of the site (below), then Milestone 6 (automation and going online).
+
 ## Milestone 4: Weekly report (14 Dec 2026): done, owner approved
 - **Built:**
   - `radar/metrics.py`: all TDD §9 numbers in code (updates this week, Δ vs last week, AI features tracked since the first report + running tally per company, pricing changes, items checked / filtered out by reason, by company / type / topic, top 5 most active, companies active, AI role split, companies not checked / partial, queued, deep-dive and quiet topics, a digest of the week's update set). `per_week_by_type` for the M5 charts.

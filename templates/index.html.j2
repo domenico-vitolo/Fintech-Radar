@@ -1,0 +1,33 @@
+{#- Overview (UI-UX §3.1). Intro and run status are static; tiles, filters, charts and feed are
+    rendered by assets/app.js from data/updates.json + data/meta.json (skeletons until then). -#}
+{% extends "base.html.j2" %}
+{% block main %}
+<section class="intro" aria-labelledby="h1">
+  <h1 id="h1" class="sr">Overview</h1>
+  <p>{{ site.description }}</p>
+  <div class="introrow">
+    {% if latest %}<a class="btn primary" href="reports/{{ latest.doc.week }}.html">Read the latest report <i data-lucide="arrow-right" aria-hidden="true"></i></a>{% endif %}
+    {% if status %}
+      {% if status.stale_from %}
+      <span class="meta warn"><i data-lucide="triangle-alert" aria-hidden="true"></i>Last run incomplete. Showing data from {{ status.stale_from }}.</span>
+      {% elif status.not_checked %}
+      <span class="meta warn"><i data-lucide="triangle-alert" aria-hidden="true"></i>Last run incomplete: <button type="button" id="ncbtn" aria-expanded="false" aria-controls="ncdetail" title="Not checked: {{ status.not_checked | join(', ') }}">{{ status.not_checked | length }} {{ "company" if status.not_checked | length == 1 else "companies" }} not checked</button></span>
+      <span class="meta"><i data-lucide="clock" aria-hidden="true"></i>Last run {{ status.last_run | run_time }} · next run {{ status.next_run }}</span>
+      {% else %}
+      <span class="meta"><i data-lucide="clock" aria-hidden="true"></i>Last run {{ status.last_run | run_time }} · next run {{ status.next_run }}</span>
+      {% endif %}
+    {% endif %}
+  </div>
+  {% if status and status.not_checked and not status.stale_from %}<p class="statusdetail" id="ncdetail" hidden>Not checked in the last run: {{ status.not_checked | join(", ") }}.</p>{% endif %}
+</section>
+<div id="dash" aria-busy="true">
+  <div class="tiles"><div class="skel tile"></div><div class="skel tile"></div><div class="skel tile"></div><div class="skel tile"></div></div>
+  <div class="charts"><div class="skel chart"></div><div class="skel chart"></div></div>
+  <div class="skel card"></div><div class="skel card"></div><div class="skel card"></div>
+</div>
+<noscript><p>The Overview needs JavaScript. The <a href="reports/index.html">reports</a> work without it.</p></noscript>
+{% endblock %}
+{% block scripts %}
+<script src="assets/vendor/chart.umd.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+{% endblock %}
