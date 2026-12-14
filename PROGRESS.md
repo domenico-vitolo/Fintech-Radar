@@ -4,7 +4,7 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
 
 ---
 
-## Milestone 4: Weekly report (14 Dec 2026): built, waiting for the owner's read-through
+## Milestone 4: Weekly report (14 Dec 2026): done, owner approved
 - **Built:**
   - `radar/metrics.py`: all TDD §9 numbers in code (updates this week, Δ vs last week, AI features tracked since the first report + running tally per company, pricing changes, items checked / filtered out by reason, by company / type / topic, top 5 most active, companies active, AI role split, companies not checked / partial, queued, deep-dive and quiet topics, a digest of the week's update set). `per_week_by_type` for the M5 charts.
   - `prompts/report.md` + `radar/report.py`: one Flash call (JSON schema) with the week's update records (ids, no URLs). **Validator:** unknown ids removed (block left with none dropped); AI-tracker blocks may only cite `ai_feature` records, deep-dive paragraphs only records of that topic; trends need ids from ≥ 2 companies (`company_count` computed in code); deep dives only for topics with ≥ 2 updates; quiet topics recomputed in code; URLs stripped; executive summary max 5; numbers in prose not found in the metrics or the cited records → warning; hype words → warning. Any problem → one retry with the problems fed back, the better answer kept.
@@ -26,7 +26,8 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
   - Revolut's listing gave no article links in this run (Jina bot-check, intermittent as noted in M3); Revolut's App Store check still ran. Scalable Capital `failed` as expected (JS newsroom). Both to re-test with Firecrawl in M6.
   - Trade Republic's two press releases were again headline-only (image PDFs); their summaries come from the long listing headlines.
 - **Owner decision (14 Dec 2026):** section "What this means for incumbent banks" removed from the report (prompt, schema, validator, renderer, PRD §8, TDD §6.3, UI-UX §3.3, mockup). The report now has **7 sections**; the appendix is section 7.
-- **Next:** owner reads the live report (every claim's link + numbers vs the appendix); then Milestone 5.
+- **Owner check (14 Dec 2026):** report passed (links checked against claims, numbers against the appendix).
+- **Next:** Milestone 5 (report web page, PDF and website).
 
 ## Milestone 3: AI extraction on 3 companies (14 Dec 2026): done, owner approved (go)
 - **Built:**
