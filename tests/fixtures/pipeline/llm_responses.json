@@ -1,0 +1,44 @@
+{
+  "https://www.revolut.com/news/uber_and_revolut_pay_partnership_expansion/": {
+    "relevant": true, "drop_reason": null, "type": "product_launch",
+    "title": "Revolut Pay becomes a payment option in Uber apps in Europe",
+    "summary": "Revolut Pay can now be used in the Uber and Uber Eats apps in 12 European markets including Austria; payers earn RevPoints.",
+    "topics": ["payments"], "pricing_direction": null, "ai_role": null, "markets": ["AT", "EU"], "confidence": "high",
+    "evidence_quote": "Revolut Pay is now available as a payment method in the Uber and Uber Eats apps"},
+  "https://apps.apple.com/at/app/revolut/id932493382": {
+    "relevant": true, "drop_reason": null, "type": "product_launch",
+    "title": "Revolut adds savings goals with automatic round-ups",
+    "summary": "The Revolut app lets customers set savings goals and automatically round up card payments towards them.",
+    "topics": ["financial_health", "investing_wealth"], "pricing_direction": null, "ai_role": null, "markets": [], "confidence": "high",
+    "evidence_quote": "set up savings goals and round up your card payments automatically"},
+  "https://newsroom.wise.com/en-CEU/301-wise-survey-austrians-abroad": {
+    "relevant": false, "drop_reason": "marketing", "type": null, "title": null,
+    "summary": "Survey about holiday spending; no product change.", "topics": [], "pricing_direction": null,
+    "ai_role": null, "markets": [], "confidence": "high", "evidence_quote": null},
+  "https://newsroom.wise.com/en-CEU/302-lower-fees-huf": [
+    {"relevant": true, "drop_reason": null, "type": "pricing_change",
+     "title": "Wise cuts fees for EUR to HUF transfers",
+     "summary": "Customers in Austria pay up to 20% less to send euros to Hungarian forint accounts.",
+     "topics": ["payments"], "pricing_direction": "down", "ai_role": "self_service", "markets": ["AT"], "confidence": "high",
+     "evidence_quote": "Wise slashes all transfer fees to Hungary by a fifth"},
+    {"relevant": true, "drop_reason": null, "type": "pricing_change",
+     "title": "Wise cuts fees for EUR to HUF transfers",
+     "summary": "Customers in Austria pay up to 20% less to send euros to Hungarian forint accounts.",
+     "topics": ["payments"], "pricing_direction": "down", "ai_role": null, "markets": ["AT"], "confidence": "high",
+     "evidence_quote": "Wise customers in Austria pay up to 20% less when they send euros"}],
+  "https://traderepublic.com/en-de/press/card-cashback-2026": {
+    "relevant": true, "drop_reason": null, "type": "pricing_change",
+    "title": "Trade Republic raises card Saveback to 1.5%",
+    "summary": "Trade Republic raises the Saveback rate on card payments from 1% to 1.5% in Germany and Austria; it is invested into a savings plan.",
+    "topics": ["investing_wealth", "payments"], "pricing_direction": "down", "ai_role": null, "markets": ["DE", "AT"], "confidence": "high",
+    "evidence_quote": "raises the Saveback rate on card payments from 1% to 1.5%"},
+  "https://traderepublic.com/en-de/press/new-cfo": {
+    "relevant": false, "drop_reason": "hiring", "type": null, "title": null, "summary": null, "topics": [],
+    "pricing_direction": null, "ai_role": null, "markets": [], "confidence": "high", "evidence_quote": null},
+  "https://traderepublic.com/en-de/press/vague-teaser": {
+    "relevant": true, "drop_reason": null, "type": "product_launch",
+    "title": "Trade Republic announces a new app feature",
+    "summary": "Trade Republic is launching a new feature in its app.",
+    "topics": ["platform_everyday"], "pricing_direction": null, "ai_role": null, "markets": [], "confidence": "low",
+    "evidence_quote": "Trade Republic launches a brand new feature in the app"}
+}

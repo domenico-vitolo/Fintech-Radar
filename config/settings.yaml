@@ -2,7 +2,7 @@
 models:
   extract: gemini-3.5-flash-lite      # confirmed live (Mimmo, Dec 2026)
   extract_fallback: gemini-3.1-flash-lite
-  report: gemini-flash-latest         # placeholder: set to the stable Flash ID from the live model list at milestone 3
+  report: gemini-3.7-flash             # newest stable Flash on the live model list (14 Dec 2026, version 3.7-flash-08-2026)
   report_fallback: gemini-3.5-flash-lite
   thinking_level_extract: minimal
 run:
@@ -16,5 +16,6 @@ limits:                               # Gemini free plan (separate no-billing pr
   max_report_calls_per_day: 10        # well below the ~20/day Flash limit
   retries_on_overload: 2              # 503 "high demand": short waits, then fallback model
   overload_wait_s: [10, 30]
+  min_seconds_between_calls: 4        # pacing: <= 15 requests/minute (free-plan per-minute limit)
 topics: [investing_wealth, ai_assistance, platform_everyday, financial_health,
          payments, young_customers, trust_security, market_moves]   # PRD §7.4 order

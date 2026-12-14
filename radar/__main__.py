@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 import sys
+import tempfile
+from pathlib import Path
 
 from radar.weeks import Week
 
 NOT_YET = {
-    "run": "milestone 3",
     "backfill": "milestone 7",
     "build-site": "milestone 5",
 }
@@ -26,10 +28,18 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="command", required=True)
 
     run = sub.add_parser("run", help="collect, extract and report one week")
-    run.add_argument("--week", type=_week, default="last", help="'last' (default) or YYYY-Www")
-    run.add_argument("--dry-run", action="store_true", help="no network, no writes to data/")
-    run.add_argument("--fixtures", action="store_true", help="use recorded pages and a fake LLM")
+    run.add_argument("--week", type=_week, default=None,
+                     help="'last' (default; with --fixtures: the fixture week) or YYYY-Www")
+    run.add_argument("--dry-run", action="store_true",
+                     help="work on a temporary copy of data/ (data/ is not changed)")
+    run.add_argument("--fixtures", action="store_true",
+                     help="offline: recorded candidates and a fake LLM (no network, no key)")
     run.add_argument("--if-incomplete", action="store_true", help="exit if the week is complete")
+    run.add_argument("--company", action="append", help="only this company id (repeatable)")
+    run.add_argument("--data-dir", type=Path, default=None, help="data folder (default: data/)")
+    run.add_argument("--review", type=Path, default=None,
+                     help="also write the kept/dropped check list (markdown) to this file")
+    run.add_argument("-q", "--quiet", action="store_true", help="no per-item progress lines")
 
     bf = sub.add_parser("backfill", help="one-time launch backfill")
     bf.add_argument("--weeks", type=int, default=None, help="default: run.backfill_weeks")
@@ -122,6 +132,73 @@ def cmd_collect(args: argparse.Namespace) -> int:
     return 0
 
 
+def _pick_companies(cfg, ids):
+    if not ids:
+        return cfg.companies
+    unknown = set(ids) - {c.id for c in cfg.companies}
+    if unknown:
+        raise SystemExit(f"unknown company id(s): {sorted(unknown)}")
+    return [c for c in cfg.companies if c.id in ids]
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    from radar import pipeline, store
+    from radar.config import load_config
+    from radar.llm import LlmClient, LlmError, gemini_from_env
+    from radar.models import RunMode
+
+    cfg = load_config()
+    week = args.week or Week.parse(pipeline.FIXTURE_WEEK if args.fixtures else "last")
+    companies = _pick_companies(cfg, args.company)
+    data_dir = args.data_dir or store.DATA_DIR
+    tmp = None
+    if args.dry_run or args.fixtures:
+        tmp = Path(tempfile.mkdtemp(prefix="radar-dry-"))
+        if not args.fixtures and data_dir.exists():
+            shutil.copytree(data_dir, tmp, dirs_exist_ok=True)
+        data_dir = tmp
+
+    if args.if_incomplete:
+        prev = store.load_run(week.id, data_dir)
+        if prev and prev.complete:
+            print(f"{week.id} is already complete; nothing to do.")
+            return 0
+
+    if args.fixtures:
+        settings = cfg.settings.model_copy(deep=True)
+        settings.limits.min_seconds_between_calls = 0
+        client = LlmClient(pipeline.fixture_backend(), settings, sleep=lambda _s: None)
+        collect_fn = pipeline.fixture_collect_fn()
+        companies = [c for c in companies if c.id in ("revolut", "wise", "traderepublic")]
+    else:
+        try:
+            client = gemini_from_env(cfg.settings)
+        except LlmError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        collect_fn = pipeline.live_collect_fn(cfg)
+
+    mode = RunMode.weekly if args.week is None else RunMode.rerun
+    print(f"Run {week.id} ({week.label}), {len(companies)} companies, data: {data_dir}", flush=True)
+    result = pipeline.run_week(cfg, week, client=client, collect_fn=collect_fn, data_dir=data_dir,
+                               companies=companies, mode=mode,
+                               progress=(lambda _m: None) if args.quiet else (lambda m: print(m, flush=True)))
+    md = pipeline.review_markdown(result, cfg)
+    print()
+    print(md)
+    if args.review:
+        args.review.parent.mkdir(parents=True, exist_ok=True)
+        args.review.write_text(md, encoding="utf-8")
+        print(f"check list written to {args.review}")
+    if tmp:
+        print(f"(dry run: output in {tmp}; data/ unchanged)")
+    t = result.log.totals
+    failed = [c for c, r in result.log.companies.items() if r.status.value == "failed"]
+    if t.kept == 0 and failed and len(failed) == len(result.log.companies):
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):  # Windows consoles default to a legacy code page
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -130,6 +207,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_check()
     if args.command == "collect":
         return cmd_collect(args)
+    if args.command == "run":
+        return cmd_run(args)
     print(f"'{args.command}' is not implemented yet ({NOT_YET[args.command]}).", file=sys.stderr)
     return 2
 

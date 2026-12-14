@@ -29,13 +29,24 @@ from radar.collect.base import (
     html_published_date,
     html_to_markdownish,
 )
-from radar.models import Candidate, SourceType, content_hash
+from radar.models import HEADLINE_ONLY, Candidate, SourceType, content_hash
 from radar.weeks import now_vienna
 
 _LINK_END = re.compile(r"\]\(\s*(https?://[^)\s]+|/[^)\s]*)(?:\s+\"[^\"]*\")?\s*\)")
 _IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 _HEADING_SPLIT = re.compile(r"#{2,6}\s+")
 ARTICLE_TOP_CHARS = 1500
+MIN_ARTICLE_CHARS = 40  # less than this = the article could not be read
+MIN_HEADLINE_CHARS = 25  # a headline this long says enough to classify the item
+# bot-check / error pages returned instead of the article (Cloudflare, Akamai, ...)
+_BLOCKED = re.compile(r"just a moment|attention required|access denied|verify you are (a )?human|"
+                      r"enable javascript and cookies|checking your browser|cf-chl|captcha|"
+                      r"request (was )?blocked|403 forbidden", re.I)
+
+
+def looks_blocked(title: str, text: str) -> bool:
+    """A challenge or error page instead of an article (short page with a typical phrase)."""
+    return bool(_BLOCKED.search(title or "")) or (len(text) < 1500 and bool(_BLOCKED.search(text[:1500])))
 GENERIC_LINK_TEXT = {
     "", "featured", "more", "read more", "see more", "read article", "read release", "learn more",
     "mehr", "mehr erfahren", "weiterlesen", "zur mitteilung", "zum artikel",
@@ -249,6 +260,16 @@ def collect_newsroom(company: str, listing_url: str, mode: str, article_pattern:
             res.articles_read += 1
         text = page.text if page else ""
         title = pick_title(page.title if page else "", item.title)
+        unreadable = len(text.strip()) < MIN_ARTICLE_CHARS or looks_blocked(page.title if page else "", text)
+        if read_articles and unreadable:
+            if len(item.title) >= MIN_HEADLINE_CHARS:
+                # unreadable article (image-only PDF, bot check): the listing headline is the text
+                res.errors.append(f"article {item.url}: no readable text, using the listing headline")
+                title = item.title
+                text = f"{HEADLINE_ONLY}\n\n{item.title}"
+            else:  # never pass a bot-check page on; empty text = extract_failed, retried next run
+                res.errors.append(f"article {item.url}: no readable text")
+                title, text = item.title or title, ""
         res.candidates.append(Candidate(
             company=company, source_type=SourceType.newsroom, url=item.url, title=title,
             published=item.date, text=text, content_hash=content_hash(text) if text else "",

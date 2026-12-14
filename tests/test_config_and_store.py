@@ -86,6 +86,6 @@ def test_atomic_json_write_and_read(tmp_path):
 def test_cli_check_and_unimplemented(capsys):
     assert main(["check"]) == 0
     assert "companies OK: 16" in capsys.readouterr().out
-    assert main(["run", "--week", "2026-W50"]) == 2
+    assert main(["backfill"]) == 2
     with pytest.raises(SystemExit):
         main(["run", "--week", "2026-50"])

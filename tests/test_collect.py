@@ -219,8 +219,9 @@ def test_collect_newsroom_reads_articles_in_window():
     assert c.source_type == SourceType.newsroom and c.published == date(2026, 12, 10)
     assert c.title == "Klarna's Global Membership Program Reaches 4 Million Members"
     assert c.text.startswith("Sample article body") and len(c.content_hash) == 64
-    # the Woo article had no fixture: kept with an empty text, the error is reported
-    assert by_url[KLARNA + "woo-names-klarna-a-preferred-partner-in-new-global-deal/"].text == ""
+    # the Woo article had no fixture: its listing headline becomes the text, the error is reported
+    woo = by_url[KLARNA + "woo-names-klarna-a-preferred-partner-in-new-global-deal/"].text
+    assert woo.startswith("[Headline only") and "preferred partner" in woo
     assert any("woo-names" in e for e in res.errors)
 
 
@@ -365,3 +366,32 @@ def test_real_companies_all_have_sources():
         assert c.sources.app_store_id, c.id
         nr = c.sources.newsroom
         assert c.sources.rss_url or nr.fetch == "none" or nr.listing_url, c.id
+
+
+def test_unreadable_article_falls_back_to_listing_headline():
+    from radar.models import HEADLINE_ONLY
+
+    listing = ("Title: Press\n\nURL Source: https://x.com/press\n\nMarkdown Content:\n"
+               "[Trade Republic launches in Croatia and Bulgaria with 4 % interest 10 December 2026]"
+               "(https://x.com/press/a.pdf)\n")
+    empty = "Title: a.pdf\n\nURL Source: https://x.com/press/a.pdf\n\nMarkdown Content:\n"
+    web = FakeWeb(jina={"https://x.com/press": (200, listing), "https://x.com/press/a.pdf": (200, empty)})
+    res = collect_newsroom("traderepublic", "https://x.com/press", "jina", r"x\.com/press/.+\.pdf$", "inside",
+                           W50, make_http(web), today=TODAY)
+    [c] = res.candidates
+    assert c.text.startswith(HEADLINE_ONLY) and "Croatia and Bulgaria" in c.text
+    assert "listing headline" in res.errors[-1]
+
+
+def test_bot_check_page_falls_back_to_listing_headline():
+    listing = ("Title: News\n\nURL Source: https://x.com/news\n\nMarkdown Content:\n"
+               "[Revolut to launch first ATMs in the UK 10 December 2026]"
+               "(https://x.com/news/atms/)\n")
+    blocked = ("Title: Just a moment...\n\nURL Source: https://x.com/news/atms/\n\nMarkdown Content:\n"
+               "Verify you are human by completing the action below. x.com needs to review the security "
+               "of your connection before proceeding.")
+    web = FakeWeb(jina={"https://x.com/news": (200, listing), "https://x.com/news/atms/": (200, blocked)})
+    res = collect_newsroom("revolut", "https://x.com/news", "jina", r"x\.com/news/.+", "inside",
+                           W50, make_http(web), today=TODAY)
+    [c] = res.candidates
+    assert c.text.startswith("[Headline only") and "first ATMs" in c.text and "Just a moment" not in c.title

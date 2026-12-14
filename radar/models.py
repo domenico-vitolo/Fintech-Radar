@@ -101,6 +101,9 @@ COMPANY_ID_RE = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 UPDATE_ID_RE = re.compile(r"^([a-z0-9]+(?:-[a-z0-9]+)*)-(\d{4}-\d{2}-\d{2})-([0-9a-f]{6})$")
 MARKET_RE = r"^[A-Z]{2}$"
 MAX_TEXT_CHARS = 12_000
+# Candidate text that is only the listing headline (the article itself could not be read,
+# e.g. Trade Republic's image-only PDF press releases). Extraction caps confidence at medium.
+HEADLINE_ONLY = "[Headline only: the full article could not be read.]"
 
 
 def normalize_text(text: str) -> str:

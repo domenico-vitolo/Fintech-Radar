@@ -25,4 +25,6 @@ jobs:
         run: python -m radar check
       - name: Tests
         run: pytest
+      - name: Offline pipeline run (recorded candidates + fake LLM)
+        run: python -m radar run --fixtures -q
       # From milestone 5: python -m radar build-site on fixture data.

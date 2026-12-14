@@ -43,6 +43,8 @@ class Limits(_Strict):
     max_report_calls_per_day: Annotated[int, Field(ge=1)]
     retries_on_overload: Annotated[int, Field(ge=0)]
     overload_wait_s: list[Annotated[int, Field(ge=0)]]
+    # client-side pacing so the free plan's per-minute limit is rarely hit
+    min_seconds_between_calls: Annotated[float, Field(ge=0)] = 0
 
     @model_validator(mode="after")
     def _waits(self) -> Limits:

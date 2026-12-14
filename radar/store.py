@@ -1,7 +1,8 @@
 """Read/write the JSON store in data/ (TDD §6.5). All writes are atomic.
 
-Milestone 1 provides paths and atomic JSON I/O; typed read/write of updates,
-reports and run logs is added in milestone 3.
+Typed helpers validate on read and on write, so a malformed file fails loudly instead of
+spreading. Week files are merged by key (update ``id`` / dropped ``url``) so a re-run or a
+resumed run never loses what an earlier run stored (TDD §7.4).
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from radar.config import ROOT
+from radar.models import AppStoreSnapshot, DroppedItem, RunLog, SeenIndex, Update
 
 DATA_DIR = ROOT / "data"
 
@@ -60,3 +62,74 @@ def write_json_atomic(path: Path, data: Any) -> None:
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
         raise
+
+
+# --------------------------------------------------------------------------- typed helpers
+
+
+def load_updates(week: str, data_dir: Path = DATA_DIR) -> list[Update]:
+    return [Update.model_validate(u) for u in read_json(updates_path(week, data_dir), [])]
+
+
+def save_updates(week: str, updates: list[Update], data_dir: Path = DATA_DIR) -> None:
+    for u in updates:
+        if u.week != week:
+            raise ValueError(f"update {u.id} belongs to {u.week}, not {week}")
+    ordered = sorted(updates, key=lambda u: (u.date, u.company, u.id))
+    write_json_atomic(updates_path(week, data_dir), [u.model_dump(mode="json") for u in ordered])
+
+
+def merge_updates_into_week(week: str, new: list[Update], data_dir: Path = DATA_DIR,
+                            remove_ids: set[str] | None = None) -> list[Update]:
+    """Stored updates of the week + ``new`` (same id → new wins), minus ``remove_ids``."""
+    by_id = {u.id: u for u in load_updates(week, data_dir)}
+    for u in new:
+        by_id[u.id] = u
+    for i in remove_ids or ():
+        by_id.pop(i, None)
+    merged = list(by_id.values())
+    save_updates(week, merged, data_dir)
+    return merged
+
+
+def load_dropped(week: str, data_dir: Path = DATA_DIR) -> list[DroppedItem]:
+    return [DroppedItem.model_validate(d) for d in read_json(dropped_path(week, data_dir), [])]
+
+
+def merge_dropped_into_week(week: str, new: list[DroppedItem], data_dir: Path = DATA_DIR,
+                            kept_urls: set[str] | None = None) -> list[DroppedItem]:
+    """Stored dropped items + ``new`` (same url → new wins); URLs now kept are removed."""
+    by_url = {d.url: d for d in load_dropped(week, data_dir)}
+    for d in new:
+        by_url[d.url] = d
+    for url in kept_urls or ():
+        by_url.pop(url, None)
+    merged = sorted(by_url.values(), key=lambda d: (d.company, str(d.published), d.url))
+    write_json_atomic(dropped_path(week, data_dir), [d.model_dump(mode="json") for d in merged])
+    return merged
+
+
+def load_seen(data_dir: Path = DATA_DIR) -> SeenIndex:
+    return dict(read_json(seen_path(data_dir), {}))
+
+
+def save_seen(seen: SeenIndex, data_dir: Path = DATA_DIR) -> None:
+    write_json_atomic(seen_path(data_dir), dict(sorted(seen.items())))
+
+
+def load_snapshot(company: str, data_dir: Path = DATA_DIR) -> AppStoreSnapshot | None:
+    raw = read_json(appstore_snapshot_path(company, data_dir))
+    return AppStoreSnapshot.model_validate(raw) if raw else None
+
+
+def save_snapshot(snap: AppStoreSnapshot, data_dir: Path = DATA_DIR) -> None:
+    write_json_atomic(appstore_snapshot_path(snap.company, data_dir), snap.model_dump(mode="json"))
+
+
+def load_run(week: str, data_dir: Path = DATA_DIR) -> RunLog | None:
+    raw = read_json(run_path(week, data_dir))
+    return RunLog.model_validate(raw) if raw else None
+
+
+def save_run(log: RunLog, data_dir: Path = DATA_DIR) -> None:
+    write_json_atomic(run_path(log.week, data_dir), log.model_dump(mode="json"))

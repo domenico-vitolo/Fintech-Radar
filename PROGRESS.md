@@ -4,6 +4,35 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
 
 ---
 
+## Milestone 3: AI extraction on 3 companies (14 Dec 2026): built, awaiting owner's summary check (go/no-go)
+- **Built:**
+  - `radar/llm.py`: Gemini client (`google-genai`, temperature 0, JSON schema output, `thinking_level: minimal` for extraction). Overload (503/5xx/timeouts) → waits 10 s, 30 s → same request on the fallback model; per-minute 429 → waits the delay Google asks for; daily-limit 429 → `QuotaExhausted` (run stops extracting, rest queued); call cap per run; invalid JSON / schema → one retry with the error fed back; usage (calls, tokens, fallback uses, overload waits) per model. Key only from `GEMINI_API_KEY` (env or local `.env`, read by a tiny built-in loader). `FakeBackend` for tests.
+  - `prompts/extract.md` + `radar/extract.py`: extraction prompt (keep/drop rules from PRD §7.2, topic definitions from PRD §7.4, English output, quote copied verbatim); hard rules before any call (outside window, App Store "bug fixes and improvements" only in EN/DE, no text); small output repairs before validation (trim title/summary, dedupe topics, clear pricing/AI fields that don't apply); quote check (normalized match, `...` allowed): first miss → one retry → kept with `confidence=low`, second miss → `unverifiable`.
+  - `radar/dedupe.py`: skip URLs already in `seen.json` with the same hash; merge same-company candidates (same URL, similar title, or same release in another language on the same day: bunq); after extraction merge again on the English titles.
+  - `radar/store.py`: typed load/save for updates, dropped, seen, snapshots, run logs; week files merged by key so re-runs and resumed runs never lose data.
+  - `radar/pipeline.py`: `run_week` = collect → dedupe → extract/filter → store → RunLog; queued items (daily limit, cap, overload) are not marked seen and their App Store snapshot is not saved, so **re-running the week resumes**. `review_markdown` prints the check list (kept with summary/type/topics/link, dropped with reason, Gemini calls).
+  - CLI: `python -m radar run [--week] [--company id] [--data-dir] [--dry-run] [--fixtures] [--if-incomplete] [--review file] [-q]`. `--fixtures` = offline run on `tests/fixtures/pipeline/` (recorded candidates for Revolut, Wise, Trade Republic + fake LLM answers); added to CI.
+- **Tests:** 157 passing (`test_llm.py`, `test_extract.py`, `test_dedupe_store_pipeline.py`, new collector cases), all with a fake Gemini. `ruff check .` clean. Offline pipeline run passes.
+- **Live model list (14 Dec 2026):** `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite` present ✅. Flash models listed: 3.5, 3.6, 3.7 (`3.7-flash-08-2026`) and 3.8 (version field just "3.0"). **Report model set to `gemini-3.7-flash`** (newest with a dated stable version); 3.7 Flash and 3.8 Flash both answered a test call on the free plan. Re-check 3.8 in M4 if wanted.
+- **Free-plan limits:** Google's rate-limit docs page no longer lists free-tier numbers; it says they "can be viewed in Google AI Studio" (aistudio.google.com/rate-limit, needs the owner's sign-in). Working assumption unchanged from Mimmo (Flash-Lite ~500/day, Flash ~20/day). Seen today: 503 "high demand" a few times, all absorbed by the waits (no fallback needed).
+- **Live test** (Revolut, Wise, Trade Republic; separate scratch data folder, `data/` untouched; ≈ 24 Gemini calls in total incl. model checks and re-runs after fixes, €0):
+  - 2026-W50: kept 2 (Trade Republic: free joint account with 2.5 % interest; launch in Croatia and Bulgaria), dropped 2 (Revolut 10.160 and Trade Republic App Store notes: "improvements/fixes" → `bugfix`, decided by the model). Wise and Revolut's newsroom: no posts that week (real quiet week).
+  - 2026-W49 (extra, because W50 was thin): kept 1 (Revolut: first UK ATMs, 30 Nov).
+- **Deviations from the docs:**
+  - Title matching uses `rapidfuzz.token_sort_ratio ≥ 85`, not `token_set_ratio`: the latter scores ~90–100 when one title's words are mostly inside the other's, merging different news.
+  - **Headline-only fallback:** when an article can't be read (Trade Republic's press releases are image-only PDFs with no text layer; bot-check pages), the listing headline becomes the text, marked `[Headline only…]`; the prompt summarises only the headline and confidence is capped at `medium`. Firecrawl (M6, OCR on PDFs) may read the full PDFs.
+  - Bot-check / error pages ("Just a moment…", "Verify you are human") are detected and never sent to the model. Revolut serves one to Jina intermittently.
+  - `markets` holds only what the text states (never guessed from URL or company); can be empty.
+  - New setting `limits.min_seconds_between_calls: 4` (pacing for the free plan's per-minute limit).
+  - `RunLog.complete` = nothing queued; M4 will also require the report.
+  - Run log counts describe that run only; a resumed run counts only what it processed. Use the week's updates + dropped files for "items checked" in M4.
+  - The listing-date LLM fallback (TDD §7.3) was not needed: every listing either has dates or the article page dates are used.
+- **Gotchas:**
+  - Free-plan answers can take 30–60 s each; a 3-company week takes a few minutes.
+  - `pypdf` was installed in the local `.venv` while testing PDFs; it can't read these PDFs and is **not** a dependency (not in requirements.txt).
+  - Local `.env` created from `.env.example` (git-ignored); the owner pasted the Gemini key there.
+- **Next:** owner checks 3–4 summaries against their sources (go/no-go). Then Milestone 4 (weekly report).
+
 ## Milestone 2: Sources for all 16 companies (14 Dec 2026) ✅
 - **Built:**
   - `config/companies.yaml`: every company's sources checked live on 14 Dec 2026. All 16 App Store IDs (Austrian store), 4 RSS/Atom feeds (bunq, Starling, eToro, PayPal), 11 newsroom listings (Revolut, N26, Monzo, Vivid, Trade Republic, Scalable, Bitpanda, flatexDEGIRO, Wise, Klarna, Raisin).

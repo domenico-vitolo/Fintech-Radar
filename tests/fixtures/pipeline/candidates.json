@@ -1,0 +1,53 @@
+{
+  "_note": "Recorded candidates for the offline pipeline run (python -m radar run --fixtures). Texts are trimmed samples written for the tests, not real articles.",
+  "revolut": {
+    "sources": [{"kind": "newsroom", "found": 2, "ok": true, "note": "jina: 12 links, 12 dated"},
+                {"kind": "app_store", "found": 1, "ok": true, "note": "version 10.160 (2026-12-10)"}],
+    "snapshot": {"company": "revolut", "app_store_id": 932493382, "version": "10.160", "release_date": "2026-12-10",
+                 "release_notes": "Savings goals ...", "checked_at": "2026-12-14T05:00:00Z"},
+    "candidates": [
+      {"company": "revolut", "source_type": "newsroom", "url": "https://www.revolut.com/news/uber_and_revolut_pay_partnership_expansion/",
+       "title": "Uber and Revolut Pay: Partnership Expansion Delivers Rewarding Payments", "published": "2026-12-09",
+       "text": "Sample fixture. Revolut Pay is now available as a payment method in the Uber and Uber Eats apps across 12 European markets, including Austria. Customers who pay with Revolut Pay earn RevPoints on every ride and order."},
+      {"company": "revolut", "source_type": "newsroom", "url": "https://www.revolut.com/news/revolut_to_launch_first_atms_in_the_uk/",
+       "title": "Revolut to launch first ATMs in the UK", "published": "2026-11-30",
+       "text": "Sample fixture. Revolut will install its first cash machines in London shopping centres early next year."},
+      {"company": "revolut", "source_type": "app_store", "url": "https://apps.apple.com/at/app/revolut/id932493382",
+       "title": "Revolut 10.160 (App Store)", "published": "2026-12-10",
+       "text": "New: set up savings goals and round up your card payments automatically to reach them faster. Also bug fixes and improvements."}
+    ]
+  },
+  "wise": {
+    "sources": [{"kind": "newsroom", "found": 2, "ok": true, "note": "http: 20 links, 20 dated"},
+                {"kind": "app_store", "found": 1, "ok": true, "note": "version 9.1 (2026-12-08)"}],
+    "candidates": [
+      {"company": "wise", "source_type": "newsroom", "url": "https://newsroom.wise.com/en-CEU/301-wise-survey-austrians-abroad",
+       "title": "Wise survey: Austrians spend more abroad", "published": "2026-12-11",
+       "text": "Sample fixture. A new survey commissioned by Wise shows that Austrians plan to spend more on holidays abroad this winter, with Italy the top destination."},
+      {"company": "wise", "source_type": "newsroom", "url": "https://newsroom.wise.com/en-CEU/302-lower-fees-huf",
+       "title": "Lower fees for transfers to Hungary", "published": "2026-12-12",
+       "text": "Sample fixture. From today, Wise customers in Austria pay up to 20% less when they send euros to Hungarian forint accounts. The fee drop applies to all transfers from EUR to HUF."},
+      {"company": "wise", "source_type": "app_store", "url": "https://apps.apple.com/at/app/wise/id612261027",
+       "title": "Wise 9.1 (App Store)", "published": "2026-12-08",
+       "text": "Bug fixes and performance improvements."}
+    ]
+  },
+  "traderepublic": {
+    "sources": [{"kind": "newsroom", "found": 4, "ok": true, "note": "jina: 9 links, 9 dated"},
+                {"kind": "app_store", "found": 0, "ok": true, "note": "version 4.2 (2026-11-20)"}],
+    "candidates": [
+      {"company": "traderepublic", "source_type": "newsroom", "url": "https://traderepublic.com/en-de/press/card-cashback-2026",
+       "title": "Trade Republic raises card cashback", "published": "2026-12-10",
+       "text": "Sample fixture. Trade Republic raises the Saveback rate on card payments from 1% to 1.5% for customers in Germany and Austria. The Saveback is invested into a savings plan of the customer's choice."},
+      {"company": "traderepublic", "source_type": "newsroom", "url": "https://traderepublic.com/de-de/presse/karten-cashback-2026",
+       "title": "Trade Republic erhöht Saveback", "published": "2026-12-10",
+       "text": "Beispiel. Trade Republic erhöht die Saveback-Rate bei Kartenzahlungen von 1 % auf 1,5 % für Kundinnen und Kunden in Deutschland und Österreich. Der Saveback wird in einen Sparplan nach Wahl investiert."},
+      {"company": "traderepublic", "source_type": "newsroom", "url": "https://traderepublic.com/en-de/press/new-cfo",
+       "title": "Trade Republic appoints new CFO", "published": "2026-12-08",
+       "text": "Sample fixture. Trade Republic has appointed a new Chief Financial Officer, who joins from a large European bank."},
+      {"company": "traderepublic", "source_type": "newsroom", "url": "https://traderepublic.com/en-de/press/vague-teaser",
+       "title": "Something new is coming", "published": "2026-12-13",
+       "text": "Sample fixture. Stay tuned: something big is coming to the app very soon. Follow us to be the first to know."}
+    ]
+  }
+}
