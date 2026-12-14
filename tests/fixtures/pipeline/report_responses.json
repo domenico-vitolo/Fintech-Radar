@@ -1,0 +1,58 @@
+[
+  {
+    "_note": "attempt 1: one invented id, a one-company 'trend', a deep dive for a quiet topic, a URL",
+    "executive_summary": [
+      {"text": "Trade Republic raises the Saveback rate on card payments from 1% to 1.5% in Germany and Austria.",
+       "update_ids": ["traderepublic-2026-12-10-333cfa"]},
+      {"text": "Revolut Pay can now be used in the Uber and Uber Eats apps in 12 European markets, including Austria.",
+       "update_ids": ["revolut-2026-12-09-718b60", "revolut-2026-12-31-ffffff"]},
+      {"text": "Wise customers in Austria pay up to 20% less to send euros to Hungarian forint accounts, see https://wise.com.",
+       "update_ids": ["wise-2026-12-12-d7ab63"]}
+    ],
+    "ai_tracker_analysis": [],
+    "deep_dives": [
+      {"topic": "payments", "paragraphs": [
+        {"text": "Payments saw price cuts and a new wallet placement.",
+         "update_ids": ["revolut-2026-12-09-718b60", "wise-2026-12-12-d7ab63", "traderepublic-2026-12-10-333cfa"]}]},
+      {"topic": "financial_health", "paragraphs": [
+        {"text": "Revolut adds savings goals.", "update_ids": ["revolut-2026-12-10-5bb4dd"]}]}
+    ],
+    "trends": [
+      {"text": "Revolut is busy.", "update_ids": ["revolut-2026-12-09-718b60", "revolut-2026-12-10-5bb4dd"]}
+    ],
+    "incumbent_implications": [
+      {"text": "Banks may need to review card rewards and cross-border transfer fees.",
+       "update_ids": ["traderepublic-2026-12-10-333cfa", "wise-2026-12-12-d7ab63"]}
+    ]
+  },
+  {
+    "_note": "attempt 2: problems fixed",
+    "executive_summary": [
+      {"text": "Trade Republic raises the Saveback rate on card payments from 1% to 1.5% in Germany and Austria.",
+       "update_ids": ["traderepublic-2026-12-10-333cfa"]},
+      {"text": "Revolut Pay can now be used in the Uber and Uber Eats apps in 12 European markets, including Austria.",
+       "update_ids": ["revolut-2026-12-09-718b60"]},
+      {"text": "Wise customers in Austria pay up to 20% less to send euros to Hungarian forint accounts.",
+       "update_ids": ["wise-2026-12-12-d7ab63"]},
+      {"text": "Revolut adds savings goals with automatic round-ups of card payments.",
+       "update_ids": ["revolut-2026-12-10-5bb4dd"]}
+    ],
+    "ai_tracker_analysis": [],
+    "deep_dives": [
+      {"topic": "investing_wealth", "paragraphs": [
+        {"text": "Trade Republic increases the Saveback paid into savings plans, while Revolut links savings goals to card round-ups.",
+         "update_ids": ["traderepublic-2026-12-10-333cfa", "revolut-2026-12-10-5bb4dd"]}]},
+      {"topic": "payments", "paragraphs": [
+        {"text": "Wise lowers fees for euro transfers to Hungary, and Revolut Pay is added as a payment option in the Uber apps.",
+         "update_ids": ["wise-2026-12-12-d7ab63", "revolut-2026-12-09-718b60"]}]}
+    ],
+    "trends": [
+      {"text": "Card and transfer pricing moved in the customer's favour: Trade Republic pays more Saveback and Wise cuts transfer fees.",
+       "update_ids": ["traderepublic-2026-12-10-333cfa", "wise-2026-12-12-d7ab63"]}
+    ],
+    "incumbent_implications": [
+      {"text": "Banks may need to review card rewards and cross-border transfer fees, where fintechs keep improving terms.",
+       "update_ids": ["traderepublic-2026-12-10-333cfa", "wise-2026-12-12-d7ab63"]}
+    ]
+  }
+]

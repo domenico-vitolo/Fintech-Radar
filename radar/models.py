@@ -300,6 +300,15 @@ class Period(_Strict):
     to: date
 
 
+class AnalysisStatus(StrEnum):
+    """Why a report does or doesn't carry AI-written prose."""
+
+    ok = "ok"                    # prose written and validated
+    quiet_week = "quiet_week"    # 0 kept updates: no call made (TDD §8.3)
+    unavailable = "unavailable"  # prose failed validation twice: code-only, final (TDD §8.2)
+    pending = "pending"          # Gemini limit/overload: code-only for now, the catch-up run retries
+
+
 class ReportDoc(_Strict):
     number: Annotated[int, Field(ge=1)]
     week: WeekId
@@ -308,6 +317,7 @@ class ReportDoc(_Strict):
     metrics: dict[str, Any] = {}
     sections: ReportSections
     model: str | None = None  # None when the report is code-only (§8.2/§8.3)
+    analysis: AnalysisStatus = AnalysisStatus.ok
 
     @model_validator(mode="after")
     def _period_matches_week(self) -> ReportDoc:

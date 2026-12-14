@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from radar.config import ROOT
-from radar.models import AppStoreSnapshot, DroppedItem, RunLog, SeenIndex, Update
+from radar.models import AppStoreSnapshot, DroppedItem, ReportDoc, RunLog, SeenIndex, Update
 
 DATA_DIR = ROOT / "data"
 
@@ -124,6 +124,27 @@ def load_snapshot(company: str, data_dir: Path = DATA_DIR) -> AppStoreSnapshot |
 
 def save_snapshot(snap: AppStoreSnapshot, data_dir: Path = DATA_DIR) -> None:
     write_json_atomic(appstore_snapshot_path(snap.company, data_dir), snap.model_dump(mode="json"))
+
+
+def load_report(week: str, data_dir: Path = DATA_DIR) -> ReportDoc | None:
+    raw = read_json(report_path(week, data_dir))
+    return ReportDoc.model_validate(raw) if raw else None
+
+
+def save_report(doc: ReportDoc, data_dir: Path = DATA_DIR) -> None:
+    write_json_atomic(report_path(doc.week, data_dir), doc.dump())
+
+
+def report_weeks(data_dir: Path = DATA_DIR) -> list[str]:
+    """Weeks that have a stored report, oldest first."""
+    folder = data_dir / "reports"
+    return sorted(p.stem for p in folder.glob("*.json")) if folder.exists() else []
+
+
+def stored_update_weeks(data_dir: Path = DATA_DIR) -> list[str]:
+    """Weeks that have an updates file, oldest first."""
+    folder = data_dir / "updates"
+    return sorted(p.stem for p in folder.glob("*.json")) if folder.exists() else []
 
 
 def load_run(week: str, data_dir: Path = DATA_DIR) -> RunLog | None:

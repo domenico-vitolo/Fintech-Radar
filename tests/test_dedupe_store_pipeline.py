@@ -149,7 +149,17 @@ def test_offline_pipeline_on_fixtures(tmp_path):
     seen = store.load_seen(tmp_path)
     assert "https://traderepublic.com/de-de/presse/karten-cashback-2026" in seen
     md = review_markdown(res, CFG)
-    assert "Revolut Pay becomes a payment option" in md and "| hiring |" in md and "Gemini calls: **9**" in md
+    assert "Revolut Pay becomes a payment option" in md and "| hiring |" in md
+    assert "Gemini calls: **11**" in md  # 9 extraction + 2 report
+
+    # report: first recorded answer has an invented id etc., the retry fixes it (TDD §8.2)
+    rep = res.report
+    assert rep.final and rep.calls == 2 and rep.problems == [] and log.report_generated
+    doc = store.load_report("2026-W50", tmp_path)
+    assert doc.number == 1 and doc.analysis.value == "ok" and len(doc.sections.executive_summary) == 4
+    assert [d.topic.value for d in doc.sections.deep_dives] == ["investing_wealth", "payments"]
+    assert doc.metrics["updates_this_week"] == 4 and doc.metrics["updates_last_week"] is None
+    assert log.llm["gemini-3.7-flash"].calls == 2
 
 
 def test_rerun_is_idempotent_and_makes_no_calls(tmp_path):
@@ -187,6 +197,23 @@ def test_cli_fixtures_run(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "kept 4" in out and "data/ unchanged" in out
     assert "## Dropped items" in review.read_text(encoding="utf-8")
+    assert "Report #1 for 2026-W50: analysis ok, 2 Gemini call(s)" in out
+
+
+def test_daily_limit_on_report_keeps_week_incomplete(tmp_path):
+    real = fixture_backend()
+
+    def no_report(model, system, prompt):
+        return QuotaExhausted("day") if "Weekly Report" in system else real.responder(model, system, prompt)
+
+    res = _run(tmp_path, FakeBackend(no_report))
+    log = store.load_run("2026-W50", tmp_path)
+    assert not res.queued and not log.complete and not log.report_generated
+    assert store.load_report("2026-W50", tmp_path).analysis.value == "pending"
+    backend = fixture_backend()
+    _run(tmp_path, backend)  # catch-up: nothing new to extract, only the report
+    assert len(backend.calls) == 2 and store.load_run("2026-W50", tmp_path).complete
+    assert store.load_report("2026-W50", tmp_path).analysis.value == "ok"
 
 
 def test_fixture_files_are_valid():

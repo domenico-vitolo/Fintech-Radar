@@ -39,7 +39,17 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--data-dir", type=Path, default=None, help="data folder (default: data/)")
     run.add_argument("--review", type=Path, default=None,
                      help="also write the kept/dropped check list (markdown) to this file")
+    run.add_argument("--report-md", type=Path, default=None,
+                     help="also write the weekly report (markdown) to this file")
+    run.add_argument("--force-report", action="store_true",
+                     help="write new report prose even if the week's updates are unchanged")
     run.add_argument("-q", "--quiet", action="store_true", help="no per-item progress lines")
+
+    rep = sub.add_parser("report", help="(re)write one week's report from stored data (no collection)")
+    rep.add_argument("--week", type=_week, default="last", help="'last' (default) or YYYY-Www")
+    rep.add_argument("--data-dir", type=Path, default=None, help="data folder (default: data/)")
+    rep.add_argument("--force", action="store_true", help="new prose even if the updates are unchanged")
+    rep.add_argument("--md", type=Path, default=None, help="also write the report as markdown here")
 
     bf = sub.add_parser("backfill", help="one-time launch backfill")
     bf.add_argument("--weeks", type=int, default=None, help="default: run.backfill_weeks")
@@ -181,15 +191,16 @@ def cmd_run(args: argparse.Namespace) -> int:
     mode = RunMode.weekly if args.week is None else RunMode.rerun
     print(f"Run {week.id} ({week.label}), {len(companies)} companies, data: {data_dir}", flush=True)
     result = pipeline.run_week(cfg, week, client=client, collect_fn=collect_fn, data_dir=data_dir,
-                               companies=companies, mode=mode,
+                               companies=companies, mode=mode, force_report=args.force_report,
                                progress=(lambda _m: None) if args.quiet else (lambda m: print(m, flush=True)))
     md = pipeline.review_markdown(result, cfg)
     print()
     print(md)
     if args.review:
-        args.review.parent.mkdir(parents=True, exist_ok=True)
-        args.review.write_text(md, encoding="utf-8")
+        _write(args.review, md)
         print(f"check list written to {args.review}")
+    if result.report:
+        _print_report(result.report, cfg, data_dir, args.report_md)
     if tmp:
         print(f"(dry run: output in {tmp}; data/ unchanged)")
     t = result.log.totals
@@ -197,6 +208,60 @@ def cmd_run(args: argparse.Namespace) -> int:
     if t.kept == 0 and failed and len(failed) == len(result.log.companies):
         return 1
     return 0
+
+
+def _write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def _print_report(outcome, cfg, data_dir: Path, md_path: Path | None) -> None:
+    from radar import store
+    from radar.report import report_markdown
+
+    doc = outcome.doc
+    how = ("reused (updates unchanged)" if outcome.reused
+           else f"{outcome.calls} Gemini call(s), model {doc.model or '-'}")
+    print(f"Report #{doc.number} for {doc.week}: analysis {doc.analysis.value}, {how}")
+    for p in outcome.problems:
+        print(f"  fixed by validator: {p}")
+    for w in outcome.warnings:
+        print(f"  warning: {w}")
+    if md_path:
+        _write(md_path, report_markdown(doc, store.load_updates(doc.week, data_dir), cfg))
+        print(f"report written to {md_path}")
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    from radar import store
+    from radar.config import load_config
+    from radar.llm import LlmError, gemini_from_env
+    from radar.report import make_report
+
+    cfg = load_config()
+    data_dir = args.data_dir or store.DATA_DIR
+    if not store.updates_path(args.week.id, data_dir).exists():
+        print(f"error: no stored updates for {args.week.id} in {data_dir}; run the week first",
+              file=sys.stderr)
+        return 2
+    try:
+        client = gemini_from_env(cfg.settings)
+    except LlmError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    out = make_report(cfg, args.week, client=client, data_dir=data_dir, force=args.force,
+                      progress=lambda m: print(m, flush=True))
+    log = store.load_run(args.week.id, data_dir)
+    if log is not None:  # keep the run log's report status in step
+        log.report_generated = out.final
+        log.complete = out.final and log.totals.queued == 0
+        for model, u in client.usage.items():
+            prev = log.llm.get(model)
+            log.llm[model] = u if prev is None else prev.model_copy(update={
+                k: getattr(prev, k) + getattr(u, k) for k in type(u).model_fields})
+        store.save_run(log, data_dir)
+    _print_report(out, cfg, data_dir, args.md)
+    return 0 if out.final else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -209,6 +274,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_collect(args)
     if args.command == "run":
         return cmd_run(args)
+    if args.command == "report":
+        return cmd_report(args)
     print(f"'{args.command}' is not implemented yet ({NOT_YET[args.command]}).", file=sys.stderr)
     return 2
 

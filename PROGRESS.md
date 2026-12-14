@@ -4,6 +4,29 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
 
 ---
 
+## Milestone 4: Weekly report (14 Dec 2026): built, waiting for the owner's read-through
+- **Built:**
+  - `radar/metrics.py`: all TDD §9 numbers in code (updates this week, Δ vs last week, AI features tracked since the first report + running tally per company, pricing changes, items checked / filtered out by reason, by company / type / topic, top 5 most active, companies active, AI role split, companies not checked / partial, queued, deep-dive and quiet topics, a digest of the week's update set). `per_week_by_type` for the M5 charts.
+  - `prompts/report.md` + `radar/report.py`: one Flash call (JSON schema) with the week's update records (ids, no URLs). **Validator:** unknown ids removed (block left with none dropped); AI-tracker blocks may only cite `ai_feature` records, deep-dive paragraphs only records of that topic; trends need ids from ≥ 2 companies (`company_count` computed in code); deep dives only for topics with ≥ 2 updates; quiet topics recomputed in code; URLs stripped; executive summary max 5; numbers in prose not found in the metrics or the cited records → warning; hype words → warning. Any problem → one retry with the problems fed back, the better answer kept.
+  - **Fallbacks:** 0 updates → no call, quiet-week report; answer unusable twice / invalid JSON twice → code-only report "Analysis unavailable this week" (final); Gemini daily limit / overload / cap → code-only report with `analysis=pending`, run stays incomplete so the `--if-incomplete` catch-up writes the prose. Re-running a week with an unchanged update set reuses the stored prose (no call).
+  - `report_markdown`: the full 8-section report (PRD §8) with "↗" source links after every claim, metrics tables, AI tracker table, pricing table, quiet topics line, appendix, disclaimer. The HTML/PDF (M5) renders the same `ReportDoc`.
+  - Pipeline: steps 6–7 run at the end of `run_week`; `RunLog.report_generated` set; `complete` = nothing queued **and** report final. Report number = position of the week among stored reports.
+  - CLI: `run` gains `--report-md FILE` and `--force-report`; new `python -m radar report --week W [--data-dir] [--force] [--md FILE]` (rewrites one week's report from stored data, no collection).
+  - Offline fixtures: `tests/fixtures/pipeline/report_responses.json` (first answer has an invented id, a one-company trend, a deep dive for a quiet topic and a URL; the second is clean), so CI's `run --fixtures` exercises the retry.
+- **Tests:** all passing (new `tests/test_report.py`: metrics, every validator rule, quiet week, retry, code-only fallback, pending + catch-up, reuse/force, numbering, markdown links; pipeline tests extended). `ruff check .` clean.
+- **Live run** (all 16 companies, 2026-W50, scratch data folder, `data/` untouched): 19 candidates → 18 checked → **5 kept**, 13 dropped (8 bug-fix-only App Store notes, 2 marketing, 2 partnership without customer impact, 1 not customer-facing). Gemini: 19 Flash-Lite + **1 Flash** call (validator found nothing to fix), €0. Report #1 written: Trade Republic (Croatia/Bulgaria launch, joint account), Klarna (BESTSECRET checkout, 16 markets), eToro (app redesign), Starling (payee pictures/nicknames); 4 deep dives, 1 trend, 2 implications.
+- **Deviations from the docs:**
+  - The model gets only the update records and the list of deep-dive topics, **not the metrics or previous-week counts** (TDD §8.2 input): it is told not to state counts at all, so it has no numbers to get wrong; all numbers are rendered from `metrics`.
+  - `quiet_topics` and trend `company_count` are not asked from the model; code fills them in.
+  - New `ReportDoc.analysis` field (`ok` / `quiet_week` / `unavailable` / `pending`) so the renderer and the catch-up run know why prose is missing.
+  - "Items checked" = the week's kept + dropped files (not the run log, which only counts that run). "Δ vs last week" is shown only if last week was actually run (run log or updates), otherwise "first week tracked".
+  - Pricing direction in tables is labelled "cost to customer" (a higher Saveback/interest is `down`, shown "↓ Decrease"), to avoid misreading.
+  - Advisor step: this session already ran on Opus, so plan and review were done in-session (no separate Opus subagent).
+- **Gotchas:**
+  - Revolut's listing gave no article links in this run (Jina bot-check, intermittent as noted in M3); Revolut's App Store check still ran. Scalable Capital `failed` as expected (JS newsroom). Both to re-test with Firecrawl in M6.
+  - Trade Republic's two press releases were again headline-only (image PDFs); their summaries come from the long listing headlines.
+- **Next:** owner reads the live report (every claim's link + numbers vs the appendix); then Milestone 5.
+
 ## Milestone 3: AI extraction on 3 companies (14 Dec 2026): done, owner approved (go)
 - **Built:**
   - `radar/llm.py`: Gemini client (`google-genai`, temperature 0, JSON schema output, `thinking_level: minimal` for extraction). Overload (503/5xx/timeouts) → waits 10 s, 30 s → same request on the fallback model; per-minute 429 → waits the delay Google asks for; daily-limit 429 → `QuotaExhausted` (run stops extracting, rest queued); call cap per run; invalid JSON / schema → one retry with the error fed back; usage (calls, tokens, fallback uses, overload waits) per model. Key only from `GEMINI_API_KEY` (env or local `.env`, read by a tiny built-in loader). `FakeBackend` for tests.

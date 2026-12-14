@@ -50,5 +50,6 @@
       }
     ]
   },
-  "model": "gemini-flash-latest"
+  "model": "gemini-flash-latest",
+  "analysis": "ok"
 }

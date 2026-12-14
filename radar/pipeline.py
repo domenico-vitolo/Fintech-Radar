@@ -1,6 +1,6 @@
 """Orchestrates one run (TDD §7.2): collect → dedupe → extract + filter → store → run log.
 
-Milestone 3 covers steps 1–5; the report (steps 6–8) is added in milestone 4.
+Steps 6–7 (metrics, report prose) are in ``report.make_report``; rendering (step 8) is milestone 5.
 
 Collection and the LLM are passed in (``collect_fn``, ``client``) so the same code runs live,
 on recorded fixtures with a fake LLM (``--fixtures``), and in tests.
@@ -35,6 +35,7 @@ from radar.models import (
     SourceType,
     Update,
 )
+from radar.report import ReportOutcome, make_report
 from radar.weeks import Week, week_id
 
 CollectFn = Callable[[list[Company], Window, dict[str, AppStoreSnapshot]], list[CompanyCollect]]
@@ -60,6 +61,7 @@ class RunResult:
     skipped_seen: int = 0
     merged: list[Update] = field(default_factory=list)  # translated twins merged after extraction
     week_updates: dict[str, list[Update]] = field(default_factory=dict)  # all stored, per week
+    report: ReportOutcome | None = None
 
 
 def _week_of(day: date | None, fallback: Week) -> str:
@@ -69,6 +71,7 @@ def _week_of(day: date | None, fallback: Week) -> str:
 def run_week(cfg: Config, week: Week, *, client: LlmClient, collect_fn: CollectFn,
              data_dir: Path = store.DATA_DIR, companies: list[Company] | None = None,
              mode: RunMode = RunMode.weekly, window: Window | None = None,
+             write_report: bool = True, force_report: bool = False,
              progress: Callable[[str], None] = lambda _m: None) -> RunResult:
     started = datetime.now(UTC).replace(microsecond=0)
     companies = companies or cfg.companies
@@ -194,9 +197,25 @@ def run_week(cfg: Config, week: Week, *, client: LlmClient, collect_fn: CollectF
     log = result.log
     log.companies = company_runs
     log.totals = totals
+
+    # 6–7 metrics + report ----------------------------------------------------
+    report_final = False
+    if write_report:
+        rep = make_report(cfg, week, client=client, data_dir=data_dir, run_log=log, force=force_report,
+                          progress=progress)
+        result.report = rep
+        report_final = rep.final
+        log.report_generated = rep.final
+        warnings += [f"report: {p}"[:300] for p in rep.problems]
+        warnings += [f"report: {w}"[:300] for w in rep.warnings]
+        if not rep.final:
+            warnings.append("report: analysis pending (Gemini unavailable); the catch-up run retries")
+        elif rep.doc.analysis.value == "unavailable":
+            warnings.append("report: analysis unavailable (answer unusable twice); code-only report")
+
     log.llm = client.usage
     log.warnings = warnings
-    log.complete = not result.queued
+    log.complete = not result.queued and (report_final or not write_report)
     log.finished_at = datetime.now(UTC).replace(microsecond=0)
     store.save_run(log, data_dir)
     return result
@@ -242,11 +261,16 @@ def fixture_collect_fn(fixtures_dir: Path = FIXTURES_DIR) -> CollectFn:
 
 def fixture_backend(fixtures_dir: Path = FIXTURES_DIR) -> FakeBackend:
     """Fake LLM answering from ``llm_responses.json`` (url → answer, or a list of answers for
-    successive calls on the same url)."""
+    successive calls on the same url); report calls get ``report_responses.json`` in turn."""
     answers = json.loads((fixtures_dir / "llm_responses.json").read_text(encoding="utf-8"))
+    reports = json.loads((fixtures_dir / "report_responses.json").read_text(encoding="utf-8"))
     count: dict[str, int] = defaultdict(int)
 
     def responder(model: str, system: str, prompt: str):
+        if "Weekly Report" in system:  # the report call: successive recorded answers
+            i = min(count["#report"], len(reports) - 1)
+            count["#report"] += 1
+            return reports[i]
         url = next((line.removeprefix("URL: ").strip() for line in prompt.splitlines()
                     if line.startswith("URL: ")), "")
         ans = answers.get(url)
