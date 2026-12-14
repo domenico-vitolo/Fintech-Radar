@@ -4,6 +4,30 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
 
 ---
 
+## Milestone 6: Automation and going online (14 Dec 2026): done, waiting for owner check
+- **Built:**
+  - **Firecrawl client** (`radar/collect/base.py`): `/v2/scrape` (markdown, `onlyMainContent`, 60 s timeout, default PDF parser = text then OCR), paced 1 per 6.5 s (free plan: 10 scrapes/min), retries on 429/5xx, page cap per run (`max_firecrawl_pages_per_run`), credits counted (1 + parsed PDF pages) into `RunLog.firecrawl_credits`. HTTP 401/402 (bad key / credits used up) turns Firecrawl off for the rest of the run; the run carries on with the free readers. Key from `FIRECRAWL_API_KEY` (env or local `.env`), never logged.
+  - `read_page`: Jina first, Firecrawl when Jina fails, returns a bot-check page or no readable text (image-only PDFs). Used for articles and RSS teasers. Listings try readers in order: `firecrawl` → jina → http; `jina` → firecrawl → http; `http` → jina → firecrawl.
+  - `python -m radar summary --week W [--append FILE]` (`radar/summary.py`): status, report, per-company table, drops by reason, Gemini usage per model, Firecrawl credits, warnings. The workflow appends it to the job page.
+  - `.github/workflows/weekly.yml`: `workflow_dispatch` with mode `weekly` / `catchup` (`--if-incomplete`) / `rerun` (week input, validated by `Week.parse`, passed via env) / `backfill` (M7). Steps: Python 3.12 + pip cache, Playwright Chromium (cached), pipeline (secrets only in this step; `continue-on-error`), commit `data/` as github-actions[bot] (pull --rebase, push), run summary, build-site, upload Pages artifact; separate `deploy` job (`deploy-pages`, environment `github-pages`). Pipeline failure → no deploy (previous site stays live), job red at the end. The two Monday crons are written but commented out (switched on in M8). Timeout 45 min (330 for backfill).
+  - Real repo URL in the User-Agent and footer (`REPO_URL` in base.py = `site.repo_url`, a test keeps them equal); `site.base_url` = Pages URL (Open Graph). CI actions bumped to checkout@v7 / setup-python@v7.
+- **Tests:** 202 passing (new: Firecrawl parse/credits, bot-check and image-PDF fallback, no key = no calls, firecrawl-first listing, 402 off-for-run, page cap, User-Agent = settings; `tests/test_automation.py`: summary, summary CLI, workflow shape incl. secrets only in the pipeline step). `ruff check .` clean.
+- **GitHub (14 Dec 2026):** repo `domenico-vitolo/fintech-radar` created public by Claude via `gh` (owner asked), all history and tags pushed, Pages enabled with source "GitHub Actions" (`gh api …/pages build_type=workflow`). Secrets `GEMINI_API_KEY`, `FIRECRAWL_API_KEY` added by the owner (`gh secret set -f .env`).
+- **First online run** (manual `weekly`, run 49407189272, 6 min + 16 s deploy, green): 2026-W50, 18 found → **4 kept**, 13 dropped, 0 queued, all 16 companies `ok`. Gemini 20 Flash-Lite + 3 Flash calls (3 overload waits, no fallback), €0. Firecrawl ~7 credits (Trade Republic listing + PDFs). Data committed by the bot (`data: 2026-W50 (weekly run)`). Site live at https://domenico-vitolo.github.io/fintech-radar/ (index, report, 203 KB PDF all 200; no console errors).
+- **Deviations from the docs:**
+  - **Jina stays the first reader; Firecrawl is the fallback** (TDD §7.3 has Firecrawl first). Jina is free and keyless and worked for most sources in M2–M5; Firecrawl's 1,000 credits/month are kept for the pages Jina can't read. A weekly run costs ~5–10 credits.
+  - Extra workflow mode `catchup` (same as the 11:00 cron) so it can be started by hand.
+  - Firecrawl's response has no publication-date field; dates come from the listing, Jina's header or the page metadata as before (Firecrawl metadata meta tags are tried if present).
+- **Source changes:**
+  - **Trade Republic:** its press list no longer comes through Jina or plain HTTP (also with the M5 code, 14 Dec); Firecrawl reads it and the PDFs (OCR), so full press-release text instead of headline-only.
+  - **Scalable Capital → App Store only** (`fetch: none`): Firecrawl reads the newsroom, but it only lists press coverage by other outlets (faz.net etc., newest 15 Mar 2026), no own announcements.
+- **Repo cleanup before going public:** all 16 local commits rewritten to the owner's GitHub noreply author email (`364488926+domenico-vitolo@…`, name kept "Fintech Radar"), repo-local `user.email` set to it. `bp.html` / `tr.html` (saved copies of Bitpanda / Trade Republic web pages from research, committed in M1) removed from history and git-ignored; the files stay on disk.
+- **Gotchas:**
+  - The site says "next run Mon 21 Dec" although the schedule is off until M8; it will be true once the crons are switched on.
+  - `gh` is logged in on this PC as `domenico-vitolo` (repo scope); used for repo creation, Pages and starting runs (`gh workflow run weekly.yml -f mode=weekly`).
+  - W50 now keeps 4 updates (M4's scratch run kept 5): same sources, model judgement varies a little between runs.
+- **Next:** owner opens the public link and checks it; then Milestone 7 (4-week backfill: implement `python -m radar backfill`, run it via the workflow's `backfill` mode).
+
 ## Milestone 5: Report web page, PDF and website (14 Dec 2026): done, owner approved
 - **Built:**
   - `web/`: production front end from the approved mockup. `styles.css` (mockup CSS + print/PDF rules, skeletons, notices), `app.js` (Overview: tiles, filter chips / phone bottom sheet, Chart.js charts with "View as table", feed with "Show more" and "More" on clamped summaries), `site.js` (icons, phone menu, run-status details, report contents highlight), `favicon.svg`, `vendor/` (Chart.js, Lucide, copied from the mockup).
@@ -102,7 +126,7 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
   - **RSS list differs from PRD §6.1** ("Wise, bunq, Klarna"): Klarna has no feed (scraped listing instead); Wise's pr.co Atom feed is blocked by its robots.txt (`Disallow: /*.atom$`), so the Wise Central-Europe newsroom page (`newsroom.wise.com/en-CEU/`) is read instead. Feeds were found for Starling, eToro (company-updates category) and PayPal.
   - RSS full text is read through Jina Reader (clean text) instead of plain `httpx` (TDD §7.3).
   - Listing pages with no dates: newest links are opened and the article page date is used (Jina "Published Time", meta tags, else first date in the article). The Flash-Lite listing fallback (TDD §7.3) is left for M3, if still needed.
-  - User-Agent points to a placeholder repo URL (`github.com/fintech-radar/fintech-radar`); set the real one in M6.
+  - User-Agent points to a placeholder repo URL (`github.com/fintech-radar/fintech-radar`); set the real one in M6 (done).
 - **Gotchas / open source issues (owner decisions needed):**
   - **Curve replaced by Raisin** (owner decision, 14 Dec 2026): Curve's blog and feed stopped on 24 Nov 2025 (Lloyds Banking Group acquisition). Raisin (DE, savings and investing marketplace, available in Austria): App Store `1515520813`; newsroom = German press page `raisin.com/de-de/presse/` (the Austrian `/de-at/presse/` is stale since 2025). Low volume: 3 press releases in Apr–May 2026, none since, so expect mostly App Store items. Its Austrian "Raisin News" page (`/de-at/raisin-blog-fortschritte-und-aenderungen/`) lists product changes but has no dates or per-item links, so the collectors can't use it; a "changelog page" collector (diff against a snapshot) would be needed. PRD §5 table and the mockup data updated.
   - Listing links with generic text ("Zur Mitteilung", "Read more") get a title from the URL slug until the article page is read.
