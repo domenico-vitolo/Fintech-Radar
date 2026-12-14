@@ -25,7 +25,7 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
   - Only Python 3.14 is installed locally (venv in `.venv/`, git-ignored); CI uses 3.12 as the TDD says. Code avoids 3.13+ features.
   - Subtracting two Vienna-aware datetimes gives wall-clock time (ignores DST); convert to UTC to measure real durations.
   - Windows console prints en-dashes garbled; the CLI forces UTF-8 output.
-  - The folder is not a git repo yet; the GitHub repo is created in M6.
+  - Git set up locally (branch `main`, tag `m1`, LF line endings via `.gitattributes`). Repo-local author is a placeholder (`Fintech Radar <fintech-radar@localhost>`) so no personal email goes public; **in M6, before the first push, switch it to the owner's GitHub noreply address** and rewrite the author on earlier commits. The GitHub repo itself is created in M6.
 - **Next:** Milestone 2 (sources for all 16 companies). 🧑 Owner: create the Firecrawl account during M2.
 
 ## Before the build (12–14 Dec 2026)
