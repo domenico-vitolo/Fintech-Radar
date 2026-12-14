@@ -108,9 +108,10 @@
   why_monitored: "Broker turned full bank"
   sources:
     newsroom:
+      # The newsroom lists press coverage by other outlets (links to faz.net etc., newest
+      # 15 Mar 2026), not Scalable's own announcements; checked with Firecrawl 14 Dec 2026.
       listing_url: https://de.scalable.capital/newsroom
-      fetch: firecrawl
-      article_pattern: 'scalable\.capital/(?:en/)?(?:newsroom|presse?)/[a-z0-9-]+'
+      fetch: none
     rss_url: null
     app_store_id: 1075561513
 
