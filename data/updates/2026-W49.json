@@ -1,0 +1,50 @@
+[
+  {
+    "id": "revolut-2026-11-30-70cd2a",
+    "company": "revolut",
+    "date": "2026-11-30",
+    "week": "2026-W49",
+    "type": "product_launch",
+    "title": "Revolut to launch first ATMs in the UK",
+    "summary": "Revolut is launching its first 10 ATMs at London City Airport, offering instant physical card dispensing, fee-free GBP withdrawals, and an in-app ATM locator.",
+    "topics": [
+      "platform_everyday",
+      "payments"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [
+      "GB"
+    ],
+    "source_url": "https://www.revolut.com/news/revolut_to_launch_first_atms_in_the_uk/",
+    "source_type": "newsroom",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-14T23:11:24Z"
+  },
+  {
+    "id": "klarna-2026-12-02-dcb47d",
+    "company": "klarna",
+    "date": "2026-12-02",
+    "week": "2026-W49",
+    "type": "product_launch",
+    "title": "Klarna adds Vrbo bookings to its app for U.S. users",
+    "summary": "Eligible U.S. users can now book Vrbo vacation rentals directly inside the Klarna app and pay using flexible payment options.",
+    "topics": [
+      "payments",
+      "platform_everyday"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [
+      "US"
+    ],
+    "source_url": "https://www.klarna.com/international/press/vrbo-comes-to-the-klarna-app-giving-eligible-u-s-travelers-flexible-ways-to-pay-for-vacation-rentals/",
+    "source_type": "newsroom",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-14T23:12:06Z"
+  }
+]

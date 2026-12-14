@@ -1,0 +1,230 @@
+{
+  "week": "2026-W48",
+  "mode": "backfill",
+  "started_at": "2026-12-14T23:03:53Z",
+  "finished_at": "2026-12-14T23:08:39Z",
+  "companies": {
+    "revolut": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "n26": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "bunq": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "monzo": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 1,
+        "new": 1,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {
+          "marketing": 1
+        }
+      }
+    },
+    "starling": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 1,
+        "new": 1,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {
+          "marketing": 1
+        }
+      }
+    },
+    "vivid": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "traderepublic": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "scalable": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "trading212": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "etoro": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "bitpanda": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "flatex": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "wise": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "klarna": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 6,
+        "new": 6,
+        "kept": 4,
+        "queued": 0,
+        "dropped": {
+          "unverifiable": 1,
+          "partnership_no_customer_impact": 1
+        }
+      }
+    },
+    "paypal": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    },
+    "raisin": {
+      "status": "ok",
+      "error": null,
+      "counts": {
+        "candidates": 0,
+        "new": 0,
+        "kept": 0,
+        "queued": 0,
+        "dropped": {}
+      }
+    }
+  },
+  "totals": {
+    "candidates": 8,
+    "new": 8,
+    "kept": 4,
+    "queued": 0,
+    "dropped": {
+      "marketing": 2,
+      "unverifiable": 1,
+      "partnership_no_customer_impact": 1
+    }
+  },
+  "firecrawl_credits": 27,
+  "llm": {
+    "gemini-3.5-flash-lite": {
+      "calls": 11,
+      "input_tokens": 21889,
+      "output_tokens": 1463,
+      "fallback_uses": 0,
+      "overload_waits": 2
+    },
+    "gemini-3.7-flash": {
+      "calls": 1,
+      "input_tokens": 1247,
+      "output_tokens": 1614,
+      "fallback_uses": 0,
+      "overload_waits": 0
+    }
+  },
+  "report_generated": true,
+  "complete": true,
+  "warnings": [
+    "revolut: listing via jina: HTTP 401 for https://r.jina.ai/https://www.revolut.com/news/",
+    "monzo: listing via jina: HTTP 401 for https://r.jina.ai/https://monzo.com/blog",
+    "vivid: listing via jina: HTTP 401 for https://r.jina.ai/https://vivid.money/en-eu/blog/",
+    "traderepublic: listing via jina: HTTP 401 for https://r.jina.ai/https://traderepublic.com/en-de/about",
+    "bitpanda: listing via jina: HTTP 401 for https://r.jina.ai/https://group.bitpanda.com/news-and-media",
+    "flatex: listing via jina: HTTP 401 for https://r.jina.ai/https://flatexdegiro.com/English/newsroom/news/default.aspx",
+    "klarna: listing via jina: HTTP 401 for https://r.jina.ai/https://www.klarna.com/international/press/"
+  ]
+}

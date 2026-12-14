@@ -1,5 +1,5 @@
 {
-  "number": 1,
+  "number": 4,
   "week": "2026-W50",
   "period": {
     "from": "2026-12-07",
@@ -9,11 +9,11 @@
   "metrics": {
     "week": "2026-W50",
     "updates_this_week": 4,
-    "updates_last_week": null,
-    "delta_vs_last_week": null,
+    "updates_last_week": 2,
+    "delta_vs_last_week": 2,
     "ai_features_this_week": 0,
-    "ai_features_tracked": 0,
-    "ai_features_tracked_since": "2026-W50",
+    "ai_features_tracked": 1,
+    "ai_features_tracked_since": "2026-W47",
     "pricing_changes": 0,
     "items_checked": 17,
     "filtered_out": 13,
@@ -52,7 +52,12 @@
       "pricing_change": 0,
       "ux_change": 1
     },
-    "last_week_by_type": null,
+    "last_week_by_type": {
+      "product_launch": 2,
+      "ai_feature": 0,
+      "pricing_change": 0,
+      "ux_change": 0
+    },
     "by_topic": {
       "investing_wealth": 2,
       "ai_assistance": 1,
@@ -82,7 +87,9 @@
       "supports_human": 0,
       "self_service": 0
     },
-    "ai_features_by_company": {},
+    "ai_features_by_company": {
+      "klarna": 1
+    },
     "deep_dive_topics": [
       "investing_wealth",
       "platform_everyday"

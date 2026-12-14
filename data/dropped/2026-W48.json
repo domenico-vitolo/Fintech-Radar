@@ -1,0 +1,38 @@
+[
+  {
+    "company": "klarna",
+    "url": "https://www.klarna.com/international/press/klarna-expands-collaboration-with-visa-bringing-flexible-payments-to-merchants-using-visa-acceptance-platform/",
+    "title": "Klarna expands collaboration with Visa, bringing flexible payments to merchants using Visa Acceptance Platform",
+    "source_type": "newsroom",
+    "published": "2026-11-23",
+    "reason": "partnership_no_customer_impact",
+    "detail": null
+  },
+  {
+    "company": "klarna",
+    "url": "https://www.klarna.com/international/press/search-less-save-more-klarna-expands-price-comparison-tool-across-europe-to-help-shoppers-shop-smarter/",
+    "title": "Search less, save more: Klarna expands price comparison tool across Europe to help shoppers shop smarter",
+    "source_type": "newsroom",
+    "published": "2026-11-24",
+    "reason": "unverifiable",
+    "detail": "quote not found in source: 'Klarna is expanding Search & Compare to Switzerland, Czechia, Poland, Romania, Hungary, Slovakia, Greece, Belgium and Portugal'"
+  },
+  {
+    "company": "monzo",
+    "url": "https://monzo.com/blog/how-to-resist-black-friday-fomo",
+    "title": "How to Resist Black Friday FOMO",
+    "source_type": "newsroom",
+    "published": "2026-11-24",
+    "reason": "marketing",
+    "detail": null
+  },
+  {
+    "company": "starling",
+    "url": "https://www.starlingbank.com/news/inside-the-moneysphere-almost-half-of-gen-z-men-have-fallen-for-social-media-investment-scams-losing-an-estimated-pound11bn/",
+    "title": "Inside the ‘Moneysphere’ - almost half of Gen Z men have fallen for social media investment scams, losing an estimated £11bn",
+    "source_type": "rss",
+    "published": "2026-11-26",
+    "reason": "marketing",
+    "detail": null
+  }
+]

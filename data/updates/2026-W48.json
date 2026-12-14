@@ -1,0 +1,101 @@
+[
+  {
+    "id": "klarna-2026-11-23-c1a559",
+    "company": "klarna",
+    "date": "2026-11-23",
+    "week": "2026-W48",
+    "type": "product_launch",
+    "title": "Klarna launches flexible payments for REVOLVE and FWRD in Canada",
+    "summary": "Klarna is now available at checkout on REVOLVE.com and FWRD.com in Canada, offering payment options such as Pay in Full, Pay in 4, and financing.",
+    "topics": [
+      "payments"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [
+      "CA"
+    ],
+    "source_url": "https://www.klarna.com/international/press/klarna-brings-flexible-payments-to-revolve-and-fwrd-shoppers-in-canada/",
+    "source_type": "newsroom",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-14T23:07:57Z"
+  },
+  {
+    "id": "klarna-2026-11-23-dc8b94",
+    "company": "klarna",
+    "date": "2026-11-23",
+    "week": "2026-W48",
+    "type": "product_launch",
+    "title": "Klarna partners with Corendon Airlines",
+    "summary": "Klarna launched its flexible payment options at checkout on the Corendon Airlines website for customers in Germany, the Netherlands, Austria, Belgium, Switzerland, Poland, and the United Kingdom.",
+    "topics": [
+      "payments"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [
+      "AT",
+      "BE",
+      "CH",
+      "DE",
+      "GB",
+      "NL",
+      "PL"
+    ],
+    "source_url": "https://www.klarna.com/international/press/klarna-takes-off-with-corendon-airlines-bringing-flexible-payments-to-passengers-in-seven-european-markets/",
+    "source_type": "newsroom",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-14T23:07:55Z"
+  },
+  {
+    "id": "klarna-2026-11-25-578bf1",
+    "company": "klarna",
+    "date": "2026-11-25",
+    "week": "2026-W48",
+    "type": "product_launch",
+    "title": "Klarna launches flexible virtual card in Canada",
+    "summary": "Klarna launched its One-Time Card in Canada, allowing customers to use flexible payment options at almost any online Visa merchant.",
+    "topics": [
+      "payments",
+      "market_moves"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [
+      "CA"
+    ],
+    "source_url": "https://www.klarna.com/international/press/klarna-announces-major-canada-expansion-with-launch-of-flexible-virtual-card/",
+    "source_type": "newsroom",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-14T23:06:55Z"
+  },
+  {
+    "id": "klarna-2026-11-25-5f8a9e",
+    "company": "klarna",
+    "date": "2026-11-25",
+    "week": "2026-W48",
+    "type": "product_launch",
+    "title": "Klarna launches flexible payment options at Lakeland in the UK",
+    "summary": "Klarna is now available as a payment option on Lakeland.co.uk, allowing UK customers to choose Pay in Full, Pay in 3 interest-free instalments, or Pay Later.",
+    "topics": [
+      "payments"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [
+      "GB"
+    ],
+    "source_url": "https://www.klarna.com/international/press/klarna-launches-at-lakeland-bringing-flexible-payments-to-the-uks-highest-rated-kitchenware-brand/",
+    "source_type": "newsroom",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-14T23:07:41Z"
+  }
+]
