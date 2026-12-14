@@ -1,6 +1,8 @@
 # Monitored companies (PRD §5, TDD §5.1). Adding a company = adding one entry.
-# Sources (listing_url, rss_url, app_store_id) are null until verified in milestone 2.
-# category: neobank | broker | platform   availability: AT | EU | UK   fetch: rss | firecrawl | jina
+# Sources verified 14 Dec 2026 (milestone 2). App Store IDs are for the Austrian store (country=at).
+# category: neobank | broker | platform   availability: AT | EU | UK
+# newsroom.fetch: rss (the feed is the newsroom) | jina | http | firecrawl (Jina until milestone 6)
+# newsroom.article_pattern: regex an article link must match · date_position: inside | before | after
 
 - id: revolut
   name: Revolut
@@ -10,10 +12,11 @@
   why_monitored: "Biggest Austrian growth"
   sources:
     newsroom:
-      listing_url: null
-      fetch: firecrawl
+      listing_url: https://www.revolut.com/news/
+      fetch: jina
+      article_pattern: 'revolut\.com/news/[a-z0-9_-]+/?$'
     rss_url: null
-    app_store_id: null
+    app_store_id: 932493382
 
 - id: n26
   name: N26
@@ -23,10 +26,11 @@
   why_monitored: "German-language neobank"
   sources:
     newsroom:
-      listing_url: null
-      fetch: firecrawl
+      listing_url: https://n26.com/en-eu/press
+      fetch: http
+      article_pattern: 'n26\.com/en-eu/press/press-release/'
     rss_url: null
-    app_store_id: null
+    app_store_id: 956857223
 
 - id: bunq
   name: bunq
@@ -36,10 +40,10 @@
   why_monitored: "AI benchmark"
   sources:
     newsroom:
-      listing_url: null
+      listing_url: https://press.bunq.com/
       fetch: rss
-    rss_url: null
-    app_store_id: null
+    rss_url: 'https://press.bunq.com/press_releases.atom'
+    app_store_id: 1021178150
 
 - id: monzo
   name: Monzo
@@ -49,10 +53,11 @@
   why_monitored: "UK innovation reference"
   sources:
     newsroom:
-      listing_url: null
-      fetch: firecrawl
+      listing_url: https://monzo.com/blog
+      fetch: jina
+      article_pattern: 'monzo\.com/blog/[a-z0-9-]+$'
     rss_url: null
-    app_store_id: null
+    app_store_id: 1052238659
 
 - id: starling
   name: Starling
@@ -62,10 +67,10 @@
   why_monitored: "UK innovation reference"
   sources:
     newsroom:
-      listing_url: null
-      fetch: firecrawl
-    rss_url: null
-    app_store_id: null
+      listing_url: https://www.starlingbank.com/news/
+      fetch: rss
+    rss_url: 'https://www.starlingbank.com/rss-news.xml'
+    app_store_id: 956806430
 
 - id: vivid
   name: Vivid
@@ -75,10 +80,11 @@
   why_monitored: "DACH neobank"
   sources:
     newsroom:
-      listing_url: null
-      fetch: firecrawl
+      listing_url: https://vivid.money/en-eu/blog/
+      fetch: jina
+      article_pattern: 'vivid\.money/en-eu/blog/[a-z0-9-]+/?$'
     rss_url: null
-    app_store_id: null
+    app_store_id: 1504417378
 
 - id: traderepublic
   name: Trade Republic
@@ -88,10 +94,11 @@
   why_monitored: "Fastest Austrian growth"
   sources:
     newsroom:
-      listing_url: null
-      fetch: firecrawl
+      listing_url: https://traderepublic.com/en-de/about
+      fetch: jina
+      article_pattern: 'assets\.traderepublic\.com/assets/files/.+\.pdf$|traderepublic\.com/en-de/press/'
     rss_url: null
-    app_store_id: null
+    app_store_id: 1410703839
 
 - id: scalable
   name: Scalable Capital
@@ -101,10 +108,11 @@
   why_monitored: "Broker turned full bank"
   sources:
     newsroom:
-      listing_url: null
+      listing_url: https://de.scalable.capital/newsroom
       fetch: firecrawl
+      article_pattern: 'scalable\.capital/(?:en/)?(?:newsroom|presse?)/[a-z0-9-]+'
     rss_url: null
-    app_store_id: null
+    app_store_id: 1075561513
 
 - id: trading212
   name: Trading 212
@@ -114,10 +122,10 @@
   why_monitored: "Fastest European broker"
   sources:
     newsroom:
-      listing_url: null
-      fetch: firecrawl
+      listing_url: https://www.trading212.com/press
+      fetch: none
     rss_url: null
-    app_store_id: null
+    app_store_id: 566325832
 
 - id: etoro
   name: eToro
@@ -127,10 +135,10 @@
   why_monitored: "Social investing"
   sources:
     newsroom:
-      listing_url: null
-      fetch: firecrawl
-    rss_url: null
-    app_store_id: null
+      listing_url: https://www.etoro.com/news-and-analysis/etoro-updates/
+      fetch: rss
+    rss_url: 'https://www.etoro.com/news-and-analysis/etoro-updates/feed/'
+    app_store_id: 674984916
 
 - id: bitpanda
   name: Bitpanda
@@ -140,10 +148,11 @@
   why_monitored: "Austrian-born platform"
   sources:
     newsroom:
-      listing_url: null
-      fetch: firecrawl
+      listing_url: https://group.bitpanda.com/news-and-media
+      fetch: jina
+      article_pattern: 'group\.bitpanda\.com/news-and-media/[a-z0-9-]+/[0-9a-f-]{36}$'
     rss_url: null
-    app_store_id: null
+    app_store_id: 1449018960
 
 - id: flatex
   name: flatexDEGIRO
@@ -153,10 +162,12 @@
   why_monitored: "Low-cost broker"
   sources:
     newsroom:
-      listing_url: null
-      fetch: firecrawl
+      listing_url: https://flatexdegiro.com/English/newsroom/news/default.aspx
+      fetch: jina
+      article_pattern: 'q4cdn\.com/.+\.pdf$|flatexdegiro\.com/English/newsroom/news/news-details/'
+      date_position: before
     rss_url: null
-    app_store_id: null
+    app_store_id: 1084715305
 
 - id: wise
   name: Wise
@@ -166,10 +177,12 @@
   why_monitored: "FX and cross-border benchmark"
   sources:
     newsroom:
-      listing_url: null
-      fetch: rss
+      listing_url: https://newsroom.wise.com/en-CEU/
+      fetch: http
+      article_pattern: 'newsroom\.wise\.com/en-CEU/\d+-'
+      date_position: before
     rss_url: null
-    app_store_id: null
+    app_store_id: 612261027
 
 - id: klarna
   name: Klarna
@@ -179,10 +192,12 @@
   why_monitored: "BNPL moving into banking"
   sources:
     newsroom:
-      listing_url: null
-      fetch: rss
+      listing_url: https://www.klarna.com/international/press/
+      fetch: jina
+      article_pattern: 'klarna\.com/international/press/(?!category/)[a-z0-9-]+/$'
+      date_position: after
     rss_url: null
-    app_store_id: null
+    app_store_id: 1115120118
 
 - id: paypal
   name: PayPal
@@ -192,10 +207,10 @@
   why_monitored: "Payments incumbent"
   sources:
     newsroom:
-      listing_url: null
-      fetch: firecrawl
-    rss_url: null
-    app_store_id: null
+      listing_url: https://newsroom.paypal-corp.com/news
+      fetch: rss
+    rss_url: 'https://newsroom.paypal-corp.com/news?pagetemplate=rss'
+    app_store_id: 283646709
 
 - id: curve
   name: Curve
@@ -205,7 +220,7 @@
   why_monitored: "Card aggregation"
   sources:
     newsroom:
-      listing_url: null
-      fetch: firecrawl
-    rss_url: null
-    app_store_id: null
+      listing_url: https://www.curve.com/blog/category/press/
+      fetch: rss
+    rss_url: 'https://www.curve.com/blog/rss.xml'
+    app_store_id: 1049397112

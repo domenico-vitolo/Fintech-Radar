@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -69,13 +70,39 @@ class Settings(_Strict):
 
 class Newsroom(_Strict):
     listing_url: HttpUrl | None = None
-    fetch: Literal["rss", "firecrawl", "jina"]
+    # rss: the feed is the newsroom (listing_url is for reference only)
+    # firecrawl / jina: listing read as rendered markdown · http: listing read as plain HTML
+    # none: no usable newsroom (listing_url, if set, is for reference only)
+    fetch: Literal["rss", "firecrawl", "jina", "http", "none"]
+    # regex an article URL must match (defaults to "starts with listing_url")
+    article_pattern: str | None = None
+    # where the listing shows each article's date relative to its link
+    date_position: Literal["inside", "before", "after"] = "inside"
+
+    @field_validator("article_pattern")
+    @classmethod
+    def _regex(cls, v: str | None) -> str | None:
+        if v is not None:
+            re.compile(v)
+        return v
+
+    @model_validator(mode="after")
+    def _listing(self) -> Newsroom:
+        if self.fetch not in ("rss", "none") and self.listing_url is None:
+            raise ValueError(f"fetch '{self.fetch}' needs a listing_url")
+        return self
 
 
 class Sources(_Strict):
     newsroom: Newsroom
     rss_url: HttpUrl | None = None
     app_store_id: Annotated[int, Field(gt=0)] | None = None
+
+    @model_validator(mode="after")
+    def _rss(self) -> Sources:
+        if self.newsroom.fetch == "rss" and self.rss_url is None:
+            raise ValueError("fetch 'rss' needs an rss_url")
+        return self
 
 
 class Company(_Strict):

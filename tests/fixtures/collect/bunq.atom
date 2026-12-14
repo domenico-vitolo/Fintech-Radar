@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>bunq press releases</title>
+  <id>https://press.bunq.com/</id>
+  <updated>2026-12-09T06:00:00+01:00</updated>
+  <entry>
+    <id>https://press.bunq.com/277872-savers-spend-more-on-holidays</id>
+    <link href="https://press.bunq.com/277872-savers-spend-more-on-holidays?utm_source=rss" rel="alternate"/>
+    <title>Dutch savers spend more on the holidays</title>
+    <published>2026-12-09T06:00:00+01:00</published>
+    <summary>Sample teaser.</summary>
+    <content type="html">&lt;p&gt;Sample press release body for tests. bunq users in the Netherlands spent more on holidays.&lt;/p&gt;&lt;p&gt;Second paragraph with &lt;a href="https://www.bunq.com/"&gt;a link&lt;/a&gt;.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>https://press.bunq.com/277000-late-sunday</id>
+    <link href="https://press.bunq.com/277000-late-sunday" rel="alternate"/>
+    <title>Published late Sunday night UTC = Monday in Vienna</title>
+    <published>2026-12-13T23:30:00Z</published>
+    <summary>Teaser only.</summary>
+  </entry>
+  <entry>
+    <id>https://press.bunq.com/276000-older</id>
+    <link href="https://press.bunq.com/276000-older" rel="alternate"/>
+    <title>Older release</title>
+    <published>2026-12-03T16:00:00+01:00</published>
+    <summary>Teaser only.</summary>
+  </entry>
+</feed>
