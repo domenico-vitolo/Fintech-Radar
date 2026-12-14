@@ -58,3 +58,12 @@ def test_weekly_workflow_shape():
     assert "${{ inputs.week }}" not in "".join(str(s.get("run", "")) for s in run_steps)
     assert "python -m radar build-site" in text and "deploy-pages" in text
     assert wf["jobs"]["deploy"]["environment"]["name"] == "github-pages"
+
+
+def test_weekly_workflow_monday_schedule():
+    # M8: the two Monday crons are on, and the MODE expression recognises the catch-up one
+    wf = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    crons = [c["cron"] for c in wf[True]["schedule"]]
+    assert crons == ["0 5 * * 1", "0 11 * * 1"]
+    mode = wf["jobs"]["run"]["env"]["MODE"]
+    assert f"github.event.schedule == '{crons[1]}' && 'catchup'" in mode

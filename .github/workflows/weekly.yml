@@ -3,11 +3,11 @@
 name: Weekly run
 
 on:
-  # The Monday schedule is switched on in milestone 8 (remove the "#" on the 3 lines below).
-  # GitHub cron is UTC: 05:00 UTC = 06:00 Vienna in winter, 07:00 in summer time.
-  # schedule:
-  #   - cron: "0 5 * * 1"    # main run, Mondays
-  #   - cron: "0 11 * * 1"   # catch-up: exits at once if last week's run is complete
+  # Monday schedule (on since milestone 8). GitHub cron is UTC: 05:00 UTC = 06:00 Vienna
+  # in winter, 07:00 in summer time. GitHub may start scheduled runs some minutes late.
+  schedule:
+    - cron: "0 5 * * 1"    # main run, Mondays
+    - cron: "0 11 * * 1"   # catch-up: exits at once if last week's run is complete
   workflow_dispatch:
     inputs:
       mode:

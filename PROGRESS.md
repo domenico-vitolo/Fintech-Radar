@@ -4,6 +4,17 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
 
 ---
 
+## Milestone 8: README and launch (15 Dec 2026): built, awaiting owner check and the first Monday run
+- **Built:**
+  - `README.md`: problem and hypothesis, how it works (pipeline diagram + 5 steps), the 16 companies, sources, cost (€0), quality control (owner review checklist from M7, validator, tests), limitations (weekly only, no help centers, no Google Play, only what companies publish, AI can be wrong, no App Store backfill), run-it-yourself commands, disclaimer verbatim (UI-UX §11). Screenshots in `docs/screenshots/` (overview 1440 px, Report #1 1440 px, overview phone 390 px), taken with Playwright from the locally built site.
+  - **Monday schedule on** in `weekly.yml`: `0 5 * * 1` (main, 06:00 Vienna in winter) and `0 11 * * 1` (catch-up, `--if-incomplete`). New test `test_weekly_workflow_monday_schedule` also checks that the MODE expression matches the catch-up cron string exactly.
+- **UI-UX §13 final checks** (scripted with Playwright on the local site, all 6 page types × 375 / 768 / 1024 / 1440 px): no horizontal scroll, disclaimer on every page, no images besides the favicon, no console errors; `?market=AT` filters the feed (15 → 14 updates), `?type=ai_feature` → 2, filters survive reload; `prefers-reduced-motion` → no transitions. Keyboard, contrast, charts' table view, states and PDFs were checked in M5–M7 and nothing they depend on changed.
+- **Fix found by the checks:** the feed's "More" button (clamped summaries) was 24 px tall on phones, below the 44 px touch target. Now `min-height: 44px` with margins changed so it sits in the same visual spot.
+- **Tests:** 212 passing, `ruff check .` clean.
+- **Deviations:** none.
+- **Gotchas:** GitHub can start scheduled runs several minutes late, and disables schedules in repos with no activity for 60 days (the weekly data commits count as activity).
+- **Owner to do:** read the README on GitHub and the site on phone and laptop; after the first automatic run (Mon 21 Dec 2026) check it's green and Weekly Report #5 is on the site → PRD Definition of Done #3 met, scope frozen.
+
 ## Milestone 7: 4-week backfill (14–15 Dec 2026): done, owner approved
 - **Built:**
   - `python -m radar backfill [--weeks N] [--company id] [--data-dir] [--fixtures] [-q]` (`pipeline.run_backfill`): the last N complete weeks (default `run.backfill_weeks` = 4) run **oldest first, one week window each**, so each week gets its own run log (`mode: backfill`), dropped list and report (#1 = oldest). One Gemini client for all weeks, so the call caps count across the whole backfill. Weeks already complete are skipped (W50 from M6). If a week stays incomplete (daily limit, cap, overload), the backfill **stops at that week** and the next run resumes it. At the end every stored report is renumbered and its metrics recomputed (`report.refresh_report`: prose kept, no call). Prints a week table and the Gemini calls.
