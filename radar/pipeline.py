@@ -30,12 +30,13 @@ from radar.models import (
     Counts,
     DroppedItem,
     DropReason,
+    ModelUsage,
     RunLog,
     RunMode,
     SourceType,
     Update,
 )
-from radar.report import ReportOutcome, make_report
+from radar.report import ReportOutcome, make_report, refresh_report
 from radar.weeks import Week, week_id
 
 CollectFn = Callable[[list[Company], Window, dict[str, AppStoreSnapshot]], list[CompanyCollect]]
@@ -43,7 +44,9 @@ FIXTURES_DIR = ROOT / "tests" / "fixtures" / "pipeline"
 FIXTURE_WEEK = "2026-W50"
 
 # drop reasons that are not final: the item is tried again on the next run
-RETRY_REASONS = {DropReason.extract_failed}
+# out_of_window too: the item belongs to another week and must be processed when that week runs
+# (the backfill runs older weeks first; a date found only on the article page can differ)
+RETRY_REASONS = {DropReason.extract_failed, DropReason.out_of_window}
 
 
 @dataclass
@@ -78,6 +81,7 @@ def run_week(cfg: Config, week: Week, *, client: LlmClient, collect_fn: CollectF
     by_id = {c.id: c for c in companies}
     window = window or Window.of_week(week)
     prompt = Prompt.load()
+    usage_before = {m: u.model_copy() for m, u in client.usage.items()}  # a client can serve several weeks
 
     # 1 collect -------------------------------------------------------------
     snapshots = {c.id: s for c in companies if (s := store.load_snapshot(c.id, data_dir))}
@@ -174,8 +178,11 @@ def run_week(cfg: Config, week: Week, *, client: LlmClient, collect_fn: CollectF
     # App Store snapshot: only when this version's notes were processed (else next run retries)
     queued_app = {q.candidate.company for q in result.queued
                   if q.candidate.source_type == SourceType.app_store}
+    # A version released after the window belongs to a later week (backfill runs old weeks
+    # first): saving it now would hide it from that week's run.
     for res in collected:
-        if res.snapshot and res.company not in queued_app:
+        later = res.snapshot and res.snapshot.release_date and res.snapshot.release_date > window.end
+        if res.snapshot and res.company not in queued_app and not later:
             store.save_snapshot(res.snapshot, data_dir)
 
     # run log ---------------------------------------------------------------
@@ -218,12 +225,74 @@ def run_week(cfg: Config, week: Week, *, client: LlmClient, collect_fn: CollectF
         elif rep.doc.analysis.value == "unavailable":
             warnings.append("report: analysis unavailable (answer unusable twice); code-only report")
 
-    log.llm = client.usage
+    log.llm = _usage_since(client, usage_before)
     log.warnings = warnings
     log.complete = not result.queued and (report_final or not write_report)
     log.finished_at = datetime.now(UTC).replace(microsecond=0)
     store.save_run(log, data_dir)
     return result
+
+
+def _usage_since(client: LlmClient, before: dict[str, ModelUsage]) -> dict[str, ModelUsage]:
+    out = {}
+    for model, u in client.usage.items():
+        b = before.get(model)
+        d = u if b is None else ModelUsage(
+            **{k: getattr(u, k) - getattr(b, k) for k in ModelUsage.model_fields})
+        if d.calls or d.overload_waits or d.fallback_uses:
+            out[model] = d
+    return out
+
+
+# --------------------------------------------------------------------------- backfill
+
+
+@dataclass
+class BackfillResult:
+    weeks: list[Week]
+    ran: dict[str, RunResult] = field(default_factory=dict)  # week id → result (weeks run now)
+    skipped: list[str] = field(default_factory=list)  # already complete before this run
+    stopped_at: str | None = None  # week left incomplete (daily limit etc.); later weeks not run
+    refreshed: list[str] = field(default_factory=list)  # reports renumbered / metrics updated
+
+    @property
+    def complete(self) -> bool:
+        return self.stopped_at is None
+
+
+def run_backfill(cfg: Config, weeks: list[Week], *, client: LlmClient, collect_fn: CollectFn,
+                 data_dir: Path = store.DATA_DIR, companies: list[Company] | None = None,
+                 progress: Callable[[str], None] = lambda _m: None) -> BackfillResult:
+    """Launch backfill (PRD §7.1): run ``weeks`` oldest first, one week window each, so every week
+    gets its own run log, dropped list and report (#1 = oldest).
+
+    Weeks already complete are skipped, so running it again resumes. If a week stays incomplete
+    (Gemini daily limit, call cap, overload) the backfill stops there: the later weeks need its
+    counts for "Δ vs last week", and the next run (e.g. the next day) carries on from it.
+    Afterwards every stored report is renumbered and its metrics recomputed (prose kept, no call).
+    """
+    weeks = sorted(weeks, key=lambda w: w.id)
+    res = BackfillResult(weeks=weeks)
+    for week in weeks:
+        prev = store.load_run(week.id, data_dir)
+        if prev is not None and prev.complete:
+            progress(f"== {week.id} ({week.label}): already complete, skipped")
+            res.skipped.append(week.id)
+            continue
+        progress(f"== {week.id} ({week.label}) ==")
+        r = run_week(cfg, week, client=client, collect_fn=collect_fn, data_dir=data_dir,
+                     companies=companies, mode=RunMode.backfill, progress=progress)
+        res.ran[week.id] = r
+        if not r.log.complete:
+            res.stopped_at = week.id
+            progress(f"== {week.id} left incomplete ({len(r.queued)} queued, report "
+                     f"{'final' if r.log.report_generated else 'pending'}); backfill stops here. "
+                     "Run the backfill again (e.g. tomorrow, after the Gemini daily limit resets) to resume.")
+            break
+    for w in store.report_weeks(data_dir):
+        if refresh_report(cfg, Week.parse(w), data_dir):
+            res.refreshed.append(w)
+    return res
 
 
 # --------------------------------------------------------------------------- live / fixture wiring

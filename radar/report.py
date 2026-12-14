@@ -355,6 +355,25 @@ def report_number(week: str, data_dir: Path = store.DATA_DIR) -> int:
     return weeks.index(week) + 1
 
 
+def refresh_report(cfg: Config, week: Week, data_dir: Path = store.DATA_DIR) -> bool:
+    """Recompute a stored report's number and metrics, keeping its prose (no LLM call).
+
+    Used after the backfill adds earlier weeks: a later report's number, "Δ vs last week" and
+    "AI features tracked" change although its updates don't. Returns False (report left as is)
+    when there is no stored report or its updates changed since the prose was written.
+    """
+    old = store.load_report(week.id, data_dir)
+    if old is None:
+        return False
+    metrics, _ = compute_metrics(cfg, week, data_dir, store.load_run(week.id, data_dir))
+    if (old.analysis == AnalysisStatus.ok
+            and old.metrics.get("update_ids_digest") != metrics["update_ids_digest"]):
+        return False
+    store.save_report(old.model_copy(update={"metrics": metrics, "number": report_number(week.id, data_dir)}),
+                      data_dir)
+    return True
+
+
 def compute_metrics(cfg: Config, week: Week, data_dir: Path, run_log: RunLog | None) -> tuple[
         dict[str, Any], list[Update]]:
     by_week = {w: store.load_updates(w, data_dir)

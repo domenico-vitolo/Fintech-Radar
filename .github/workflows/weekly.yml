@@ -108,7 +108,12 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           WEEK_ID: ${{ steps.week.outputs.id }}
-        run: python -m radar summary --week "$WEEK_ID" --append "$GITHUB_STEP_SUMMARY"
+        run: |
+          WEEKS=1
+          if [ "$MODE" = "backfill" ]; then
+            WEEKS=$(python -c 'from radar.config import load_config; print(load_config().settings.run.backfill_weeks)')
+          fi
+          python -m radar summary --week "$WEEK_ID" --weeks "$WEEKS" --append "$GITHUB_STEP_SUMMARY"
 
       - name: Build the site
         if: ${{ steps.radar.outcome == 'success' }}

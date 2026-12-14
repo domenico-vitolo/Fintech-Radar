@@ -83,9 +83,10 @@ def test_atomic_json_write_and_read(tmp_path):
     assert read_json(tmp_path / "missing.json", default={}) == {}
 
 
-def test_cli_check_and_unimplemented(capsys):
+def test_cli_check_and_bad_arguments(capsys):
     assert main(["check"]) == 0
     assert "companies OK: 16" in capsys.readouterr().out
-    assert main(["backfill"]) == 2
+    # never a live command here: "backfill" without --fixtures would call Gemini and write data/
+    assert main(["backfill", "--weeks", "0"]) == 2
     with pytest.raises(SystemExit):
         main(["run", "--week", "2026-50"])

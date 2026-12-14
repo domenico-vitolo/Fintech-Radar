@@ -166,7 +166,7 @@ def test_rerun_is_idempotent_and_makes_no_calls(tmp_path):
     first = _run(tmp_path)
     backend = fixture_backend()
     second = _run(tmp_path, backend)
-    assert backend.calls == [] and second.skipped_seen == 10 and second.kept == []
+    assert backend.calls == [] and second.skipped_seen == 9 and second.kept == []  # out_of_window: not seen
     assert {u.id for u in store.load_updates("2026-W50", tmp_path)} == {u.id for u in first.kept}
 
 

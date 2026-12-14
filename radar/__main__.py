@@ -10,9 +10,7 @@ from pathlib import Path
 
 from radar.weeks import Week
 
-NOT_YET = {
-    "backfill": "milestone 7",
-}
+NOT_YET: dict[str, str] = {}
 
 
 def _week(text: str) -> Week:
@@ -51,8 +49,14 @@ def build_parser() -> argparse.ArgumentParser:
     rep.add_argument("--force", action="store_true", help="new prose even if the updates are unchanged")
     rep.add_argument("--md", type=Path, default=None, help="also write the report as markdown here")
 
-    bf = sub.add_parser("backfill", help="one-time launch backfill")
+    bf = sub.add_parser("backfill", help="launch backfill: the last N complete weeks, oldest first "
+                                         "(resumes: complete weeks are skipped)")
     bf.add_argument("--weeks", type=int, default=None, help="default: run.backfill_weeks")
+    bf.add_argument("--company", action="append", help="only this company id (repeatable)")
+    bf.add_argument("--data-dir", type=Path, default=None, help="data folder (default: data/)")
+    bf.add_argument("--fixtures", action="store_true",
+                    help="offline: recorded candidates and a fake LLM (needs --data-dir)")
+    bf.add_argument("-q", "--quiet", action="store_true", help="no per-item progress lines")
 
     bs = sub.add_parser("build-site", help="rebuild site/ from data/ (no network)")
     bs.add_argument("--data-dir", type=Path, default=None, help="data folder (default: data/)")
@@ -62,6 +66,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sm = sub.add_parser("summary", help="run summary (markdown) from the stored run log, for the job page")
     sm.add_argument("--week", type=_week, default="last", help="'last' (default) or YYYY-Www")
+    sm.add_argument("--weeks", type=int, default=1, help="the N weeks ending with --week (backfill)")
     sm.add_argument("--data-dir", type=Path, default=None, help="data folder (default: data/)")
     sm.add_argument("--append", type=Path, default=None,
                     help="append to this file (e.g. $GITHUB_STEP_SUMMARY) instead of printing")
@@ -278,6 +283,75 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0 if out.final else 1
 
 
+def cmd_backfill(args: argparse.Namespace) -> int:
+    from radar import pipeline, store
+    from radar.config import load_config
+    from radar.llm import LlmClient, LlmError, gemini_from_env
+    from radar.weeks import weeks_back
+
+    cfg = load_config()
+    n = cfg.settings.run.backfill_weeks if args.weeks is None else args.weeks
+    if n < 1:
+        print("error: --weeks must be >= 1", file=sys.stderr)
+        return 2
+    companies = _pick_companies(cfg, args.company)
+    data_dir = args.data_dir or store.DATA_DIR
+    if args.fixtures:
+        if args.data_dir is None:
+            print("error: --fixtures needs --data-dir (data/ is never written with fixture data)",
+                  file=sys.stderr)
+            return 2
+        settings = cfg.settings.model_copy(deep=True)
+        settings.limits.min_seconds_between_calls = 0
+        client = LlmClient(pipeline.fixture_backend(), settings, sleep=lambda _s: None)
+        collect_fn = pipeline.fixture_collect_fn()
+        companies = [c for c in companies if c.id in ("revolut", "wise", "traderepublic")]
+        weeks = [Week.parse(pipeline.FIXTURE_WEEK).prev(i) for i in range(n - 1, -1, -1)]
+    else:
+        try:
+            client = gemini_from_env(cfg.settings)  # one client: call caps count across all weeks
+        except LlmError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        collect_fn = pipeline.live_collect_fn(cfg)
+        weeks = weeks_back(n)
+    print(f"Backfill {weeks[0].id} → {weeks[-1].id} ({n} weeks), {len(companies)} companies, "
+          f"data: {data_dir}", flush=True)
+    progress = (lambda _m: None) if args.quiet else (lambda m: print(m, flush=True))
+    res = pipeline.run_backfill(cfg, weeks, client=client, collect_fn=collect_fn, data_dir=data_dir,
+                                companies=companies, progress=progress)
+
+    print()
+    print(f"{'Week':<10}{'Report':>8}{'Kept':>6}{'Dropped':>9}{'Queued':>8}  Analysis    Status")
+    for w in res.weeks:
+        log = store.load_run(w.id, data_dir)
+        rep = store.load_report(w.id, data_dir)
+        how = "skipped (complete)" if w.id in res.skipped else \
+            "run now" if w.id in res.ran else "not run yet"
+        if log is None:
+            print(f"{w.id:<10}{'-':>8}{'-':>6}{'-':>9}{'-':>8}  {'-':<11} {how}")
+            continue
+        kept = len(store.load_updates(w.id, data_dir))
+        dropped = len(store.load_dropped(w.id, data_dir))
+        num = f"#{rep.number}" if rep else "-"
+        print(f"{w.id:<10}{num:>8}{kept:>6}{dropped:>9}{log.totals.queued:>8}  "
+              f"{(rep.analysis.value if rep else '-'):<11} {how}{'' if log.complete else ', incomplete'}")
+    calls = {}
+    for model, u in client.usage.items():
+        calls[model] = u.calls
+    print(f"Gemini calls this run: {sum(calls.values())} "
+          f"({', '.join(f'{m}: {c}' for m, c in calls.items()) or 'none'}). Cost: €0 (free plan).")
+    if res.refreshed:
+        print(f"Reports renumbered / metrics updated (no call): {', '.join(res.refreshed)}")
+    if not res.complete:
+        print(f"Backfill stopped at {res.stopped_at} (Gemini limit or overload). "
+              "Run it again later (e.g. tomorrow) to finish; complete weeks are skipped.")
+    failed_all = res.ran and all(
+        r.log.totals.kept == 0 and all(c.status.value == "failed" for c in r.log.companies.values())
+        and r.log.companies for r in res.ran.values())
+    return 1 if failed_all else 0
+
+
 def cmd_build_site(args: argparse.Namespace) -> int:
     from radar import store
     from radar.config import load_config
@@ -300,8 +374,9 @@ def cmd_summary(args: argparse.Namespace) -> int:
 
     cfg = load_config()
     base = cfg.settings.site.base_url
-    md = run_summary_markdown(cfg, args.week, args.data_dir or store.DATA_DIR,
-                              site_url=str(base) if base else None)
+    weeks = [args.week.prev(i) for i in range(max(args.weeks, 1) - 1, -1, -1)]
+    md = "\n".join(run_summary_markdown(cfg, w, args.data_dir or store.DATA_DIR,
+                                         site_url=str(base) if base else None) for w in weeks)
     if args.append:
         with args.append.open("a", encoding="utf-8") as f:
             f.write(md + "\n")
@@ -322,6 +397,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_run(args)
     if args.command == "report":
         return cmd_report(args)
+    if args.command == "backfill":
+        return cmd_backfill(args)
     if args.command == "build-site":
         return cmd_build_site(args)
     if args.command == "summary":
