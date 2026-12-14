@@ -281,7 +281,6 @@ class ReportSections(_Strict):
     deep_dives: list[DeepDive] = []
     quiet_topics: list[Topic] = []
     trends: list[Trend] = []
-    incumbent_implications: list[ProseBlock] = []
 
     @model_validator(mode="after")
     def _topics_disjoint(self) -> ReportSections:

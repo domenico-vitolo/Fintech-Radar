@@ -188,8 +188,7 @@ Published as a **web page** and a **downloadable PDF**, about 4–8 pages. Perio
 | 4 | **Pricing and fee changes** | Table: company, what changed, direction (↑ / ↓ / new / removed), source |
 | 5 | **Topic deep dives** | Short analysis for each topic (§7.4, in fixed order) with **≥ 2 updates** this week; the other topics are listed as "quiet this week" |
 | 6 | **Trends** | Themes seen at several companies, with frequency counts |
-| 7 | **What this means for incumbent banks** | Implications and possible responses for traditional banks' digital platforms |
-| 8 | **Appendix** | Full list of updates with date, type, summary and source link |
+| 7 | **Appendix** | Full list of updates with date, type, summary and source link |
 
 Rules: neutral, factual tone; every claim linked to a source; sections with nothing to report say so explicitly and aren't filled with filler.
 

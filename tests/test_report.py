@@ -110,8 +110,6 @@ def good_draft(updates=WEEK) -> dict:
         ],
         "trends": [{"text": "AI assistants at two companies.",
                     "update_ids": [i["revolut-ai_feature"], i["bunq-ai_feature"]]}],
-        "incumbent_implications": [{"text": "Banks may need an assistant.",
-                                    "update_ids": [i["revolut-ai_feature"]]}],
     }
 
 
@@ -281,13 +279,13 @@ def test_retry_feeds_problems_back_and_keeps_better(tmp_path):
 def test_unusable_twice_gives_code_only_report(tmp_path):
     _seed(tmp_path)
     useless = {"executive_summary": [{"text": "x", "update_ids": ["fake-2026-12-09-000000"]}],
-               "ai_tracker_analysis": [], "deep_dives": [], "trends": [], "incumbent_implications": []}
+               "ai_tracker_analysis": [], "deep_dives": [], "trends": []}
     client = _client(lambda *a: useless)
     out = make_report(CFG, W50, client=client, data_dir=tmp_path)
     assert out.final and out.calls == 2 and out.doc.analysis.value == "unavailable" and out.doc.model is None
     assert out.doc.sections.executive_summary == []
     md = report_markdown(out.doc, WEEK, CFG)
-    assert "Analysis unavailable this week." in md and "## 8. Appendix" in md
+    assert "Analysis unavailable this week." in md and "## 7. Appendix" in md
     assert all(u.source_url in md for u in WEEK)  # appendix still complete
 
 
@@ -342,7 +340,6 @@ def test_markdown_has_all_sections_and_links(tmp_path):
     md = report_markdown(ReportDoc.model_validate(doc.dump()), WEEK, CFG)
     for n, title in enumerate(["Executive summary", "Metrics overview", "AI tracker",
                                "Pricing and fee changes", "Topic deep dives", "Trends",
-                               "What this means for incumbent banks",
                                "Appendix"], 1):
         assert f"## {n}. {title}" in md
     assert "Weekly Report #1" in md and "W50 · 7–13 Dec 2026" in md and DISCLAIMER in md

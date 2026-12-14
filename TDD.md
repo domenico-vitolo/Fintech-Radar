@@ -200,8 +200,7 @@ All schemas are pydantic models in `radar/models.py`; JSON files are their seria
     "ai_tracker_analysis": [{"text": "…", "update_ids": ["…"]}],
     "deep_dives": [{"topic": "investing_wealth", "paragraphs": [{"text": "…", "update_ids": ["…"]}]}],
     "quiet_topics": ["young_customers", "market_moves"],
-    "trends": [{"text": "…", "update_ids": ["…", "…"], "company_count": 3}],
-    "incumbent_implications": [{"text": "…", "update_ids": ["…"]}]
+    "trends": [{"text": "…", "update_ids": ["…", "…"], "company_count": 3}]
   },
   "model": "gemini-flash-latest"
 }

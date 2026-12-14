@@ -19,10 +19,6 @@
     ],
     "trends": [
       {"text": "Revolut is busy.", "update_ids": ["revolut-2026-12-09-718b60", "revolut-2026-12-10-5bb4dd"]}
-    ],
-    "incumbent_implications": [
-      {"text": "Banks may need to review card rewards and cross-border transfer fees.",
-       "update_ids": ["traderepublic-2026-12-10-333cfa", "wise-2026-12-12-d7ab63"]}
     ]
   },
   {
@@ -48,10 +44,6 @@
     ],
     "trends": [
       {"text": "Card and transfer pricing moved in the customer's favour: Trade Republic pays more Saveback and Wise cuts transfer fees.",
-       "update_ids": ["traderepublic-2026-12-10-333cfa", "wise-2026-12-12-d7ab63"]}
-    ],
-    "incumbent_implications": [
-      {"text": "Banks may need to review card rewards and cross-border transfer fees, where fintechs keep improving terms.",
        "update_ids": ["traderepublic-2026-12-10-333cfa", "wise-2026-12-12-d7ab63"]}
     ]
   }

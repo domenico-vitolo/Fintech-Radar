@@ -117,7 +117,6 @@ class ReportDraft(_Lenient):
     ai_tracker_analysis: list[DraftBlock] = []
     deep_dives: list[DraftDeepDive] = []
     trends: list[DraftBlock] = []
-    incumbent_implications: list[DraftBlock] = []
 
 
 _BLOCK = {
@@ -139,12 +138,9 @@ REPORT_SCHEMA: dict[str, Any] = {
             "required": ["topic", "paragraphs"],
             "propertyOrdering": ["topic", "paragraphs"]}},
         "trends": {"type": "array", "items": _BLOCK, "maxItems": 5},
-        "incumbent_implications": {"type": "array", "items": _BLOCK, "maxItems": 3},
     },
-    "required": ["executive_summary", "ai_tracker_analysis", "deep_dives", "trends",
-                 "incumbent_implications"],
-    "propertyOrdering": ["executive_summary", "ai_tracker_analysis", "deep_dives", "trends",
-                         "incumbent_implications"],
+    "required": ["executive_summary", "ai_tracker_analysis", "deep_dives", "trends"],
+    "propertyOrdering": ["executive_summary", "ai_tracker_analysis", "deep_dives", "trends"],
 }
 
 
@@ -327,16 +323,10 @@ def validate_draft(draft: ReportDraft, updates: list[Update], metrics: dict[str,
             continue
         trends.append(Trend(text=b.text, update_ids=b.update_ids, company_count=len(companies)))
 
-    # 5 implications
-    implications = [b for n, raw in enumerate(draft.incumbent_implications, 1)
-                     if (b := clean(raw, f"incumbent_implications[{n}]"))]
-    if updates and not implications:
-        problems.append("incumbent_implications: empty; it needs at least one item")
-
     sections = ReportSections(
         executive_summary=exec_blocks, ai_tracker_analysis=ai_blocks, deep_dives=deep_dives,
         quiet_topics=[Topic(t) for t in metrics.get("quiet_topics", TOPIC_ORDER)],
-        trends=trends, incumbent_implications=implications)
+        trends=trends)
     return Validation(sections=sections, problems=problems, warnings=warnings)
 
 
@@ -469,7 +459,7 @@ def _links(ids: list[str], by_id: dict[str, Update], names: dict[str, str]) -> s
 
 
 def report_markdown(doc: ReportDoc, updates: list[Update], cfg: Config) -> str:
-    """The whole report (PRD §8, 8 sections) as markdown, every claim followed by its source links."""
+    """The whole report (PRD §8, 7 sections) as markdown, every claim followed by its source links."""
     names = {c.id: c.name for c in cfg.companies}
     by_id = {u.id: u for u in updates}
     m = doc.metrics
@@ -581,11 +571,7 @@ def report_markdown(doc: ReportDoc, updates: list[Update], cfg: Config) -> str:
         out.append("")
 
     # 7
-    out += ["## 7. What this means for incumbent banks", ""]
-    prose(s.incumbent_implications, no_prose or quiet_msg or "Nothing to add this week.")
-
-    # 8
-    out += ["## 8. Appendix: all updates", ""]
+    out += ["## 7. Appendix: all updates", ""]
     if updates:
         out += ["| Date | Company | Type | Summary | Source |", "|---|---|---|---|---|"]
         for u in sorted(updates, key=lambda u: (u.date, u.company)):

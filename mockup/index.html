@@ -380,7 +380,7 @@ function renderReports(){
 
 function renderReport(n){
  n=Math.min(4,Math.max(1,+n||4));const w=WEEKS[n-1];const wk=U.filter(u=>u.week===w.w).sort((a,b)=>b.date.localeCompare(a.date));
- const secs=[['summary','Executive summary'],['metrics','Metrics overview'],['ai','AI tracker'],['pricing','Pricing and fee changes'],['topics','Topic deep dives'],['trends','Trends'],['incumbents','What this means for incumbent banks'],['appendix','Appendix: all updates']];
+ const secs=[['summary','Executive summary'],['metrics','Metrics overview'],['ai','AI tracker'],['pricing','Pricing and fee changes'],['topics','Topic deep dives'],['trends','Trends'],['appendix','Appendix: all updates']];
  const src='<a class="src" href="#" onclick="return false">↗</a>';
  const byTopic={};wk.forEach(u=>u.topics.forEach(t=>(byTopic[t]=byTopic[t]||[]).push(u)));
  const deep=Object.keys(TOPICS).filter(t=>(byTopic[t]||[]).length>=2),quiet=Object.keys(TOPICS).filter(t=>!deep.includes(t));
@@ -409,7 +409,6 @@ function renderReport(n){
    <section id="pricing"><h2>Pricing and fee changes</h2>${wk.some(u=>u.type==='price')?`<div class="tablewrap"><table><thead><tr><th>Company</th><th>What changed</th><th>Direction</th><th></th></tr></thead><tbody>${wk.filter(u=>u.type==='price').map((u,i)=>`<tr><td>${coById[u.co].name}</td><td>${esc(u.title.replace('Sample: ',''))}</td><td>${i%2?'↑ Increase':'↓ Decrease'}</td><td>${src}</td></tr>`).join('')}</tbody></table></div>`:'<p class="quiet">No pricing changes this week.</p>'}</section>
    <section id="topics"><h2>Topic deep dives</h2>${deep.map(t=>`<h3>${TOPICS[t]}</h3><p>Placeholder analysis of ${byTopic[t].length} updates in this topic, connecting ${byTopic[t].map(u=>coById[u.co].name).join(', ')} and explaining what the moves have in common. ${src}</p>`).join('')}<p class="quiet">Quiet this week: ${quiet.map(t=>TOPICS[t]).join(', ')}.</p></section>
    <section id="trends"><h2>Trends</h2><ul><li>Placeholder trend seen at 3 companies, with a one-sentence explanation of the pattern. ${src}</li><li>Placeholder trend seen at 2 companies. ${src}</li></ul></section>
-   <section id="incumbents"><h2>What this means for incumbent banks</h2><p>Placeholder analysis: two or three paragraphs on what this week's moves imply for the digital platforms of traditional retail banks, and which responses would be worth considering. Every point links back to the updates it is based on.</p></section>
    <section id="appendix"><h2>Appendix: all updates</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Company</th><th>Type</th><th>Update</th><th></th></tr></thead><tbody>${wk.map(u=>`<tr><td>${fmt(u.date)}</td><td>${coById[u.co].name}</td><td>${badge(u.type)}</td><td>${esc(u.title)}</td><td>${src}</td></tr>`).join('')}</tbody></table></div></section>
    <p class="disc">Generated automatically by Fintech Radar. Fintech Radar is an independent personal project. It isn't affiliated with or endorsed by any company it monitors. All information comes from public sources; summaries are AI-generated and may contain errors. Always check the linked source.</p>
    <div class="repnav">${n>1?`<a href="#/report/${n-1}">‹ Weekly Report #${n-1}</a>`:'<span></span>'}${n<4?`<a href="#/report/${n+1}">Weekly Report #${n+1} ›</a>`:'<span></span>'}</div>

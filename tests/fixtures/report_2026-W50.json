@@ -40,14 +40,6 @@
         ],
         "company_count": 2
       }
-    ],
-    "incumbent_implications": [
-      {
-        "text": "Sample implication.",
-        "update_ids": [
-          "traderepublic-2026-12-10-54db12"
-        ]
-      }
     ]
   },
   "model": "gemini-flash-latest",

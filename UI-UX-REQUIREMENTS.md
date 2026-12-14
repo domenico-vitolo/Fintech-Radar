@@ -58,7 +58,7 @@ Validated by the mockup reviewed on 13 Dec 2026. Top to bottom:
 
 ### 3.3 Report reading view (Report #N)
 - **Header:** "Fintech Radar – Weekly Report #N" · period · published date · **Download PDF** button · "‹ Previous / Next ›" report links.
-- **Layout (desktop ≥ 1024px):** sticky **table of contents** on the left (8 sections, PRD §8; current section highlighted on scroll); reading column on the right, **max 68 characters wide**.
+- **Layout (desktop ≥ 1024px):** sticky **table of contents** on the left (7 sections, PRD §8; current section highlighted on scroll); reading column on the right, **max 68 characters wide**.
 - **Layout (phone/tablet):** collapsible **"Contents"** menu at the top; single column.
 - **Body text** in serif (§4.2). Headings, tables, numbers and labels in sans.
 - **Metrics section:** key figures as large numbers (tile style, as on Overview), then compact tables.

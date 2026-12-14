@@ -33,10 +33,6 @@ checked) and return ONE JSON object that follows the given schema.
   companies cutting fees or entering the same market). Each trend cites ids from at least two
   different companies. Empty list if there is no such theme: one company doing several things
   is not a trend.
-- `incumbent_implications`: 1–3 short paragraphs on what the week means for a traditional bank's
-  digital platform (e.g. which customer expectations are being set, where pricing pressure
-  builds, which journeys competitors are improving). Write them as considerations ("Banks may
-  need to …"), not as facts. Each cites the records it builds on.
 
 # Input
 
