@@ -187,6 +187,12 @@ def test_parse_listing_without_year_and_default_pattern():
                          None, today=TODAY)[0].url == "https://s.com/news/b"
 
 
+def test_generic_link_text_falls_back_to_slug():
+    md = "12.11.2026\n\nRaisin launcht X\n\n[Zur Mitteilung](/de-de/presse/raisin-launcht-kinderdepots/)"
+    [item] = parse_listing(md, "https://www.raisin.com/de-de/presse/", r"/presse/[a-z-]+/$", "before", TODAY)
+    assert (item.title, item.date) == ("Raisin launcht kinderdepots", date(2026, 11, 12))
+
+
 def test_pick_title():
     assert pick_title("Big launch | Klarna International", "x") == "Big launch"
     assert pick_title("PR_Paris_EN.pdf", "Office in Paris") == "Office in Paris"

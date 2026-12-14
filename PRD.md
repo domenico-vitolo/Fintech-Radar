@@ -89,7 +89,7 @@ Once the Definition of Done (§13) is met, the scope is **frozen**. The only cha
 | Digital platform | Wise | UK | 🇦🇹 Austria |
 | Digital platform | Klarna | SE | 🇦🇹 Austria |
 | Digital platform | PayPal | US | 🇦🇹 Austria |
-| Digital platform | Curve | UK | 🇦🇹 Austria |
+| Digital platform | Raisin | DE | 🇦🇹 Austria |
 
 Before launch, the build step checks the availability and home-country values against official sources and corrects them where needed.
 

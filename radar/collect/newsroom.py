@@ -36,6 +36,10 @@ _LINK_END = re.compile(r"\]\(\s*(https?://[^)\s]+|/[^)\s]*)(?:\s+\"[^\"]*\")?\s*
 _IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 _HEADING_SPLIT = re.compile(r"#{2,6}\s+")
 ARTICLE_TOP_CHARS = 1500
+GENERIC_LINK_TEXT = {
+    "", "featured", "more", "read more", "see more", "read article", "read release", "learn more",
+    "mehr", "mehr erfahren", "weiterlesen", "zur mitteilung", "zum artikel",
+}
 
 
 @dataclass
@@ -140,14 +144,26 @@ def parse_listing(md: str, base_url: str, article_pattern: str | None, date_posi
             nxt = next((n.start for n in links[idx + 1 :] if n.url != link.url), len(md))
             day = _between(link.end, nxt, nearest_first=False)
         title = clean_title(link.text, today)
+        if title.lower() in GENERIC_LINK_TEXT:
+            title = ""
         item = items.get(link.url)
         if item is None:
             items[link.url] = ListingItem(link.url, title, day)
         else:
-            if len(title) > len(item.title) and title.lower() not in {"see more", "read more", "more"}:
+            if len(title) > len(item.title):
                 item.title = title
             item.date = item.date or day
+    for item in items.values():
+        item.title = item.title or slug_title(item.url)
     return list(items.values())
+
+
+def slug_title(url: str) -> str:
+    """Fallback headline from the URL's last path part: ``raisin-launcht-x/`` → "Raisin launcht x"."""
+    slug = url.rstrip("/").rsplit("/", 1)[-1].split("?")[0]
+    slug = re.sub(r"\.(pdf|html?|aspx)$", "", slug, flags=re.I)
+    words = re.sub(r"^\d+[-_]", "", slug).replace("_", " ").replace("-", " ").strip()
+    return words[:1].upper() + words[1:]
 
 
 def pick_title(page_title: str, listing_title: str) -> str:

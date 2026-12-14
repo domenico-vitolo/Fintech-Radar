@@ -212,15 +212,19 @@
     rss_url: 'https://newsroom.paypal-corp.com/news?pagetemplate=rss'
     app_store_id: 283646709
 
-- id: curve
-  name: Curve
+# Replaced Curve on 14 Dec 2026 (Curve's news stopped after the Lloyds acquisition).
+# Raisin's Austrian press page is stale (newest 2025), so the German one is read: same group-wide releases.
+- id: raisin
+  name: Raisin
   category: platform
-  home_country: "UK"
+  home_country: "DE"
   availability: AT
-  why_monitored: "Card aggregation"
+  why_monitored: "Savings and investing marketplace"
   sources:
     newsroom:
-      listing_url: https://www.curve.com/blog/category/press/
-      fetch: rss
-    rss_url: 'https://www.curve.com/blog/rss.xml'
-    app_store_id: 1049397112
+      listing_url: https://www.raisin.com/de-de/presse/
+      fetch: http
+      article_pattern: 'raisin\.com/de-de/presse/[a-z0-9-]+/$'
+      date_position: before
+    rss_url: null
+    app_store_id: 1515520813
