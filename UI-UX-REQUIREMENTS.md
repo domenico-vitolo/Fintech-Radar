@@ -178,7 +178,7 @@ Label (13px secondary) → number (30px tabular; 26px on phone) → context line
 
 ### 5.5 Filter controls
 - **Filter bar** (§3.1 #3): Period, types and the Austria toggle are one click away; toggles use `aria-pressed`.
-- **"Filters (n)"** opens a **filter sheet** (native `<dialog>`, so focus is trapped and Escape closes it; focus returns to the button): a drawer on the right on desktop, a **bottom sheet** on phone. Groups: Type, Category, Market, Topic, Company (with a search field). Each change applies at once; footer **"Clear all"** and **"Show N updates"** (closes the sheet). Clicking the backdrop closes it.
+- **"Filters (n)"** opens a **filter sheet** (native `<dialog>`, so focus is trapped and Escape closes it; focus returns to the button): a **centred window** on desktop and tablet (up to 760px wide, options in four columns, so most of it fits without scrolling), a **bottom sheet** on phone. Groups: Type, Category, Market, Topic, Company (with a search field). Each change applies at once; footer **"Clear all"** and **"Show N updates"** (closes the sheet). Clicking the backdrop closes it.
 - Active filters (other than period) appear as removable chips above the feed.
 - Changing filters updates the URL without reloading the page; back/forward restores them.
 
