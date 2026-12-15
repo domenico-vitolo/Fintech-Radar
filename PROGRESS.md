@@ -4,6 +4,18 @@ Updated at the end of every milestone (see [IMPLEMENTATION-PLAN.md](IMPLEMENTATI
 
 ---
 
+## Overview redesign (15 Dec 2026): built, awaiting owner check
+- **Why:** design review at 375 / 1024 / 1440 px (UI-UX §14): muted text on grey tiles failed AA (4.40:1), hidden H1 and skipped heading levels, 21–36 px tap targets, AI violet too close to launch blue, the feed 2.5 screens down on phones, a one-bar AI chart, the 🇦🇹 emoji shown as "AT" on Windows. Mockup: `mockup/overview-v2.html`.
+- **Built:**
+  - `templates/index.html.j2`: lead with a visible H1 ("4 customer-facing changes this week, from 3 of the 16 fintechs we watch"), Report + PDF buttons, stat row, and the "What the agent read this week" panel (checked → dropped by reason → kept, run status). Data from `site.lead_numbers()` (same definitions as `metrics.py`); `meta.json` gains `reports` (week → number) for the feed's week links.
+  - `web/app.js` rewritten: sticky filter bar (Filters (n), period, type toggles, Austria), filter sheet as a native `<dialog>` (drawer on desktop, bottom sheet on phone; every group incl. company search; Clear all / Show N updates), removable active-filter chips, feed grouped by week with report links, full summaries, HTML/CSS stacked weekly chart with table toggle, "Activity by company" grid (company names filter the page). No inline styles (CSP): bar heights set through the CSSOM.
+  - `web/styles.css`: new tokens (`--text-muted #5F6672`, AI `#BE185D`), 6/4 px radius, Overview layout, 44 px targets; report tiles white with a hairline. About moved into the tabs; "Source code ↗" in the top bar and phone menu.
+  - Chart.js removed (`web/vendor/chart.umd.min.js`), UI-UX §3.1, §4, §5.3–5.6, §6, §7, §12 and TDD updated.
+  - `prompts/extract.md`: titles in sentence case (stored titles keep their old case until re-extracted).
+- **Checked** in the browser at 375 and 1440 px: Filters opens the sheet, checkbox changes apply and update the URL (`?market=AT` → 14 updates), company search, Show N updates closes, chip ✕ removes a filter, period + type toggles, empty state + Clear filters, View as table, company links in the grid, phone menu; no horizontal scroll.
+- **Tests:** 212 passing, `ruff check radar tests` clean.
+- **Owner to do:** look at the Overview on phone and laptop; README screenshots in `docs/screenshots/` still show the old design.
+
 ## Milestone 8: README and launch (15 Dec 2026): built, awaiting owner check and the first Monday run
 - **Built:**
   - `README.md`: problem and hypothesis, how it works (pipeline diagram + 5 steps), the 16 companies, sources, cost (€0), quality control (owner review checklist from M7, validator, tests), limitations (weekly only, no help centers, no Google Play, only what companies publish, AI can be wrong, no App Store backfill), run-it-yourself commands, disclaimer verbatim (UI-UX §11). Screenshots in `docs/screenshots/` (overview 1440 px, Report #1 1440 px, overview phone 390 px), taken with Playwright from the locally built site.

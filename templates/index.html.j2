@@ -1,33 +1,80 @@
-{#- Overview (UI-UX §3.1). Intro and run status are static; tiles, filters, charts and feed are
-    rendered by assets/app.js from data/updates.json + data/meta.json (skeletons until then). -#}
+{#- Overview (UI-UX §3.1). The lead (this week's answer, what the agent read, run status) is static
+    and covers all companies; the filter bar, feed and side charts are rendered by assets/app.js from
+    data/updates.json + data/meta.json and follow the filters (skeletons until then). -#}
 {% extends "base.html.j2" %}
 {% block main %}
-<section class="intro" aria-labelledby="h1">
-  <h1 id="h1" class="sr">Overview</h1>
-  <p>{{ site.description }}</p>
-  <div class="introrow">
-    {% if latest %}<a class="btn primary" href="reports/{{ latest.doc.week }}.html">Read the latest report <i data-lucide="arrow-right" aria-hidden="true"></i></a>{% endif %}
-    {% if status %}
-      {% if status.stale_from %}
-      <span class="meta warn"><i data-lucide="triangle-alert" aria-hidden="true"></i>Last run incomplete. Showing data from {{ status.stale_from }}.</span>
-      {% elif status.not_checked %}
-      <span class="meta warn"><i data-lucide="triangle-alert" aria-hidden="true"></i>Last run incomplete: <button type="button" id="ncbtn" aria-expanded="false" aria-controls="ncdetail" title="Not checked: {{ status.not_checked | join(', ') }}">{{ status.not_checked | length }} {{ "company" if status.not_checked | length == 1 else "companies" }} not checked</button></span>
-      <span class="meta"><i data-lucide="clock" aria-hidden="true"></i>Last run {{ status.last_run | run_time }} · next run {{ status.next_run }}</span>
-      {% else %}
-      <span class="meta"><i data-lucide="clock" aria-hidden="true"></i>Last run {{ status.last_run | run_time }} · next run {{ status.next_run }}</span>
-      {% endif %}
+<section class="ov-lead" aria-labelledby="h1">
+  <div class="leadmain">
+    {% if lead %}
+    <p class="eyebrow"><span class="pill"><span class="dot" aria-hidden="true"></span>Latest week</span><span class="num">{{ lead.week_long }}</span></p>
+    {% if lead.kept %}
+    <h1 id="h1"><em class="num">{{ lead.kept }}</em> customer-facing change{{ "s" if lead.kept != 1 }} this week, from {{ lead.active }} of the {{ lead.monitored }} fintechs we watch</h1>
+    {% else %}
+    <h1 id="h1">No customer-facing changes this week at the {{ lead.monitored }} fintechs we watch</h1>
+    {% endif %}
+    {% else %}
+    <h1 id="h1">What European fintechs changed for their customers, every week</h1>
+    {% endif %}
+    <p class="lede">An AI agent reads the newsrooms and App Store notes of {{ lead.monitored if lead else 16 }} European neobanks, neo-brokers and payment platforms every Monday, drops the noise, and links every update to its source.</p>
+    {% if latest %}
+    <div class="acts">
+      <a class="btn primary" href="reports/{{ latest.doc.week }}.html">Read Weekly Report #{{ latest.doc.number }} <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      {% if latest.pdf %}<a class="btn" href="reports/{{ latest.doc.week }}.pdf" download="fintech-radar-report-{{ latest.doc.number }}-{{ latest.doc.week }}.pdf"><i data-lucide="file-down" aria-hidden="true"></i>Download PDF</a>{% endif %}
+    </div>
+    {% endif %}
+    {% if lead %}
+    <dl class="stats">
+      <div class="stat"><dt>Updates this week</dt><dd><span class="big num">{{ lead.kept }}</span><span class="ctx{% if lead.delta and lead.delta > 0 %} up{% endif %}">{% if lead.delta is none %}first week tracked{% else %}{{ '%+d' % lead.delta }} vs {{ lead.prev_short }}{% endif %}</span></dd></div>
+      <div class="stat"><dt>AI features</dt><dd><span class="big num">{{ lead.ai_week }}</span><span class="ctx">{{ lead.ai_total }} since {{ lead.since_short }}</span></dd></div>
+      <div class="stat"><dt>Pricing changes</dt><dd><span class="big num">{{ lead.pricing }}</span><span class="ctx">this week</span></dd></div>
+      <div class="stat"><dt>Companies active</dt><dd><span class="big num">{{ lead.active }}<span class="of"> / {{ lead.monitored }}</span></span><span class="ctx">active this week</span></dd></div>
+    </dl>
     {% endif %}
   </div>
-  {% if status and status.not_checked and not status.stale_from %}<p class="statusdetail" id="ncdetail" hidden>Not checked in the last run: {{ status.not_checked | join(", ") }}.</p>{% endif %}
+
+  <aside class="panel funnel" aria-labelledby="fl-h">
+    <h2 id="fl-h">What the agent read this week</h2>
+    {% if lead %}
+    <p class="sub">Every item is kept or dropped with a reason.</p>
+    <div class="fflow">
+      <span class="ic" aria-hidden="true"><i data-lucide="inbox"></i></span>
+      <p class="node"><b class="num">{{ lead.checked }}</b> item{{ "s" if lead.checked != 1 }} from newsrooms, RSS and the App Store</p>
+      <span class="rail" aria-hidden="true"><span></span></span><span></span>
+      <span class="ic" aria-hidden="true"><i data-lucide="filter"></i></span>
+      <div>
+        <p class="node"><b class="num">{{ lead.dropped }}</b> dropped as noise{% if lead.reasons %}<span class="sr">: {% for l, n in lead.reasons %}{{ n }} {{ l }}{{ ", " if not loop.last }}{% endfor %}</span>{% endif %}</p>
+        {% if lead.reasons %}<ul class="drops" aria-hidden="true">{% for l, n in lead.reasons %}<li><span>{{ l | capitalize }}</span><span class="num">{{ n }}</span></li>{% endfor %}</ul>{% endif %}
+      </div>
+      <span class="rail" aria-hidden="true"><span></span></span><span></span>
+      <span class="ic keep" aria-hidden="true"><i data-lucide="check"></i></span>
+      <div>
+        <p class="node"><b class="num">{{ lead.kept }}</b> kept, each with its source</p>
+        {% if lead.checked %}<p class="units" aria-hidden="true">{% for i in range(lead.checked) %}<i{% if i < lead.kept %} class="k"{% endif %}></i>{% endfor %}</p>{% endif %}
+      </div>
+    </div>
+    {% else %}
+    <p class="sub">The first weekly run fills this panel.</p>
+    {% endif %}
+    {% if status %}
+    <div class="runline">
+      {% if status.stale_from %}
+      <p class="warn"><i data-lucide="triangle-alert" aria-hidden="true"></i><span>Last run incomplete. Showing data from {{ status.stale_from }}.</span></p>
+      {% elif status.not_checked %}
+      <p class="warn"><i data-lucide="triangle-alert" aria-hidden="true"></i><span>Last run incomplete: <button type="button" id="ncbtn" aria-expanded="false" aria-controls="ncdetail">{{ status.not_checked | length }} {{ "company" if status.not_checked | length == 1 else "companies" }} not checked</button></span></p>
+      <p class="statusdetail" id="ncdetail" hidden>Not checked in the last run: {{ status.not_checked | join(", ") }}.</p>
+      {% endif %}
+      <p><i data-lucide="clock" aria-hidden="true"></i><span>{% if not status.not_checked and not status.stale_from %}All {{ lead.monitored if lead else 16 }} companies checked · {% endif %}Last run {{ status.last_run | run_time }} · next run {{ status.next_run }}</span></p>
+    </div>
+    {% endif %}
+  </aside>
 </section>
+
 <div id="dash" aria-busy="true">
-  <div class="tiles"><div class="skel tile"></div><div class="skel tile"></div><div class="skel tile"></div><div class="skel tile"></div></div>
-  <div class="charts"><div class="skel chart"></div><div class="skel chart"></div></div>
-  <div class="skel card"></div><div class="skel card"></div><div class="skel card"></div>
+  <div class="skel fbarskel"></div>
+  <div class="body"><div><div class="skel card"></div><div class="skel card"></div><div class="skel card"></div></div><div class="side"><div class="skel chart"></div></div></div>
 </div>
-<noscript><p>The Overview needs JavaScript. The <a href="reports/index.html">reports</a> work without it.</p></noscript>
+<noscript><p>The update feed needs JavaScript. The <a href="reports/index.html">reports</a> work without it.</p></noscript>
 {% endblock %}
 {% block scripts %}
-<script src="assets/vendor/chart.umd.min.js" defer></script>
 <script src="assets/app.js" defer></script>
 {% endblock %}

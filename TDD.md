@@ -59,7 +59,7 @@ This document defines **how Fintech Radar is built**: architecture, components, 
 | Fuzzy matching | `rapidfuzz` | Cheap duplicate detection across sources |
 | Templates | `jinja2` | Report HTML and static pages |
 | PDF | **Playwright (Chromium)** `page.pdf()` | Same HTML as the web report; supports print CSS, headers/footers, working links |
-| Front end | **Vanilla HTML/CSS/JS**, Chart.js 4, Lucide icons, all vendored | No build step; the approved mockup becomes the production front end |
+| Front end | **Vanilla HTML/CSS/JS** (charts in plain HTML/CSS since 15 Dec 2026), Lucide icons, vendored | No build step; the approved mockup becomes the production front end |
 | Scheduler / CI | **GitHub Actions** | Free, cron + manual trigger, secrets |
 | Hosting | **GitHub Pages** via `actions/deploy-pages` | Free, public, deploys from the workflow |
 | Storage | **JSON files in `data/`**, committed by the workflow | Versioned history, no database, inspectable in the repo |
@@ -436,4 +436,4 @@ Keys are read from environment variables only and never logged; `httpx` request 
 | GitHub cron delays (can start minutes late under load) | Irrelevant for a weekly report; status line shows actual run time |
 
 ## 17. Appendix: dependency list (initial)
-`google-genai`, `httpx`, `tenacity`, `feedparser`, `pydantic>=2`, `pyyaml`, `jinja2`, `rapidfuzz`, `python-dateutil`, `playwright`, `pytest`, `ruff`. Front end: Chart.js 4.4, Lucide 0.460, Inter and Source Serif 4 (woff2), all vendored. Exact versions pinned at milestone 1.
+`google-genai`, `httpx`, `tenacity`, `feedparser`, `pydantic>=2`, `pyyaml`, `jinja2`, `rapidfuzz`, `python-dateutil`, `playwright`, `pytest`, `ruff`. Front end: Lucide 0.460, Inter and Source Serif 4 (woff2), all vendored. Exact versions pinned at milestone 1.

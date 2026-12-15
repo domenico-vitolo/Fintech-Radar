@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview (design review mockup v2) · Fintech Radar</title>
+<meta name="description" content="What 16 European neobanks, neo-brokers and fintech platforms changed for their customers this week, checked by an AI agent every Monday.">
+<link rel="icon" href="../web/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/fonts.css">
+<style>
+/* ------------------------------------------------------------------
+   Design review mockup v2 (15 Dec 2026). Changes vs. UI-UX v1 are
+   marked "CHANGE" in comments. Data: real W47–W50 updates.
+   ------------------------------------------------------------------ */
+:root{
+  --bg:#FAFAF9;--surface:#FFFFFF;--surface-muted:#F4F4F5;
+  --text:#111827;--text-secondary:#4B5563;--text-muted:#5F6672; /* CHANGE: was #6B7280 (4.40:1 on #F4F4F5) */
+  --border:#E5E7EB;--border-strong:#D1D5DB;
+  --accent:#0F766E;--accent-hover:#115E59;--accent-tint:#F0FDFA;--warning:#B45309;
+  --t-launch:#1D4ED8;--t-launch-bg:#EFF6FF;
+  --t-ai:#BE185D;--t-ai-bg:#FDF2F8;          /* CHANGE: was violet #6D28D9, too close to launch blue in stacked bars */
+  --t-price:#B45309;--t-price-bg:#FFFBEB;
+  --t-ux:#15803D;--t-ux-bg:#F0FDF4;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:6px;--r-sm:4px;                       /* CHANGE: 8/6 -> 6/4, a sharper data-tool shape */
+  --head:60px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 72px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--sans);font-feature-settings:'cv11'}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+svg.lucide{width:18px;height:18px;stroke-width:1.75;flex:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--surface);padding:10px 14px;border:2px solid var(--accent);border-radius:var(--r)}
+.skip:focus{left:16px}
+
+/* ---------- top bar ---------- */
+header.top{position:sticky;top:0;z-index:40;height:var(--head);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topin{display:flex;align-items:center;gap:28px;height:100%}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;color:var(--text);text-decoration:none;min-height:44px}
+.brand svg{color:var(--accent);width:22px;height:22px}
+nav.tabs{display:flex;gap:4px;height:100%}
+nav.tabs a{display:flex;align-items:center;padding:0 12px;color:var(--text-secondary);font-size:15px;font-weight:500;text-decoration:none;border-bottom:2px solid transparent;transition:color .15s ease-out}
+nav.tabs a:hover{color:var(--text)}
+nav.tabs a[aria-current=page]{color:var(--accent);border-bottom-color:var(--accent)}
+.toplinks{margin-left:auto;display:flex;gap:4px}
+.toplinks a{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;font-size:15px;font-weight:500;color:var(--text-secondary);text-decoration:none}
+.toplinks a:hover{color:var(--text)}
+.btn.menubtn{display:none}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font:500 15px var(--sans);text-decoration:none;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out,transform .1s ease-out}
+.btn:hover{border-color:#9CA3AF;color:var(--text)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
+.btn .lucide{transition:transform .15s ease-out}
+.btn:hover .lucide-arrow-right{transform:translateX(2px)}
+.btn.icon{width:44px;padding:0}
+
+/* ---------- 1 · lead: the answer first ---------- CHANGE: visible H1 with this week's number */
+.lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;padding:48px 0 40px;align-items:start}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;font-weight:500;color:var(--text-secondary);margin-bottom:12px}
+.eyebrow .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:var(--accent-tint);color:var(--accent-hover);font-size:13px}
+.eyebrow .pill i{width:7px;height:7px;border-radius:50%;background:var(--t-ux)}
+.lead h1{font-size:40px;line-height:1.12;font-weight:600;letter-spacing:-.022em;max-width:22ch}
+.lead h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:17px;color:var(--text-secondary);max-width:56ch;margin:16px 0 24px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+/* stat strip: CHANGE from 4 grey tiles to one hairline row on white (contrast fix, less chrome) */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat{padding:16px 16px 16px 0}
+.stat+.stat{padding-left:16px;border-left:1px solid var(--border)}
+.stat dt{font-size:13px;color:var(--text-secondary)}
+.stat dd{margin:2px 0 0}
+.stat .big{display:block;font-size:30px;line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums}
+.stat .ctx{display:block;font-size:13px;color:var(--text-muted)}
+.stat .up{color:var(--t-ux)}
+
+/* funnel panel: the agent's work, from the run log (one input, one processor, lanes) */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px}
+.panel h2{font-size:16px;line-height:1.3;font-weight:600}
+.panel .sub{font-size:14px;color:var(--text-secondary);margin-top:4px}
+.flow{display:grid;grid-template-columns:auto 1fr;gap:0 14px;margin-top:20px}
+.node{display:flex;align-items:center;gap:10px;font-size:15px;min-height:40px}
+.node b{font-size:20px;font-variant-numeric:tabular-nums;min-width:2ch}
+.node .ic{width:32px;height:32px;border-radius:var(--r-sm);display:grid;place-items:center;background:var(--surface-muted);color:var(--text-secondary)}
+.node.keep .ic{background:var(--accent-tint);color:var(--accent)}
+.rail{grid-row:span 1;width:32px;display:flex;justify-content:center}
+.rail span{width:2px;height:20px;background:var(--border-strong);position:relative;overflow:hidden}
+.rail span::after{content:"";position:absolute;left:0;top:-8px;width:2px;height:8px;background:var(--accent);animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{0%{top:-8px}60%,100%{top:20px}}
+.units{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 0}
+.units i{width:14px;height:14px;border-radius:2px;background:#D4D4D8}
+.units i.k{background:var(--accent)}
+.drops{list-style:none;margin:10px 0 0;padding:0;font-size:14px;color:var(--text-secondary);display:grid;gap:2px}
+.drops li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--border-strong);padding:3px 0}
+.drops li span:last-child{font-variant-numeric:tabular-nums;color:var(--text)}
+.runline{display:flex;align-items:flex-start;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--border);font-size:14px;color:var(--text-secondary)}
+.runline .lucide{width:16px;height:16px;margin-top:3px;color:var(--text-muted)}
+
+/* ---------- 2 · filter bar: CHANGE sticky, directly above the feed ---------- */
+.fbar{position:sticky;top:var(--head);z-index:30;background:rgba(250,250,249,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);margin:0 -32px;padding:10px 32px}
+.fbarin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
+.fbarin::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font:500 14px var(--sans);cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out,border-color .15s ease-out}
+.chip:hover{border-color:#9CA3AF}
+.chip .lucide{width:16px;height:16px}
+.chip[aria-pressed=true]{background:var(--accent-tint);border-color:var(--accent);color:var(--accent-hover)}
+.chip.t-launch .lucide{color:var(--t-launch)}.chip.t-ai .lucide{color:var(--t-ai)}.chip.t-price .lucide{color:var(--t-price)}.chip.t-ux .lucide{color:var(--t-ux)}
+.sep{width:1px;height:24px;background:var(--border-strong);flex:none;margin:0 4px}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);padding:2px;flex:none}
+.seg button{min-height:34px;padding:0 12px;border:0;border-radius:999px;background:none;font:500 14px var(--sans);color:var(--text-secondary);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--text);color:#fff}
+.fcount{display:inline-flex;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;align-items:center;justify-content:center}
+
+/* ---------- 3 · body: feed + sticky side rail ---------- CHANGE: feed first, charts beside it */
+.body{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;padding:28px 0 64px;align-items:start}
+.feedhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.feedhead h2{font-size:24px;line-height:1.25;font-weight:600}
+.result{font-size:14px;color:var(--text-secondary)}
+.result button{background:none;border:0;padding:0 4px;min-height:44px;font:500 14px var(--sans);color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.week{margin-top:20px}
+.week h3{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:600;color:var(--text);padding:8px 0;border-bottom:1px solid var(--text)}
+.week h3 span{font-weight:400;color:var(--text-secondary)}
+.week h3 a{margin:-12px 0 -12px auto;display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:14px}
+.cards{list-style:none;margin:0;padding:0}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 20px;padding:20px 0;border-bottom:1px solid var(--border)}
+.card .date{font-size:14px;color:var(--text-secondary);font-variant-numeric:tabular-nums;padding-top:2px}
+.card .d2{display:none;font-weight:400;color:var(--text-secondary)}
+.card .co{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h4{font-size:17px;line-height:1.35;font-weight:600;margin:4px 0 6px}
+.card .sum{font-size:15px;line-height:1.55;color:var(--text-secondary);max-width:68ch}  /* CHANGE: no 2-line clamp; the key fact is often at the end */
+.card .foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:var(--r-sm);font-size:12px;font-weight:500;line-height:1.5}
+.badge .lucide{width:14px;height:14px}
+.b-launch{color:var(--t-launch);background:var(--t-launch-bg)}.b-ai{color:var(--t-ai);background:var(--t-ai-bg)}.b-price{color:var(--t-price);background:var(--t-price-bg)}.b-ux{color:var(--t-ux);background:var(--t-ux-bg)}
+.topic{padding:2px 8px;border-radius:var(--r-sm);background:var(--surface-muted);color:var(--text-secondary);font-size:12px;font-weight:500}
+.mkt{padding:1px 7px;border-radius:var(--r-sm);border:1px solid var(--border-strong);color:var(--text-secondary);font-size:12px;font-weight:500} /* CHANGE: no flag emoji (renders as "AT" on Windows) */
+.src{margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 2px;font-size:14px;font-weight:500;text-decoration:none}
+.src:hover{text-decoration:underline}
+.src .lucide{width:15px;height:15px}
+.empty{padding:40px 0;text-align:center;color:var(--text-secondary)}
+.empty .btn{margin-top:12px}
+
+/* side rail */
+.side{display:grid;gap:16px} /* not sticky: taller than a 900px screen */
+.side .panel{padding:20px}
+.side h2{font-size:16px}
+.side .sub{font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;margin:12px 0 0;padding:0;font-size:12px;color:var(--text-secondary)}
+.legend li{display:flex;align-items:center;gap:5px}
+.legend .sw{width:10px;height:10px;border-radius:2px}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;height:150px;margin-top:16px;border-bottom:1px solid var(--border-strong)}
+.bar{display:flex;flex-direction:column-reverse;justify-content:flex-start;height:100%;position:relative}
+.bar .seg2{width:100%;transition:opacity .15s ease-out}
+.bar .tot{position:absolute;left:0;right:0;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar.now .seg2{outline:0}
+.xl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px;font-size:12px;color:var(--text-secondary);text-align:center;line-height:1.3}
+.xl b{display:block;color:var(--text);font-weight:600}
+.tbtn{background:none;border:0;padding:0;min-height:44px;font:500 14px var(--sans);color:var(--accent);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tbtn:hover{text-decoration:underline;text-underline-offset:3px}
+table.dt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin-top:4px}
+table.dt th,table.dt td{padding:6px 4px;border-bottom:1px solid var(--border);text-align:right}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt thead th{font-weight:600;color:var(--text-secondary);background:var(--surface-muted)}
+
+/* activity grid: CHANGE replaces "AI features by company" (1 bar) with all 16 companies x 4 weeks */
+.grid16{width:100%;border-collapse:separate;border-spacing:3px;margin-top:10px;font-size:13px}
+.grid16 th{font-weight:500;color:var(--text-secondary);font-size:12px;text-align:center}
+.grid16 th[scope=row]{text-align:left;font-size:13px;color:var(--text);font-weight:500;white-space:nowrap;padding-right:6px}
+.grid16 td{height:24px;text-align:center;border-radius:3px;font-variant-numeric:tabular-nums;font-size:12px;font-weight:600}
+.grid16 td.z{background:#F4F4F5;color:#A1A1AA;font-weight:400}
+.grid16 td.l1{background:#CCFBF1;color:#115E59}
+.grid16 td.l2{background:#5EEAD4;color:#134E4A}
+.grid16 td.l3{background:#0F766E;color:#fff}
+.grid16 tr.cat th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding-top:8px;color:var(--text-muted)}
+.grid16 a{color:inherit;text-decoration:none}
+.grid16 a:hover{text-decoration:underline}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--border);background:var(--surface);font-size:14px;color:var(--text-secondary)}
+footer .wrap{display:grid;gap:8px;padding-top:24px;padding-bottom:32px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1023px){
+  .lead{grid-template-columns:1fr;gap:32px}
+  .body{grid-template-columns:1fr}
+  .side{position:static;grid-template-columns:1fr 1fr}
+}
+@media (max-width:767px){
+  .wrap{padding:0 16px}
+  .fbar{margin:0 -16px;padding:8px 16px}
+  nav.tabs,.toplinks{display:none}
+  .btn.menubtn{display:inline-flex;margin-left:auto}
+  .lead{padding:24px 0 28px;gap:24px}
+  .lead h1{font-size:30px;line-height:1.15}
+  .lede{font-size:16px;margin:12px 0 20px}
+  .acts .btn{flex:1 1 100%}
+  .stats{grid-template-columns:1fr 1fr;margin-top:24px}
+  .stat{padding:12px 12px 12px 0}
+  .stat+.stat{padding-left:12px}
+  .stat:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--border)}
+  .stat:nth-child(4){border-top:1px solid var(--border)}
+  .stat .big{font-size:26px}
+  .panel{padding:18px}
+  .side{grid-template-columns:1fr}
+  .card{grid-template-columns:1fr;padding:18px 0}
+  .card .date{display:none}
+  .card .d2{display:inline}
+  .drops,.panel .sub{display:none}
+  .rail span{height:10px}
+  .flow{margin-top:12px;gap:6px 12px}
+  .fbarin{flex-wrap:nowrap;mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .card .src{min-height:44px}
+  .chip{min-height:44px}
+  .seg button{min-height:40px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#" aria-label="Fintech Radar, Overview"><i data-lucide="radar" aria-hidden="true"></i>Fintech Radar</a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#" aria-current="page">Overview</a>
+      <a href="#">Reports</a>
+      <a href="#">Companies</a>
+      <a href="#">About</a>
+    </nav>
+    <div class="toplinks"><a href="#">Source code ↗</a></div>
+    <button class="btn icon menubtn" type="button" aria-expanded="false" aria-label="Open menu"><i data-lucide="menu" aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="wrap">
+
+  <!-- 1 · Lead: this week's answer, the agent's work, the run status -->
+  <section class="lead" aria-labelledby="h1">
+    <div>
+      <p class="eyebrow"><span class="pill"><i aria-hidden="true"></i>Latest week</span><span class="num">W50 · 7–13 Dec 2026</span></p>
+      <h1 id="h1"><em class="num">4</em> customer-facing changes this week, from 3 of the 16 fintechs we watch</h1>
+      <p class="lede">An AI agent reads the newsrooms and App Store notes of 16 European neobanks, neo-brokers and payment platforms every Monday, drops the noise, and links every update to its source.</p>
+      <div class="acts">
+        <a class="btn primary" href="#">Read Weekly Report #4 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        <a class="btn" href="#"><i data-lucide="file-down" aria-hidden="true"></i>Download PDF</a>
+      </div>
+      <dl class="stats">
+        <div class="stat"><dt>Updates this week</dt><dd><span class="big">4</span><span class="ctx up">+2 vs W49</span></dd></div>
+        <div class="stat"><dt>AI features</dt><dd><span class="big">0</span><span class="ctx">2 since W47</span></dd></div>
+        <div class="stat"><dt>Pricing changes</dt><dd><span class="big">0</span><span class="ctx">this week</span></dd></div>
+        <div class="stat"><dt>Companies active</dt><dd><span class="big">3<span style="font-size:18px;color:var(--text-muted);font-weight:500"> / 16</span></span><span class="ctx">all 16 checked</span></dd></div>
+      </dl>
+    </div>
+
+    <aside class="panel" aria-labelledby="fl-h">
+      <h2 id="fl-h">What the agent read this week</h2>
+      <p class="sub">Every item is kept or dropped with a reason.</p>
+      <div class="flow">
+        <div class="node"><span class="ic"><i data-lucide="inbox" aria-hidden="true"></i></span></div>
+        <div class="node"><b>17</b> items from newsrooms, RSS and the App Store</div>
+        <div class="rail" aria-hidden="true"><span></span></div><div></div>
+        <div class="node"><span class="ic"><i data-lucide="filter" aria-hidden="true"></i></span></div>
+        <div>
+          <div class="node"><b>13</b> dropped as noise<span class="sr">: 7 bug fixes only, 3 partnerships with no customer impact, 2 marketing, 1 not customer-facing</span></div>
+          <ul class="drops" aria-hidden="true">
+            <li><span>Bug fixes only</span><span>7</span></li>
+            <li><span>Partnership, no customer impact</span><span>3</span></li>
+            <li><span>Marketing</span><span>2</span></li>
+            <li><span>Not customer-facing</span><span>1</span></li>
+          </ul>
+        </div>
+        <div class="rail" aria-hidden="true"><span></span></div><div></div>
+        <div class="node keep"><span class="ic"><i data-lucide="check" aria-hidden="true"></i></span></div>
+        <div>
+          <div class="node"><b>4</b> kept, each with its source</div>
+          <div class="units" role="img" aria-label="4 of 17 items kept"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <p class="runline"><i data-lucide="clock" aria-hidden="true"></i><span>All 16 companies checked · last run Mon 14 Dec, 23:25 · next run Mon 21 Dec</span></p>
+    </aside>
+  </section>
+
+  <!-- 2 · Filter bar, sticky -->
+  <div class="fbar" role="region" aria-label="Filters">
+    <div class="fbarin" id="fbar">
+      <div class="seg" role="group" aria-label="Period">
+        <button type="button" data-period="1" aria-pressed="false">This week</button>
+        <button type="button" data-period="4" aria-pressed="true">4 weeks</button>
+      </div>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" class="chip t-launch" data-type="product_launch" aria-pressed="false"><i data-lucide="rocket" aria-hidden="true"></i>Product launch</button>
+      <button type="button" class="chip t-ai" data-type="ai_feature" aria-pressed="false"><i data-lucide="sparkles" aria-hidden="true"></i>AI feature</button>
+      <button type="button" class="chip t-price" data-type="pricing_change" aria-pressed="false"><i data-lucide="receipt-euro" aria-hidden="true"></i>Pricing change</button>
+      <button type="button" class="chip t-ux" data-type="ux_change" aria-pressed="false"><i data-lucide="layout-dashboard" aria-hidden="true"></i>UX change</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" class="chip" data-market="AT" aria-pressed="false">Available in Austria</button>
+      <button type="button" class="chip" id="morebtn"><i data-lucide="sliders-horizontal" aria-hidden="true"></i>More filters</button>
+    </div>
+  </div>
+
+  <!-- 3 · Feed + side rail -->
+  <div class="body">
+    <section aria-labelledby="feed-h">
+      <div class="feedhead">
+        <h2 id="feed-h">Update feed</h2>
+        <p class="result" id="result" aria-live="polite"></p>
+      </div>
+      <div id="feed"></div>
+    </section>
+
+    <div class="side">
+      <section class="panel" aria-labelledby="wk-h">
+        <h2 id="wk-h">Updates per week by type</h2>
+        <p class="sub" id="wk-sum"></p>
+        <ul class="legend" aria-hidden="true">
+          <li><span class="sw" style="background:var(--t-launch)"></span>Product launch</li>
+          <li><span class="sw" style="background:var(--t-ai)"></span>AI feature</li>
+          <li><span class="sw" style="background:var(--t-price)"></span>Pricing change</li>
+          <li><span class="sw" style="background:var(--t-ux)"></span>UX change</li>
+        </ul>
+        <div id="wkchart" aria-hidden="true"></div>
+        <button class="tbtn" type="button" aria-expanded="false" aria-controls="wk-t"><i data-lucide="table-2" aria-hidden="true"></i>View as table</button>
+        <div id="wk-t" hidden></div>
+      </section>
+
+      <section class="panel" aria-labelledby="co-h">
+        <h2 id="co-h">Activity by company</h2>
+        <p class="sub">All 16 are checked every week. A grey cell means nothing customer-facing shipped.</p>
+        <table class="grid16" id="grid16"></table>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Fintech Radar is an independent personal project. It isn't affiliated with or endorsed by any company it monitors. All information comes from public sources; summaries are AI-generated and may contain errors. Always check the linked source.</p>
+    <p><a href="#">How it works</a> · <a href="#">Source code on GitHub ↗</a> · Data from public sources, updated weekly</p>
+  </div>
+</footer>
+
+<script src="../web/vendor/lucide.min.js"></script>
+<script>
+const CO={revolut:['Revolut','neobank','AT'],n26:['N26','neobank','AT'],bunq:['bunq','neobank','AT'],monzo:['Monzo','neobank','UK'],starling:['Starling','neobank','UK'],vivid:['Vivid','neobank','AT'],traderepublic:['Trade Republic','broker','AT'],scalable:['Scalable Capital','broker','AT'],trading212:['Trading 212','broker','AT'],etoro:['eToro','broker','AT'],bitpanda:['Bitpanda','broker','AT'],flatex:['flatexDEGIRO','broker','AT'],wise:['Wise','platform','AT'],klarna:['Klarna','platform','AT'],paypal:['PayPal','platform','AT'],raisin:['Raisin','platform','AT']};
+const CAT={neobank:'Neobanks',broker:'Neo-brokers',platform:'Platforms'};
+const TYPES={product_launch:['Product launch','rocket','b-launch','--t-launch'],ai_feature:['AI feature','sparkles','b-ai','--t-ai'],pricing_change:['Pricing change','receipt-euro','b-price','--t-price'],ux_change:['UX change','layout-dashboard','b-ux','--t-ux']};
+const TOP={investing_wealth:'Investing and wealth',ai_assistance:'AI and smart assistance',platform_everyday:'Platform and everyday banking',payments:'Payments',market_moves:'Market moves'};
+const WEEKS={'2026-W50':['W50','7–13 Dec','Report #4'],'2026-W49':['W49','30 Nov–6 Dec','Report #3'],'2026-W48':['W48','23–29 Nov','Report #2'],'2026-W47':['W47','16–22 Nov','Report #1']};
+// Real W47–W50 data. CHANGE: headlines normalised to sentence case (fix in prompts/extract.md).
+const U=[
+['2026-W50','traderepublic','product_launch','2026-12-10','Trade Republic launches in Croatia and Bulgaria','Trade Republic has launched its platform in Croatia and Bulgaria, offering 4% interest on cash, trading from 1 euro, and 1% Saveback on card payments.',['market_moves','investing_wealth'],'press release (PDF)'],
+['2026-W50','etoro','ux_change','2026-12-09','eToro app redesign and performance upgrade','eToro has launched a redesigned app that is faster, requires fewer taps to trade, features a clearer portfolio view, and includes proactive updates from the AI assistant Tori.',['platform_everyday','ai_assistance'],'newsroom'],
+['2026-W50','traderepublic','product_launch','2026-12-08','Trade Republic launches free joint account with 2.5% interest','Trade Republic has launched a free Joint Account allowing two holders to share a current account, receive individual cards, earn 2.5% interest on uninvested cash, and invest together in stocks, ETFs and bonds.',['investing_wealth','platform_everyday'],'newsroom'],
+['2026-W50','starling','product_launch','2026-12-08','Starling adds payee photos and nicknames','Customers can now add profile pictures and personal nicknames to payees in their payee list by selecting a payee, tapping Manage and choosing Edit.',['platform_everyday','payments'],'App Store notes'],
+['2026-W49','klarna','product_launch','2026-12-02','Klarna adds Vrbo bookings to its app for U.S. users','Eligible U.S. users can now book Vrbo vacation rentals directly inside the Klarna app and pay using flexible payment options.',['payments','platform_everyday'],'newsroom'],
+['2026-W49','revolut','product_launch','2026-11-30','Revolut to launch first ATMs in the UK','Revolut is launching its first 10 ATMs at London City Airport, offering instant physical card dispensing, fee-free GBP withdrawals, and an in-app ATM locator.',['platform_everyday','payments'],'newsroom'],
+['2026-W48','klarna','product_launch','2026-11-25','Klarna launches flexible payment options at Lakeland in the UK','Klarna is now available as a payment option on Lakeland.co.uk, allowing UK customers to choose Pay in Full, Pay in 3 interest-free instalments, or Pay Later.',['payments'],'newsroom'],
+['2026-W48','klarna','product_launch','2026-11-25','Klarna launches flexible virtual card in Canada','Klarna launched its One-Time Card in Canada, allowing customers to use flexible payment options at almost any online Visa merchant.',['payments','market_moves'],'newsroom'],
+['2026-W48','klarna','product_launch','2026-11-23','Klarna partners with Corendon Airlines','Klarna launched its flexible payment options at checkout on the Corendon Airlines website for customers in Germany, the Netherlands, Austria, Belgium, Switzerland, Poland and the United Kingdom.',['payments'],'newsroom'],
+['2026-W48','klarna','product_launch','2026-11-23','Klarna launches flexible payments for REVOLVE and FWRD in Canada','Klarna is now available at checkout on REVOLVE.com and FWRD.com in Canada, offering payment options such as Pay in Full, Pay in 4, and financing.',['payments'],'newsroom'],
+['2026-W47','klarna','ai_feature','2026-11-20','Klarna available in Adyen AI agent checkout','Shoppers can now pay with Klarna when an AI shopping agent checks out for them through Adyen Agentic, enabling flexible payment options for AI-driven purchases.',['ai_assistance','payments'],'newsroom'],
+['2026-W47','bunq','product_launch','2026-11-20','bunq launches Wero payments across the EU','bunq now offers Wero payments and money transfers directly in its app across all 27 EU countries where it operates.',['payments','market_moves'],'RSS feed'],
+['2026-W47','n26','product_launch','2026-11-19','N26 launches new signature account N26 Aura in Germany','N26 introduced N26 Aura, a new premium personal and business bank account in Germany combining daily banking, investments, travel perks, partner subscriptions and a ceramic mirror-finish card.',['platform_everyday','investing_wealth'],'newsroom'],
+['2026-W47','klarna','ai_feature','2026-11-17','Klarna launches AI assistant for shopping and everyday tasks','Klarna announced a new AI assistant that handles shopping, returns, bookings and everyday tasks for customers. A waitlist is now open for early users.',['ai_assistance','platform_everyday'],'newsroom'],
+['2026-W47','flatex','product_launch','2026-11-17','flatexDEGIRO launches securities lending in Germany','DEGIRO is launching a securities lending program for retail investors in Germany, allowing clients to earn additional lending fees on top of share price appreciation and dividends.',['investing_wealth'],'newsroom'],
+].map(a=>({week:a[0],co:a[1],type:a[2],date:a[3],title:a[4],summary:a[5],topics:a[6],via:a[7]}));
+
+const st={period:4,types:new Set(),market:null};
+const $=s=>document.querySelector(s);
+const fmt=d=>new Date(d+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function filtered(){
+  const wk=Object.keys(WEEKS).slice(0,st.period);
+  return U.filter(u=>wk.includes(u.week)&&(!st.types.size||st.types.has(u.type))&&(!st.market||CO[u.co][2]===st.market));
+}
+function render(){
+  const list=filtered(),n=(st.types.size?1:0)+(st.market?1:0)+(st.period===1?1:0);
+  $('#result').innerHTML=`<span class="num">${list.length}</span> update${list.length===1?'':'s'}`+(n?` · ${n} filter${n>1?'s':''} active · <button type="button" id="clr">Clear filters</button>`:'');
+  let h='';
+  if(!list.length){h=`<div class="empty"><p>No updates match these filters.</p><button class="btn" type="button" id="clr2">Clear filters</button></div>`}
+  for(const w of Object.keys(WEEKS)){
+    const it=list.filter(u=>u.week===w); if(!it.length) continue;
+    const [code,range,rep]=WEEKS[w];
+    h+=`<section class="week" aria-labelledby="w-${code}"><h3 id="w-${code}" class="num">${code} <span>${range} · ${it.length} update${it.length>1?'s':''}</span><a href="#">${rep} <span class="sr">for ${code}</span>→</a></h3><ul class="cards">`;
+    for(const u of it){const [tl,ti,tc]=TYPES[u.type],c=CO[u.co];
+      h+=`<li class="card"><p class="date"><time datetime="${u.date}">${fmt(u.date)}</time></p><div>
+      <p class="co">${c[0]}<span class="d2" aria-hidden="true">· ${fmt(u.date)}</span> <span class="badge ${tc}"><i data-lucide="${ti}" aria-hidden="true"></i>${tl}</span></p>
+      <h4>${esc(u.title)}</h4><p class="sum">${esc(u.summary)}</p>
+      <p class="foot">${u.topics.map(t=>`<span class="topic">${TOP[t]}</span>`).join('')}<span class="mkt">${c[2]==='AT'?'Available in Austria':'UK only'}</span>
+      <a class="src" href="#" target="_blank" rel="noopener noreferrer">Source<span class="sr">: ${c[0]} ${u.via}, opens in a new tab</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a></p></div></li>`}
+    h+='</ul></section>';
+  }
+  $('#feed').innerHTML=h;
+  for(const id of ['#clr','#clr2']){const b=$(id); if(b) b.onclick=clear}
+  charts(list);
+  if(window.lucide) lucide.createIcons({attrs:{'stroke-width':1.75}});
+}
+function charts(list){
+  const wk=Object.keys(WEEKS).slice().reverse(), max=6;
+  let bars='<div class="bars">',tbl='<table class="dt"><thead><tr><th scope="col">Week</th>'+Object.values(TYPES).map(t=>`<th scope="col">${t[0]}</th>`).join('')+'<th scope="col">Total</th></tr></thead><tbody>';
+  let total=0;
+  for(const w of wk){
+    const it=list.filter(u=>u.week===w); total+=it.length;
+    bars+=`<div class="bar${w==='2026-W50'?' now':''}">`;
+    for(const t in TYPES){const c=it.filter(u=>u.type===t).length; if(c) bars+=`<span class="seg2" style="height:${c/max*100}%;background:var(${TYPES[t][3]})"></span>`}
+    bars+=`<span class="tot" style="bottom:calc(${it.length/max*100}% + 4px)">${it.length}</span></div>`;
+    tbl+=`<tr><th scope="row">${WEEKS[w][0]}</th>`+Object.keys(TYPES).map(t=>`<td>${it.filter(u=>u.type===t).length}</td>`).join('')+`<td>${it.length}</td></tr>`;
+  }
+  bars+='</div><div class="xl">'+wk.map(w=>`<span><b>${WEEKS[w][0]}</b>${WEEKS[w][1]}</span>`).join('')+'</div>';
+  $('#wkchart').innerHTML=bars; $('#wk-t').innerHTML=tbl+'</tbody></table>';
+  const launches=list.filter(u=>u.type==='product_launch').length;
+  $('#wk-sum').textContent=`${total} updates over ${st.period===1?'1 week':'4 weeks'}; ${launches} of them product launches.`;
+  // activity grid, always all 16 companies x 4 weeks
+  let g='<thead><tr><td></td>'+wk.map(w=>`<th scope="col">${WEEKS[w][0]}</th>`).join('')+'</tr></thead><tbody>';
+  for(const cat in CAT){
+    g+=`<tr class="cat"><th colspan="5" scope="colgroup">${CAT[cat]}</th></tr>`;
+    for(const id in CO){ if(CO[id][1]!==cat) continue;
+      g+=`<tr><th scope="row"><a href="#">${CO[id][0]}</a></th>`+wk.map(w=>{const c=U.filter(u=>u.co===id&&u.week===w).length;return `<td class="${c?'l'+Math.min(c,3):'z'}">${c||'·'}<span class="sr">${c?'':'0'} updates</span></td>`}).join('')+'</tr>';
+    }
+  }
+  $('#grid16').innerHTML=g+'</tbody>';
+}
+function clear(){st.types.clear();st.market=null;st.period=4;sync();render();$('#feed-h').focus?.()}
+function sync(){
+  document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',st.types.has(b.dataset.type)));
+  document.querySelectorAll('[data-market]').forEach(b=>b.setAttribute('aria-pressed',st.market===b.dataset.market));
+  document.querySelectorAll('[data-period]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.period===st.period));
+}
+document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{const t=b.dataset.type;st.types.has(t)?st.types.delete(t):st.types.add(t);sync();render()});
+document.querySelectorAll('[data-market]').forEach(b=>b.onclick=()=>{st.market=st.market?null:b.dataset.market;sync();render()});
+document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{st.period=+b.dataset.period;sync();render()});
+$('.tbtn').onclick=e=>{const b=e.currentTarget,t=$('#wk-t'),o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);t.hidden=o;b.lastChild.textContent=o?'View as table':'Hide table'};
+render();
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@ ONE JSON object that follows the given schema.
 - Write in English, even when the text is in German or another language.
 - `summary`: 1–2 factual sentences in your own words, at most 280 characters. What changed for
   customers, and where if the text says so. No marketing adjectives ("exciting", "revolutionary").
-- `title`: a short neutral headline, at most 80 characters, starting with the company name.
+- `title`: a short neutral headline, at most 80 characters, starting with the company name, in sentence case (capitalise only the first word and proper nouns, e.g. "eToro app redesign and performance upgrade").
 - `evidence_quote`: copy 5–25 consecutive words EXACTLY as they appear in the text (same words,
   same order, same language), proving the main claim of your summary. Never translate it.
 - If the text does not clearly say what changed for customers, or when, lower `confidence`.

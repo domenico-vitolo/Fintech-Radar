@@ -88,7 +88,7 @@ def _read(site: Path, rel: str) -> str:
 def test_files_and_data(site, data_dir):
     for rel in PAGES + ["data/updates.json", "data/meta.json", "assets/styles.css", "assets/app.js",
                         "assets/site.js", "assets/fonts.css", "assets/favicon.svg",
-                        "assets/vendor/chart.umd.min.js", "assets/vendor/lucide.min.js", ".nojekyll"]:
+                        "assets/vendor/lucide.min.js", ".nojekyll"]:
         assert (site / rel).exists(), rel
     updates = json.loads(_read(site, "data/updates.json"))
     stored = store.load_updates("2026-W50", data_dir)

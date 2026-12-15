@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Approved for build (v1) |
+| **Status** | Approved for build (v1); Overview redesign applied 15 Dec 2026 (see §14) |
 | **Date** | 13 December 2026 |
 | **Related** | [PRD.md](PRD.md) (scope, data, pipeline) |
 | **Platform** | Static website on GitHub Pages; phone and laptop |
@@ -32,7 +32,7 @@ Fintech Radar
 └── About           (how it works, sources, limits, disclaimer)
 ```
 
-- **Top bar** (all pages): wordmark "Fintech Radar" (left) · tabs *Overview · Reports · Companies* · *About* link (right).
+- **Top bar** (all pages): wordmark "Fintech Radar" (left) · tabs *Overview · Reports · Companies · About* · "Source code ↗" link (right; in the phone menu below 640px).
 - Active tab: accent color text + 2px accent underline.
 - **Deep links:** every page and every report has its own URL. Filters are kept in the URL query (PRD §9), e.g. `/?market=AT&topic=investing_wealth`. Back/forward restores the previous filter state.
 - **Footer** (all pages): disclaimer line · "Source code on GitHub" link · "Data from public sources, updated weekly".
@@ -40,17 +40,18 @@ Fintech Radar
 ## 3. Pages
 
 ### 3.1 Overview (default page)
-Validated by the mockup reviewed on 13 Dec 2026. Top to bottom:
+Redesigned on 15 Dec 2026 after a design review (mockup: `mockup/overview-v2.html`). Top to bottom:
 
 | # | Block | Requirements |
 |---|---|---|
-| 1 | **Intro** | One sentence: *"An AI agent that checks 16 neobanks, neo-brokers and fintech platforms every week and reports what changed."* · Primary button **"Read the latest report →"** · Run status line: *"Last run Mon 14 Dec, 06:02 · next run Mon 21 Dec"* (clock icon, muted). If the last run failed: amber notice *"Last run incomplete. Showing data from [date]."* |
-| 2 | **Headline numbers** | 4 tiles: *Updates this week* (with ± vs last week) · *AI features tracked* (since first run) · *Pricing changes* (this week) · *Items checked* (with "N filtered out"). Desktop: 4 in a row; phone: 2×2. |
-| 3 | **Filter bar** | Dropdown chips: **Category** (Neobank / Neo-broker / Digital platform) · **Market** (Austria / EU / UK-only) · **Type** (4 types) · **Topic** (8 topics, PRD §7.4) · **Company** · **Period** (This week / Last 4 weeks / All). Multi-select within a filter. Active filters shown as accent chips with ✕. Filters apply to the numbers, charts and feed together. |
-| 4 | **Charts** | Two cards side by side (stacked on phone): **Updates per week by type** (stacked bars, ≥ 4 weeks) and **AI features by company** (horizontal bars, sorted descending). Specs in §6. |
-| 5 | **Update feed** | Header: "Update feed" + result line *"34 updates · 2 filters active · Clear filters"*. Cards (§5.3), newest first. Shows 20, then **"Show more"** (+20). |
+| 1 | **Lead** (static, all companies, latest week) | Eyebrow *"Latest week · W50 · 7–13 Dec 2026"* · visible **H1 with this week's answer**: *"4 customer-facing changes this week, from 3 of the 16 fintechs we watch"* (quiet week: *"No customer-facing changes this week…"*) · one line on what the agent does · primary **"Read Weekly Report #N →"** + secondary **"Download PDF"** (when the PDF exists) · **stat row** (hairlines on the page background, no grey tiles): *Updates this week* (± vs previous week) · *AI features* (this week; "N since W47") · *Pricing changes* · *Companies active* (N / 16). Desktop: 4 in a row; phone: 2×2. |
+| 2 | **"What the agent read this week"** panel (beside the lead on desktop, below on phone) | Items checked → dropped as noise (with the count per drop reason) → kept, plus a unit strip (one square per item, kept ones in accent). Ends with the run status line: *"All 16 companies checked · Last run Mon 14 Dec, 23:25 · next run Mon 21 Dec"*; incomplete runs show the amber notices of §5.6 here. Phone: reasons hidden (still read to screen readers). |
+| 3 | **Filter bar** (sticky under the top bar) | **"Filters (n)"** button (opens the filter sheet, §5.5) · **Period** segmented control (*This week / 4 weeks / All*, default All) · the 4 **type** toggles (icon + label) · **"Available in Austria"** toggle. Desktop/tablet: wraps; phone: one row that scrolls sideways. |
+| 4 | **Update feed** (main column) | Header "Update feed" + result line *"14 updates · 1 filter active · Clear filters"* + removable **active-filter chips** (accent, ✕). Cards (§5.3) **grouped by week**, each week headed *"W50 7–13 Dec · 4 updates"* with a link to that week's report. Shows 20, then **"Show N more"**. |
+| 5 | **Side column** (right on desktop ≥ 1024px; after the feed below) | **Updates per week by type** and **Activity by company** (§6). |
 
-**Empty filter result:** *"No updates match these filters."* + "Clear filters" button. Never a blank area.
+- The lead and the panel always describe the whole latest week (they are the headline). Filters apply to the feed and both charts.
+- **Empty filter result:** *"No updates match these filters."* + "Clear filters" button. Never a blank area.
 
 ### 3.2 Reports (archive)
 - List of reports, newest first. Each row: **"Weekly Report #N"** · period (e.g. *7–13 Dec 2026*) · 1-line headline (first executive-summary point) · update count · actions **Read** and **PDF ↓**.
@@ -92,10 +93,10 @@ Short page, plain text and one simple diagram:
 |---|---|---|
 | `--bg` | `#FAFAF9` | Page background (off-white) |
 | `--surface` | `#FFFFFF` | Cards, top bar, tiles |
-| `--surface-muted` | `#F4F4F5` | Headline number tiles, table header |
+| `--surface-muted` | `#F4F4F5` | Table header, topic chips, empty grid cells |
 | `--text` | `#111827` | Primary text |
 | `--text-secondary` | `#4B5563` | Supporting text |
-| `--text-muted` | `#6B7280` | Metadata, captions (min 4.5:1 on white) |
+| `--text-muted` | `#5F6672` | Metadata, captions (≥ 4.5:1 on white and on `--surface-muted`; `#6B7280` was 4.4:1 on grey) |
 | `--border` | `#E5E7EB` | 1px hairlines |
 | `--accent` | `#0F766E` | Deep teal: links, primary button, active tab, active filters |
 | `--accent-hover` | `#115E59` | Hover/pressed |
@@ -108,7 +109,7 @@ Short page, plain text and one simple diagram:
 | Type | Text / chart | Badge background | Icon (Lucide) |
 |---|---|---|---|
 | Product launch | `#1D4ED8` | `#EFF6FF` | `rocket` |
-| AI feature | `#6D28D9` | `#F5F3FF` | `sparkles` |
+| AI feature | `#BE185D` | `#FDF2F8` | `sparkles` |
 | Pricing change | `#B45309` | `#FFFBEB` | `receipt-euro` (or `tag`) |
 | UX change | `#15803D` | `#F0FDF4` | `layout-dashboard` |
 
@@ -138,7 +139,7 @@ Short page, plain text and one simple diagram:
 - 4px base scale: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64.
 - Max content width **1200px**, centered; side padding 16px (phone) / 32px (desktop).
 - Report reading column max **68ch**.
-- Radius: **8px** cards and tiles, **6px** buttons, chips and inputs.
+- Radius: **6px** panels, tiles and buttons, **4px** badges and topic chips; filter chips and the period control are pill-shaped.
 - Borders: 1px `--border`.
 
 ### 4.4 Icons
@@ -161,46 +162,48 @@ Short page, plain text and one simple diagram:
 
 ### 5.3 Update card (feed)
 ```
-[Company name]  [Type badge]                            [10 Dec 2026]
-Headline in one line (16px, 500)
-Two-line summary (14px, secondary text)…
-[Topic chip] [Topic chip]  [Market badge]                     Source ↗
+10 Dec   [Company name]  [Type badge] [AI role / pricing direction]
+         Headline (17px, 600, sentence case)
+         Full summary (15px, secondary text, max 68ch)
+         [Topic chip] [Topic chip]  [Market badge]  [Low confidence]        Source ↗
 ```
-- Whole card is not clickable (only "Source ↗"), to avoid accidental navigation.
-- Summary clamps at 2 lines with "More" to expand in place.
-- Low-confidence items (PRD `confidence: low`) show a small *"Low confidence"* note.
+- Rows separated by hairlines (no boxed cards). The date sits in a left column on desktop and inline after the company name on phone.
+- Whole card is not clickable (only "Source ↗", whose accessible name names the company and headline and says it opens a new tab).
+- **No 2-line clamp:** summaries are one or two sentences and the key fact is often at the end.
+- Market badge in words: *Available in Austria* / *EU* / *UK only* (no flag emoji: Windows shows it as "AT").
+- Low-confidence items show a small *"Low confidence"* note.
 
-### 5.4 Headline number tile
-Label (13px secondary) → number (32px tabular) → context line (12px; green for an increase, never red for a decrease, since more or fewer updates isn't good or bad).
+### 5.4 Stat row
+Label (13px secondary) → number (30px tabular; 26px on phone) → context line (13px muted; green for an increase, never red for a decrease). Separated by 1px hairlines, on the page background.
 
 ### 5.5 Filter controls
-- Desktop: chip row; each chip opens a dropdown with checkboxes, a search field for Company, and "Apply" happening instantly on change.
-- Phone: one **"Filters (n)"** button opening a **bottom sheet** with all filters stacked, a **"Show N updates"** button and a **"Clear all"** button.
-- Changing filters updates the URL without reloading the page.
+- **Filter bar** (§3.1 #3): Period, types and the Austria toggle are one click away; toggles use `aria-pressed`.
+- **"Filters (n)"** opens a **filter sheet** (native `<dialog>`, so focus is trapped and Escape closes it; focus returns to the button): a drawer on the right on desktop, a **bottom sheet** on phone. Groups: Type, Category, Market, Topic, Company (with a search field). Each change applies at once; footer **"Clear all"** and **"Show N updates"** (closes the sheet). Clicking the backdrop closes it.
+- Active filters (other than period) appear as removable chips above the feed.
+- Changing filters updates the URL without reloading the page; back/forward restores them.
 
 ### 5.6 States
 | State | Requirement |
 |---|---|
-| Loading | Skeleton blocks in the shape of tiles, charts and cards (no spinners for content) |
+| Loading | Skeleton blocks in the shape of the filter bar, cards and charts (no spinners for content) |
 | Empty (filters) | Message + "Clear filters" |
 | Empty (quiet week) | "No customer-facing updates this week. 187 items checked, all filtered out." |
 | Source failed | Run status line on Overview: "Last run incomplete: N companies not checked" (amber), listing them on hover/tap |
 | Data failed to load | "Couldn't load the latest data. Refresh the page to try again." |
 
 ## 6. Charts
-- Library: **Chart.js**, SVG/canvas with fixed height (240px desktop, 220px phone) so the page never jumps.
-- **Updates per week by type:** stacked vertical bars; x = ISO week ("W50 · 7–13 Dec"); colors = type colors in a fixed order; legend above with icons + labels; hover/focus tooltip with the count per type and total.
-- **AI features by company:** horizontal bars, single violet, sorted descending, value label at bar end; companies with 0 hidden.
-- Both: title, axis labels, **"View as table"** toggle (an accessible data table), no pie or donut charts, no 3D, gridlines light grey.
-- Charts follow the active filters.
+- Plain **HTML/CSS** (no chart library since 15 Dec 2026): fixed height so the page never jumps, readable without JavaScript-drawn canvas, and every value is text.
+- **Updates per week by type:** stacked vertical bars for up to 8 weeks; colors = type colors in a fixed order; total above each bar; x labels "W50 / 7–13 Dec"; legend above; one-line text summary; **"View as table"** toggle (an accessible data table).
+- **Activity by company:** a grid of every company in scope × the last 4 tracked weeks, grouped by category; cell = number of updates (teal steps for 1 / 2 / 3+, grey "·" for none, read as "0 updates"). It replaces "AI features by company", which showed a single bar most weeks; the grey cells also show that every company was checked. Selecting a company name filters the Overview to it.
+- No pie or donut charts, no 3D. Both follow the active filters (the grid ignores the period, it always shows 4 weeks).
 
 ## 7. Responsive behavior
 
 | Breakpoint | Layout |
 |---|---|
-| **< 640px** (phone, design starts here) | Single column; tabs collapse into a menu button; tiles 2×2; charts stacked; filters in a bottom sheet; report contents collapsible |
-| **640–1023px** (tablet) | Tiles in a row of 4 if they fit, else 2×2; charts stacked; filter chips wrap |
-| **≥ 1024px** (laptop) | Charts side by side; report sticky table of contents |
+| **< 640px** (phone, design starts here) | Single column; tabs collapse into a menu button; stat row 2×2; filter bar scrolls sideways; filter sheet from the bottom; feed before the charts; report contents collapsible |
+| **640–1023px** (tablet) | Lead and panel stacked; filter bar wraps; charts side by side below the feed (stacked below 768px) |
+| **≥ 1024px** (laptop) | Lead beside the panel; feed beside the chart column; report sticky table of contents |
 | **≥ 1440px** | Content stays at 1200px max, centered |
 
 - Test widths: **375, 768, 1024, 1440px**.
@@ -241,8 +244,8 @@ Label (13px secondary) → number (32px tabular) → context line (12px; green f
 ## 12. Performance
 - Static files only; data as pre-built JSON.
 - First view usable in **under 2 seconds** on a mid-range phone over 4G.
-- Fonts preloaded with `display=swap`; Chart.js loaded after the first content.
-- Reserve space for charts and tiles so the layout doesn't shift (CLS < 0.1).
+- Fonts preloaded with `display=swap`; no chart library.
+- Reserve space for the filter bar, feed and charts so the layout doesn't shift (CLS < 0.1).
 
 ## 13. Acceptance checklist (part of PRD Definition of Done #2)
 - [ ] Overview, Reports, Report view, Companies and About built as specified.
@@ -256,3 +259,15 @@ Label (13px secondary) → number (32px tabular) → context line (12px; green f
 - [ ] PDF downloads for every report and matches §10.
 - [ ] Disclaimer on every page, report and PDF; no logos or bank colors anywhere.
 - [ ] `prefers-reduced-motion` respected.
+
+## 14. Design review, 15 Dec 2026
+Review of the live site at 375, 1024 and 1440px. Findings and what changed:
+- **Contrast:** muted text on the grey tiles was 4.40:1 (fails AA) → tiles removed from the Overview, `--text-muted` darkened, report tiles now white.
+- **Headings:** the only H1 was hidden and headings skipped from H1 to H3 → visible H1 with the week's answer; H1 → H2 → H3 (week) → H4 (card).
+- **Touch targets:** filter chips 36px, "View as table" 28px, "Source ↗" 21px → 44px on touch screens (40px+ on desktop), footer and wordmark links 44px.
+- **Colour:** AI-feature violet was hard to tell from launch blue in stacked bars → rose `#BE185D`.
+- **Phone layout:** the first update started about 2.5 screens down, below tiles and charts → feed directly after the lead; sticky filter bar; charts last.
+- **Empty-looking chart:** "AI features by company" was one bar → "Activity by company" grid.
+- **Flag emoji** rendered as "AT" on Windows → market in words.
+- **Headlines in mixed case** come from the extraction prompt → prompt now asks for sentence case (applies to new runs).
+

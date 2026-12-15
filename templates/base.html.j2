@@ -29,9 +29,10 @@
       <a href="{{ root }}index.html"{% if page == 'overview' %} aria-current="page"{% endif %}>Overview</a>
       <a href="{{ root }}reports/index.html"{% if page == 'reports' %} aria-current="page"{% endif %}>Reports</a>
       <a href="{{ root }}companies.html"{% if page == 'companies' %} aria-current="page"{% endif %}>Companies</a>
-      <a class="menuonly" href="{{ root }}about.html"{% if page == 'about' %} aria-current="page"{% endif %}>About</a>
+      <a href="{{ root }}about.html"{% if page == 'about' %} aria-current="page"{% endif %}>About</a>
+      <a class="menuonly" href="{{ repo_url }}" target="_blank" rel="noopener noreferrer">Source code ↗</a>
     </nav>
-    <a class="toplink" href="{{ root }}about.html"{% if page == 'about' %} aria-current="page"{% endif %}>About</a>
+    <a class="toplink" href="{{ repo_url }}" target="_blank" rel="noopener noreferrer">Source code ↗</a>
     <button class="btn menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Open menu"><i data-lucide="menu" aria-hidden="true"></i></button>
   </div>
 </header>

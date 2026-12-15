@@ -30,7 +30,7 @@ from radar import store
 from radar.config import ROOT, Config
 from radar.models import AnalysisStatus, CompanyRunStatus, ReportDoc, RunLog, Update
 from radar.render import ReportLink, fmt_day, render_page, render_pdfs, report_context, week_long
-from radar.report import TOPIC_LABELS, TYPE_LABELS, UNAVAILABLE_NOTE, fmt_date
+from radar.report import REASON_LABELS, TOPIC_LABELS, TYPE_LABELS, UNAVAILABLE_NOTE, fmt_date
 from radar.weeks import Week, to_vienna
 
 WEB_DIR = ROOT / "web"
@@ -96,6 +96,46 @@ def run_status(log: RunLog | None, names: dict[str, str], latest_report: str | N
     if not log.report_generated and latest_report and latest_report != log.week:
         status["stale_from"] = week_long(latest_report)  # "Last run incomplete. Showing data from …"
     return status
+
+
+def lead_numbers(cfg: Config, data: dict[str, Any], data_dir: Path) -> dict[str, Any] | None:
+    """The Overview lead (UI-UX §3.1): this week's answer and what the agent read, for all companies.
+
+    Same definitions as ``metrics.py``: checked = kept + dropped; AI features are counted from
+    ``tracked_since`` to the current week.
+    """
+    current = data["current"]
+    if not current:
+        return None
+    known = {c.id for c in cfg.companies}
+    kept = [u for u in data["updates_by_week"].get(current, []) if u.company in known]
+    prev_id = Week.parse(current).prev().id
+    prev = [u for u in data["updates_by_week"].get(prev_id, []) if u.company in known]
+    reasons: dict[str, int] = {}
+    for d in store.load_dropped(current, data_dir):
+        if d.company in known:
+            reasons[d.reason.value] = reasons.get(d.reason.value, 0) + 1
+    since = data["tracked_since"]
+    ai_total = sum(1 for w, us in data["updates_by_week"].items()
+                   if (not since or w >= since) and w <= current
+                   for u in us if u.company in known and u.type.value == "ai_feature")
+    return {
+        "week": current,
+        "week_long": week_long(current),
+        "kept": len(kept),
+        "delta": len(kept) - len(prev) if prev_id in data["weeks"] else None,
+        "prev_short": f"W{prev_id[-2:]}",
+        "active": len({u.company for u in kept}),
+        "monitored": len(cfg.companies),
+        "ai_week": sum(1 for u in kept if u.type.value == "ai_feature"),
+        "ai_total": ai_total,
+        "since_short": f"W{since[-2:]}" if since else None,
+        "pricing": sum(1 for u in kept if u.type.value == "pricing_change"),
+        "dropped": sum(reasons.values()),
+        "checked": len(kept) + sum(reasons.values()),
+        "reasons": [(REASON_LABELS.get(r, r), n)
+                    for r, n in sorted(reasons.items(), key=lambda x: (-x[1], x[0]))],
+    }
 
 
 def site_data(cfg: Config, data_dir: Path) -> dict[str, Any]:
@@ -181,6 +221,7 @@ def meta_json(cfg: Config, data: dict[str, Any], now: datetime) -> dict[str, Any
         "tracked_since": since,
         "tracked_since_label": fmt_date(Week.parse(since).start) if since else None,
         "checked": data["checked"],
+        "reports": {r.doc.week: r.doc.number for r in data["reports"]},
     }
 
 
@@ -270,7 +311,7 @@ def build_site(cfg: Config, data_dir: Path = store.DATA_DIR, out: Path = SITE_DI
 
     _write(out, "index.html", render_page(
         "index.html.j2", root="", page="overview", path="", title=site.title, latest=latest,
-        status=data["status"], current=current, **common), result)
+        status=data["status"], current=current, lead=lead_numbers(cfg, data, data_dir), **common), result)
     _write(out, "reports/index.html", render_page(
         "reports.html.j2", root="../", page="reports", path="reports/", title="Reports",
         reports=list(reversed(reports)), **common), result)
