@@ -66,7 +66,7 @@ main{padding:32px 0 64px}
 .prose section{margin-bottom:40px;scroll-margin-top:84px}
 .prose h2{margin-bottom:14px}
 .prose h3{font-size:18px;margin:22px 0 8px}
-.prose p,.prose li{font:400 18px/1.65 var(--serif)}
+.prose p,.prose li{font:400 17px/1.65 var(--sans)}
 .prose ol,.prose ul{padding-left:22px}
 .prose li{margin-bottom:8px}
 .prose .src{font-family:var(--sans);font-size:14px;white-space:nowrap}
@@ -102,7 +102,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
   .btn.menubtn{display:inline-flex}
   .replist .row{grid-template-columns:1fr}
   .btn{min-height:44px}
-  .prose p,.prose li{font-size:17px}
+  .prose p,.prose li{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
@@ -116,7 +116,7 @@ footer .wrap{display:flex;flex-direction:column;gap:6px}
 .lowconf svg{width:14px;height:14px}
 .tocm summary svg{width:18px;height:18px}
 .prose .tablenote,.tablenote{font-family:var(--sans);font-size:13px;color:var(--text-muted);margin:4px 0 0}
-.prose .lead{font:400 18px/1.65 var(--serif)}
+.prose .lead{font:400 17px/1.65 var(--sans)}
 .prose .tally{font-family:var(--sans);font-size:14px;color:var(--text-secondary)}
 .prose td,.prose th{font-family:var(--sans)}
 .prose .trendn{font-family:var(--sans);font-size:13px;color:var(--text-muted);white-space:nowrap}
