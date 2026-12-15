@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import contextlib
 import functools
+import hashlib
 import http.server
 import socketserver
 import threading
@@ -81,6 +82,12 @@ def week_long(week_id: str) -> str:
     return lab if str(w.end.year) in w.label else f"{lab} {w.end.year}"
 
 
+def asset_v(name: str) -> str:
+    """Short content hash of web/<name>, appended as ?v= so browsers fetch a changed file at once."""
+    path = ROOT / "web" / name
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10] if path.exists() else "0"
+
+
 @functools.cache
 def environment() -> Environment:
     env = Environment(loader=FileSystemLoader(TEMPLATES_DIR), autoescape=select_autoescape(["j2", "html"]),
@@ -90,7 +97,7 @@ def environment() -> Environment:
         TYPE_LABELS=TYPE_LABELS, TYPE_STYLE=TYPE_STYLE, TOPIC_LABELS=TOPIC_LABELS,
         AI_ROLE_LABELS=AI_ROLE_LABELS, AI_ROLE_ICONS=AI_ROLE_ICONS, PRICING_LABELS=PRICING_LABELS,
         REASON_LABELS=REASON_LABELS, CATEGORY_LABELS=CATEGORY_LABELS, DISCLAIMER=DISCLAIMER,
-        REPORT_SECTIONS=REPORT_SECTIONS, UNAVAILABLE_NOTE=UNAVAILABLE_NOTE,
+        REPORT_SECTIONS=REPORT_SECTIONS, UNAVAILABLE_NOTE=UNAVAILABLE_NOTE, asset_v=asset_v,
     )
     return env
 

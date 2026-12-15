@@ -349,8 +349,8 @@ table.dt tbody th{background:none;color:var(--text);font-weight:500}
 .sheetbody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 28px 8px}
 /* groups: the legend is floated so it sits inside the fieldset's padding like a normal heading
    (a plain legend sits on the top edge, which made the gap above it 0 and below it ~40px) */
-.fgroup{border:0;margin:0;padding:20px 0;border-bottom:1px solid var(--border);min-width:0}
-.fgroup:first-child{padding-top:16px}
+.fgroup{border:0;margin:0;padding:28px 0 24px;border-bottom:1px solid var(--border);min-width:0}
+.fgroup:first-child{padding-top:24px}
 .fgroup:last-child{border-bottom:0}
 .fgroup legend{float:left;width:100%;padding:0;margin:0 0 12px;font-weight:600;font-size:14px;line-height:20px;color:var(--text)}
 .fgroup legend+*{clear:both}

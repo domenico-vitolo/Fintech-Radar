@@ -76,5 +76,5 @@
 <noscript><p>The update feed needs JavaScript. The <a href="reports/index.html">reports</a> work without it.</p></noscript>
 {% endblock %}
 {% block scripts %}
-<script src="assets/app.js" defer></script>
+<script src="assets/app.js?v={{ asset_v('app.js') }}" defer></script>
 {% endblock %}
