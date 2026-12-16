@@ -58,7 +58,6 @@ Public sources only, read at low volume, with robots.txt and terms respected:
 - **RSS / Atom feeds** where a company publishes one (bunq, Starling, eToro, PayPal).
 - **App Store release notes** via Apple's public iTunes Lookup API (Austrian store), for all 16 companies.
 
-Scalable Capital and Trading 212 are followed through the App Store only: Scalable's newsroom lists press coverage by other outlets rather than its own announcements, and Trading 212 has no public newsroom. Every update links to its original source; only short summaries are published, never full articles.
 
 ## Cost
 
