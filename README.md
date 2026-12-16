@@ -30,24 +30,24 @@ A second run at 12:00 finishes the week if the first one was cut short (for exam
 
 ## Monitored companies
 
-| Category | Company | Home |
-|---|---|---|
-| Neobank | Revolut | UK / LT | 
-| Neobank | N26 | DE |
-| Neobank | bunq | NL | 
-| Neobank | Monzo | UK | 
-| Neobank | Starling | UK |
-| Neobank | Vivid | DE | 
-| Neo-broker | Trade Republic | DE | 
-| Neo-broker | Scalable Capital | DE | 
-| Neo-broker | Trading 212 | UK / BG | 
-| Neo-broker | eToro | IL / CY | 
-| Neo-broker | Bitpanda | AT | 
-| Neo-broker | flatexDEGIRO | DE | 
-| Platform | Wise | UK | 
-| Platform | Klarna | SE | 
-| Platform | PayPal | US | 
-| Platform | Raisin | DE | 
+| Category | Company |
+|---|---|
+| Neobank | Revolut |
+| Neobank | N26 |
+| Neobank | bunq | 
+| Neobank | Monzo | 
+| Neobank | Starling |
+| Neobank | Vivid |  
+| Neo-broker | Trade Republic |  
+| Neo-broker | Scalable Capital |  
+| Neo-broker | Trading 212 | 
+| Neo-broker | eToro |  
+| Neo-broker | Bitpanda |  
+| Neo-broker | flatexDEGIRO | 
+| Platform | Wise | 
+| Platform | Klarna | 
+| Platform | PayPal | 
+| Platform | Raisin | 
 
 
 ## Sources
