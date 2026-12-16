@@ -2,7 +2,7 @@
 
 An AI agent that checks 16 European neobanks, neo-brokers and fintech platforms every week and reports what changed for their customers.
 
-**Live dashboard:** https://domenico-vitolo.github.io/fintech-radar/ · **Weekly reports (web + PDF):** https://domenico-vitolo.github.io/fintech-radar/reports/
+**Live dashboard:** https://domenico-vitolo.github.io/Fintech-Radar/ · **Weekly reports (web + PDF):** https://domenico-vitolo.github.io/Fintech-Radar/reports/
 
 ![Overview page: weekly metrics, filters, charts and the update feed](docs/screenshots/overview-desktop.png)
 
@@ -13,12 +13,6 @@ Product teams in banking need to know what neobanks, neo-brokers and new digital
 **Hypothesis:** an AI agent can do the checking, reading, filtering and summarizing on its own, and give a product team a reliable, sourced weekly picture of the market.
 
 ## How it works
-
-```
-public sources ──► collect ──► AI extraction ──► filter + dedupe ──► weekly report ──► website + PDF
-(newsrooms, RSS,   (new items   (Gemini Flash-Lite:  (drop noise,       (Gemini Flash:     (GitHub Pages)
- App Store notes)   this week)   type, topic, facts)  merge duplicates)  summary, trends)
-```
 
 Every Monday at 06:00 Vienna time a GitHub Actions workflow:
 
@@ -36,26 +30,25 @@ A second run at 12:00 finishes the week if the first one was cut short (for exam
 
 ## Monitored companies
 
-| Category | Company | Home | In Austria | Why monitored |
-|---|---|---|---|---|
-| Neobank | Revolut | UK / LT | ✓ | Biggest Austrian growth |
-| Neobank | N26 | DE | ✓ | German-language neobank |
-| Neobank | bunq | NL | ✓ | AI benchmark |
-| Neobank | Monzo | UK | UK only | UK innovation reference |
-| Neobank | Starling | UK | UK only | UK innovation reference |
-| Neobank | Vivid | DE | ✓ | DACH neobank |
-| Neo-broker | Trade Republic | DE | ✓ | Fastest Austrian growth |
-| Neo-broker | Scalable Capital | DE | ✓ | Broker turned full bank |
-| Neo-broker | Trading 212 | UK / BG | ✓ | Fastest European broker |
-| Neo-broker | eToro | IL / CY | ✓ | Social investing |
-| Neo-broker | Bitpanda | AT | ✓ | Austrian-born platform |
-| Neo-broker | flatexDEGIRO | DE | ✓ | Low-cost broker |
-| Platform | Wise | UK | ✓ | FX and cross-border benchmark |
-| Platform | Klarna | SE | ✓ | BNPL moving into banking |
-| Platform | PayPal | US | ✓ | Payments incumbent |
-| Platform | Raisin | DE | ✓ | Savings and investing marketplace |
+| Category | Company | Home |
+|---|---|---|
+| Neobank | Revolut | UK / LT | 
+| Neobank | N26 | DE |
+| Neobank | bunq | NL | 
+| Neobank | Monzo | UK | 
+| Neobank | Starling | UK |
+| Neobank | Vivid | DE | 
+| Neo-broker | Trade Republic | DE | 
+| Neo-broker | Scalable Capital | DE | 
+| Neo-broker | Trading 212 | UK / BG | 
+| Neo-broker | eToro | IL / CY | 
+| Neo-broker | Bitpanda | AT | 
+| Neo-broker | flatexDEGIRO | DE | 
+| Platform | Wise | UK | 
+| Platform | Klarna | SE | 
+| Platform | PayPal | US | 
+| Platform | Raisin | DE | 
 
-The dashboard can be opened on the Austria view directly: [`?market=AT`](https://domenico-vitolo.github.io/fintech-radar/?market=AT). Adding a company is one entry in [`config/companies.yaml`](config/companies.yaml).
 
 ## Sources
 
@@ -85,32 +78,7 @@ A typical week uses 10–25 Flash-Lite calls and 1 Flash call, far below the fre
 - **Automatic checks every run:** a validator rejects report claims that don't point to a stored, sourced update; metrics are computed from the data; dropped items are kept with their reason and shown in the report ("filtered out").
 - **Tests:** 212 offline tests (`pytest`) with a fake Gemini and recorded sources, run in CI on every push.
 
-## Limitations
 
-- **Weekly only.** No real-time monitoring; changes appear the Monday after the week they happened.
-- **No help centers.** Too large, and change detection there is fragile.
-- **No Google Play.** There is no free official source for its release notes; App Store notes are used instead.
-- **Only what companies publish.** Silent changes in an app that aren't announced or written in the release notes are missed. Quiet weeks are real quiet weeks.
-- **AI summaries can be wrong.** The model's judgement can vary between runs (for example whether an item is a product launch or an AI feature). Every item links to its source so it can be checked.
-- **App Store history can't be backfilled.** The backfill weeks only include App Store versions still visible at the time of the run.
-- No logos, no login, no notifications. The scope is frozen after v1: only fixes when a run fails.
-
-## Run it yourself
-
-Requires Python 3.12.
-
-```bash
-pip install -r requirements.txt
-python -m radar check                       # validate the config
-python -m radar run --fixtures              # offline run: recorded sources + fake Gemini, no keys needed
-python -m radar build-site --no-pdf         # build site/ from data/
-python -m http.server -d site 8000          # open http://localhost:8000
-pytest
-```
-
-For a real run, copy `.env.example` to `.env` and add a `GEMINI_API_KEY` (Google AI Studio) and optionally a `FIRECRAWL_API_KEY`, then `python -m radar run` (last complete week) or `python -m radar backfill`. In GitHub the keys are repository secrets, and [`.github/workflows/weekly.yml`](.github/workflows/weekly.yml) can also be started by hand (modes `weekly`, `catchup`, `rerun`, `backfill`).
-
-Project documents: [PRD](PRD.md) · [Technical design](TDD.md) · [UI/UX requirements](UI-UX-REQUIREMENTS.md) · [Implementation plan](IMPLEMENTATION-PLAN.md) · [Progress log](PROGRESS.md). The code was written with Claude Code.
 
 ## Disclaimer
 
