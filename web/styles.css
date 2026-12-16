@@ -78,10 +78,6 @@ main{padding:32px 0 64px}
 .about section{margin-bottom:32px}
 .about h2{font-size:20px;margin-bottom:10px}
 .about p,.about li{color:var(--text-secondary)}
-.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
-.flow .st{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:14px;font-weight:500}
-.flow .st small{display:block;font-weight:400;color:var(--text-muted);font-size:12px}
-.flow svg{color:var(--text-muted);width:18px;height:18px}
 footer{border-top:1px solid var(--border);padding:24px 0 40px;font-size:13px;color:var(--text-muted)}
 footer .wrap{display:flex;flex-direction:column;gap:6px}
 .sr{position:absolute;margin:-1px;padding:0;border:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
