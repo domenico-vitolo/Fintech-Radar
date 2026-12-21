@@ -1,0 +1,298 @@
+[
+  {
+    "id": "bunq-2026-12-15-144786",
+    "company": "bunq",
+    "date": "2026-12-15",
+    "week": "2026-W51",
+    "type": "pricing_change",
+    "title": "Bunq increases interest rates on savings and fixed deposits in Italy",
+    "summary": "Bunq increased its bonus savings rate to 3.16% and fixed deposit rates up to 2.51% in Italy, while also introducing new features like free subscription plans and purchase protection.",
+    "topics": [
+      "investing_wealth",
+      "platform_everyday"
+    ],
+    "pricing_direction": "up",
+    "ai_role": null,
+    "markets": [
+      "IT"
+    ],
+    "source_url": "https://press.bunq.com/278341-bunq-aumenta-i-tassi-di-interesse-sui-risparmi-e-sui-depositi-vincolati-e-rafforza-la-propria-presenza-in-italia",
+    "source_type": "rss",
+    "also_seen_in": [],
+    "confidence": "low",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-21T05:53:25Z"
+  },
+  {
+    "id": "bunq-2026-12-15-58a1ff",
+    "company": "bunq",
+    "date": "2026-12-15",
+    "week": "2026-W51",
+    "type": "pricing_change",
+    "title": "Bunq interest rate increases and plan updates across Europe",
+    "summary": "Bunq increased interest rates across Europe, including hiking term deposit rates to up to 2.51% and raising business savings rates. Additionally, the neobank removed the subscription fee for bunq Core and deepened its local footprint in Spain, Belgium, and Ireland.",
+    "topics": [
+      "investing_wealth",
+      "market_moves"
+    ],
+    "pricing_direction": "up",
+    "ai_role": null,
+    "markets": [
+      "BE",
+      "ES",
+      "EU",
+      "FR",
+      "IE",
+      "IT",
+      "NL"
+    ],
+    "source_url": "https://press.bunq.com/278334-bunq-raises-interest-rates-as-it-deepens-european-footprint",
+    "source_type": "rss",
+    "also_seen_in": [
+      "https://press.bunq.com/278357-bunq-verhoogt-rente-termijndeposito-s-spaarrekeningen-en-zakelijke-spaarrekeningen",
+      "https://press.bunq.com/278335-bunq-raises-term-deposit-rates-in-ireland-to-up-to-2-51-and-deepens-local-footprint",
+      "https://press.bunq.com/278338-bunq-erhoht-zinsen-fur-sparer-innen-und-unternehmen-in-deutschland"
+    ],
+    "confidence": "low",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-21T05:53:16Z"
+  },
+  {
+    "id": "bunq-2026-12-15-fd27ab",
+    "company": "bunq",
+    "date": "2026-12-15",
+    "week": "2026-W51",
+    "type": "pricing_change",
+    "title": "Bunq raises savings interest rates and introduces tax management in Spain",
+    "summary": "Bunq increased its bonus savings rate to 3.58% TAE in Spain, raised fixed-term deposit rates across Europe, and increased business savings rates. Additionally, from January 1, 2027, the neobanco will operate from a Spanish branch to handle local tax withholding.",
+    "topics": [
+      "investing_wealth",
+      "market_moves"
+    ],
+    "pricing_direction": "up",
+    "ai_role": null,
+    "markets": [
+      "ES",
+      "EU"
+    ],
+    "source_url": "https://press.bunq.com/278336-bunq-sube-al-3-58-tae-la-remuneracion-de-sus-cuentas-de-ahorro-y-ofrece-gestion-fiscal-en-espana",
+    "source_type": "rss",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-21T05:53:41Z"
+  },
+  {
+    "id": "traderepublic-2026-12-15-b0c96d",
+    "company": "traderepublic",
+    "date": "2026-12-15",
+    "week": "2026-W51",
+    "type": "product_launch",
+    "title": "Trade Republic launches Altersvorsorgedepot with savings plans and insurance",
+    "summary": "Trade Republic has launched the Altersvorsorgedepot, offering free ETF savings plans, new wealth management, and optional insurance with a downside guarantee and lifelong pension in Germany.",
+    "topics": [
+      "investing_wealth",
+      "platform_everyday"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [
+      "DE"
+    ],
+    "source_url": "https://assets.traderepublic.com/assets/files/20261215_AVD_PR_DE_EN2.pdf",
+    "source_type": "newsroom",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-21T05:54:26Z"
+  },
+  {
+    "id": "bunq-2026-12-16-660aa9",
+    "company": "bunq",
+    "date": "2026-12-16",
+    "week": "2026-W51",
+    "type": "pricing_change",
+    "title": "Bunq new personal and business plans and updated features",
+    "summary": "Bunq introduced new Personal and Business plans with up to 50% discounts, increased term deposit rates up to 2.51%, and lowered the Tap to Pay fee to 0.75%.",
+    "topics": [
+      "investing_wealth",
+      "payments"
+    ],
+    "pricing_direction": "down",
+    "ai_role": null,
+    "markets": [],
+    "source_url": "https://apps.apple.com/at/app/bunq/id1021178150",
+    "source_type": "app_store",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-21T05:53:44Z"
+  },
+  {
+    "id": "starling-2026-12-16-ef5a00",
+    "company": "starling",
+    "date": "2026-12-16",
+    "week": "2026-W51",
+    "type": "ux_change",
+    "title": "Starling app update adds space reordering feature",
+    "summary": "Customers can now reorder their Spaces alphabetically, by amount, or by frequency of use within the app.",
+    "topics": [
+      "platform_everyday",
+      "financial_health"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [],
+    "source_url": "https://apps.apple.com/at/app/starling-mobile-banking/id956806430",
+    "source_type": "app_store",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-21T05:54:08Z"
+  },
+  {
+    "id": "klarna-2026-12-17-1d1d58",
+    "company": "klarna",
+    "date": "2026-12-17",
+    "week": "2026-W51",
+    "type": "product_launch",
+    "title": "Klarna Card integration with Swatch Pay",
+    "summary": "Klarna cardholders in Europe and the UK can now connect their cards to Swatch Pay to make contactless payments using compatible watches.",
+    "topics": [
+      "payments",
+      "platform_everyday"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [
+      "EU",
+      "GB"
+    ],
+    "source_url": "https://www.klarna.com/international/press/pay-from-the-wrist-klarna-card-now-works-with-swatch-pay/",
+    "source_type": "newsroom",
+    "also_seen_in": [
+      "https://www.klarna.com/international/press/klarna-investor-heartland-a-s-acquires-9-2-million-shares-for-128-million/"
+    ],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-21T05:54:34Z"
+  },
+  {
+    "id": "klarna-2026-12-17-52c73a",
+    "company": "klarna",
+    "date": "2026-12-17",
+    "week": "2026-W51",
+    "type": "product_launch",
+    "title": "Klarna membership benefits and Klarna Card",
+    "summary": "Klarna introduced a new Klarna membership that offers additional benefits and cashback when combined with the Klarna Card.",
+    "topics": [
+      "payments",
+      "platform_everyday"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [],
+    "source_url": "https://apps.apple.com/at/app/klarna-verwalte-geld-smarter/id1115120118",
+    "source_type": "app_store",
+    "also_seen_in": [],
+    "confidence": "medium",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-21T05:55:05Z"
+  },
+  {
+    "id": "revolut-2026-12-17-edab6d",
+    "company": "revolut",
+    "date": "2026-12-17",
+    "week": "2026-W51",
+    "type": "product_launch",
+    "title": "Revolut launches credit cards in the UK",
+    "summary": "Revolut Bank UK is rolling out five new credit cards tailored to its Standard, Plus, Premium, Metal, and Ultra plans, offering RevPoints and welcome bonuses.",
+    "topics": [
+      "investing_wealth",
+      "payments"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [
+      "GB"
+    ],
+    "source_url": "https://www.revolut.com/news/revolut_launches_credit_cards_in_the_uk_with_up_to_50_000_revpoints_welcome_bonus/",
+    "source_type": "newsroom",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-21T05:52:43Z"
+  },
+  {
+    "id": "bunq-2026-12-18-327103",
+    "company": "bunq",
+    "date": "2026-12-18",
+    "week": "2026-W51",
+    "type": "product_launch",
+    "title": "Bunq expands to Canada with MSB and PSP registrations",
+    "summary": "Bunq is expanding to Canada, having secured Money Services Business status and Payment Service Provider registration to offer personal and business accounts, cards, and cross-border payments.",
+    "topics": [
+      "market_moves",
+      "payments"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [
+      "CA"
+    ],
+    "source_url": "https://press.bunq.com/278591-bunq-gets-first-green-light-for-canada",
+    "source_type": "rss",
+    "also_seen_in": [
+      "https://press.bunq.com/278594-bunq-obtient-un-premier-feu-vert-au-canada"
+    ],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-21T05:53:05Z"
+  },
+  {
+    "id": "bunq-2026-12-18-737179",
+    "company": "bunq",
+    "date": "2026-12-18",
+    "week": "2026-W51",
+    "type": "product_launch",
+    "title": "Bunq expansion into Canada",
+    "summary": "Bunq expanded to Canada after obtaining two regulatory registrations from FINTRAC and under the Retail Payment Activities Act, offering Canadian users payment cards, fee-free international payments, and financial management tools via the app.",
+    "topics": [
+      "market_moves",
+      "payments"
+    ],
+    "pricing_direction": null,
+    "ai_role": null,
+    "markets": [
+      "CA"
+    ],
+    "source_url": "https://press.bunq.com/278592-bunq-breidt-uit-naar-canada",
+    "source_type": "rss",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-21T05:53:08Z"
+  },
+  {
+    "id": "vivid-2026-12-18-9412fb",
+    "company": "vivid",
+    "date": "2026-12-18",
+    "week": "2026-W51",
+    "type": "ai_feature",
+    "title": "Vivid AI assistant payment preparation feature",
+    "summary": "Vivid introduced an AI assistant feature via Vivid MCP that allows connecting Claude, ChatGPT, or other AI assistants to create payment drafts and answer account questions. This is available in all paid plans.",
+    "topics": [
+      "ai_assistance",
+      "payments"
+    ],
+    "pricing_direction": null,
+    "ai_role": "self_service",
+    "markets": [],
+    "source_url": "https://apps.apple.com/at/app/vivid-business-und-personal/id1504417378",
+    "source_type": "app_store",
+    "also_seen_in": [],
+    "confidence": "high",
+    "model": "gemini-3.5-flash-lite",
+    "extracted_at": "2026-12-21T05:54:22Z"
+  }
+]

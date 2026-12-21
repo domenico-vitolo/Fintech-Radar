@@ -1,0 +1,262 @@
+{
+  "number": 5,
+  "week": "2026-W51",
+  "period": {
+    "from": "2026-12-14",
+    "to": "2026-12-20"
+  },
+  "published_at": "2026-12-21T05:55:06Z",
+  "metrics": {
+    "week": "2026-W51",
+    "updates_this_week": 12,
+    "updates_last_week": 4,
+    "delta_vs_last_week": 8,
+    "ai_features_this_week": 1,
+    "ai_features_tracked": 3,
+    "ai_features_tracked_since": "2026-W47",
+    "pricing_changes": 4,
+    "items_checked": 19,
+    "filtered_out": 7,
+    "filtered_by_reason": {
+      "unverifiable": 3,
+      "bugfix": 2,
+      "hiring": 1,
+      "marketing": 1
+    },
+    "queued": 0,
+    "companies_monitored": 16,
+    "companies_active": 6,
+    "companies_not_checked": [],
+    "companies_partial": [],
+    "by_company": {
+      "revolut": 1,
+      "n26": 0,
+      "bunq": 6,
+      "monzo": 0,
+      "starling": 1,
+      "vivid": 1,
+      "traderepublic": 1,
+      "scalable": 0,
+      "trading212": 0,
+      "etoro": 0,
+      "bitpanda": 0,
+      "flatex": 0,
+      "wise": 0,
+      "klarna": 2,
+      "paypal": 0,
+      "raisin": 0
+    },
+    "by_type": {
+      "product_launch": 6,
+      "ai_feature": 1,
+      "pricing_change": 4,
+      "ux_change": 1
+    },
+    "last_week_by_type": {
+      "product_launch": 3,
+      "ai_feature": 0,
+      "pricing_change": 0,
+      "ux_change": 1
+    },
+    "by_topic": {
+      "investing_wealth": 6,
+      "ai_assistance": 1,
+      "platform_everyday": 5,
+      "financial_health": 1,
+      "payments": 7,
+      "young_customers": 0,
+      "trust_security": 0,
+      "market_moves": 4
+    },
+    "most_active": [
+      {
+        "company": "bunq",
+        "count": 6
+      },
+      {
+        "company": "klarna",
+        "count": 2
+      },
+      {
+        "company": "revolut",
+        "count": 1
+      },
+      {
+        "company": "starling",
+        "count": 1
+      },
+      {
+        "company": "traderepublic",
+        "count": 1
+      }
+    ],
+    "ai_role_split": {
+      "replaces_human": 0,
+      "supports_human": 0,
+      "self_service": 1
+    },
+    "ai_features_by_company": {
+      "klarna": 2,
+      "vivid": 1
+    },
+    "deep_dive_topics": [
+      "investing_wealth",
+      "platform_everyday",
+      "payments",
+      "market_moves"
+    ],
+    "quiet_topics": [
+      "ai_assistance",
+      "financial_health",
+      "young_customers",
+      "trust_security"
+    ],
+    "update_ids_digest": "49b92cdf2670c8e5"
+  },
+  "sections": {
+    "executive_summary": [
+      {
+        "text": "Trade Republic launched the Altersvorsorgedepot in Germany, offering free ETF savings plans, wealth management, and optional insurance with a downside guarantee and lifelong pension.",
+        "update_ids": [
+          "traderepublic-2026-12-15-b0c96d"
+        ]
+      },
+      {
+        "text": "bunq raised savings and deposit rates across Europe, increasing term deposit rates to up to 2.51% and savings rates to 3.58% TAE in Spain and 3.16% in Italy.",
+        "update_ids": [
+          "bunq-2026-12-15-fd27ab",
+          "bunq-2026-12-15-144786"
+        ]
+      },
+      {
+        "text": "Revolut Bank UK rolled out five credit cards tailored across its plan tiers, featuring RevPoints and welcome bonuses.",
+        "update_ids": [
+          "revolut-2026-12-17-edab6d"
+        ]
+      },
+      {
+        "text": "bunq expanded into Canada after securing regulatory registrations under FINTRAC and the Retail Payment Activities Act to provide payment cards, accounts, and cross-border transfers.",
+        "update_ids": [
+          "bunq-2026-12-18-327103",
+          "bunq-2026-12-18-737179"
+        ]
+      },
+      {
+        "text": "Vivid introduced an AI integration via Vivid MCP across paid plans, allowing customers to draft payments and query accounts using third-party AI assistants.",
+        "update_ids": [
+          "vivid-2026-12-18-9412fb"
+        ]
+      }
+    ],
+    "ai_tracker_analysis": [
+      {
+        "text": "Vivid released Vivid MCP across all paid plans, enabling customers to connect external conversational models such as ChatGPT and Claude directly to their accounts. Operating in a customer self-service role, the tool allows users to prepare payment drafts and ask questions regarding their account activity.",
+        "update_ids": [
+          "vivid-2026-12-18-9412fb"
+        ]
+      }
+    ],
+    "deep_dives": [
+      {
+        "topic": "investing_wealth",
+        "paragraphs": [
+          {
+            "text": "bunq increased interest yields across European markets, raising term deposit rates to up to 2.51% and lifting bonus savings rates to 3.16% in Italy and 3.58% TAE in Spain alongside higher rates on business savings accounts.",
+            "update_ids": [
+              "bunq-2026-12-15-144786",
+              "bunq-2026-12-15-58a1ff",
+              "bunq-2026-12-15-fd27ab",
+              "bunq-2026-12-16-660aa9"
+            ]
+          },
+          {
+            "text": "Trade Republic expanded its long-term investment offering in Germany with the Altersvorsorgedepot, providing free ETF savings plans, wealth management, and insurance options with lifelong pensions. In the UK, Revolut introduced five credit card tiers offering RevPoints loyalty rewards.",
+            "update_ids": [
+              "traderepublic-2026-12-15-b0c96d",
+              "revolut-2026-12-17-edab6d"
+            ]
+          }
+        ]
+      },
+      {
+        "topic": "platform_everyday",
+        "paragraphs": [
+          {
+            "text": "Trade Republic and bunq updated their everyday banking offerings. Trade Republic added pension and wealth management capabilities to its German platform, while bunq eliminated bunq Core subscription fees and introduced purchase protection and plan discounts in Italy.",
+            "update_ids": [
+              "traderepublic-2026-12-15-b0c96d",
+              "bunq-2026-12-15-144786"
+            ]
+          },
+          {
+            "text": "Starling and Klarna delivered everyday account enhancements. Starling added space reordering within its app by name, balance, or usage frequency, while Klarna introduced a membership program offering cashback and integrated its card with Swatch Pay for wearable contactless payments.",
+            "update_ids": [
+              "starling-2026-12-16-ef5a00",
+              "klarna-2026-12-17-1d1d58",
+              "klarna-2026-12-17-52c73a"
+            ]
+          }
+        ]
+      },
+      {
+        "topic": "payments",
+        "paragraphs": [
+          {
+            "text": "Klarna and Revolut introduced new card payment options and incentives. Klarna enabled contactless payments via Swatch Pay watches across Europe and the UK alongside a membership program offering card cashback, while Revolut launched five plan-specific credit cards in the UK offering RevPoints.",
+            "update_ids": [
+              "klarna-2026-12-17-1d1d58",
+              "klarna-2026-12-17-52c73a",
+              "revolut-2026-12-17-edab6d"
+            ]
+          },
+          {
+            "text": "bunq and Vivid adjusted payment infrastructure and processing tools. bunq lowered its Tap to Pay transaction fee to 0.75% in Europe and expanded cross-border payment cards into Canada, while Vivid enabled users to generate payment drafts via external AI models connected through Vivid MCP.",
+            "update_ids": [
+              "bunq-2026-12-16-660aa9",
+              "bunq-2026-12-18-327103",
+              "bunq-2026-12-18-737179",
+              "vivid-2026-12-18-9412fb"
+            ]
+          }
+        ]
+      },
+      {
+        "topic": "market_moves",
+        "paragraphs": [
+          {
+            "text": "bunq expanded outside the European Union by securing Money Services Business and Payment Service Provider registrations in Canada, allowing the bank to provide personal and business accounts, cards, and cross-border transfers under FINTRAC and Retail Payment Activities Act oversight.",
+            "update_ids": [
+              "bunq-2026-12-18-327103",
+              "bunq-2026-12-18-737179"
+            ]
+          },
+          {
+            "text": "Across Europe, bunq reinforced its presence in Belgium, Ireland, and Spain, setting up a local Spanish branch scheduled to manage domestic tax withholding starting January 1, 2027.",
+            "update_ids": [
+              "bunq-2026-12-15-58a1ff",
+              "bunq-2026-12-15-fd27ab"
+            ]
+          }
+        ]
+      }
+    ],
+    "quiet_topics": [
+      "ai_assistance",
+      "financial_health",
+      "young_customers",
+      "trust_security"
+    ],
+    "trends": [
+      {
+        "text": "Fintech platforms linked payment card usage to loyalty and reward programs, with Klarna launching membership cashback on Klarna Card purchases and Revolut launching UK credit cards with RevPoints and welcome bonuses.",
+        "update_ids": [
+          "klarna-2026-12-17-52c73a",
+          "revolut-2026-12-17-edab6d"
+        ],
+        "company_count": 2
+      }
+    ]
+  },
+  "model": "gemini-3.7-flash",
+  "analysis": "ok"
+}

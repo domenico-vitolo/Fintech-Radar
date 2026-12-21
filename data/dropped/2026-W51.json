@@ -1,0 +1,65 @@
+[
+  {
+    "company": "bunq",
+    "url": "https://press.bunq.com/278339-bunq-releve-son-taux-d-epargne-a-3-51-en-france",
+    "title": "bunq relève son taux d’épargne à 3,51 % en France",
+    "source_type": "rss",
+    "published": "2026-12-15",
+    "reason": "unverifiable",
+    "detail": "quote not found in source: 'bunq réhausse aujourd’hui son taux d’épargne boosté en France de 3,11 % à 3,51 %'"
+  },
+  {
+    "company": "klarna",
+    "url": "https://www.klarna.com/international/press/3-million-spaniards-now-shop-pay-and-save-with-klarna/",
+    "title": "3 million Spaniards now shop, pay and save with Klarna",
+    "source_type": "newsroom",
+    "published": "2026-12-14",
+    "reason": "marketing",
+    "detail": null
+  },
+  {
+    "company": "klarna",
+    "url": "https://www.klarna.com/international/press/klarna-launches-earn-like-a-max-member-with-up-to-4x-cashback-on-december-17/",
+    "title": "Klarna launches “Earn Like a Max Member” with up to 4x cashback on December 17",
+    "source_type": "newsroom",
+    "published": "2026-12-15",
+    "reason": "unverifiable",
+    "detail": "quote not found in source: None"
+  },
+  {
+    "company": "n26",
+    "url": "https://apps.apple.com/at/app/n26-love-your-bank/id956857223",
+    "title": "N26 — Love your bank 4.66 (App Store)",
+    "source_type": "app_store",
+    "published": "2026-12-15",
+    "reason": "bugfix",
+    "detail": null
+  },
+  {
+    "company": "paypal",
+    "url": "https://newsroom.paypal-corp.com/2026-12-15-PayPal-Appoints-Meron-Colbeci-as-Chief-Product-Officer",
+    "title": "PayPal Appoints Meron Colbeci as Chief Product Officer",
+    "source_type": "rss",
+    "published": "2026-12-15",
+    "reason": "hiring",
+    "detail": null
+  },
+  {
+    "company": "starling",
+    "url": "https://www.starlingbank.com/news/payplan-press-release/",
+    "title": "Starling launches industry-first AI service to help customers struggling with the cost of living, in collaboration with PayPlan",
+    "source_type": "rss",
+    "published": "2026-12-14",
+    "reason": "unverifiable",
+    "detail": "quote not found in source: None"
+  },
+  {
+    "company": "wise",
+    "url": "https://apps.apple.com/at/app/wise/id612261027",
+    "title": "Wise 9.147 (App Store)",
+    "source_type": "app_store",
+    "published": "2026-12-17",
+    "reason": "bugfix",
+    "detail": null
+  }
+]
